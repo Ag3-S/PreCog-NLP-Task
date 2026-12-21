@@ -1,0 +1,8 @@
+2026-12-19 21:10:13 | experiment | DEBUG | Debugging information
+2026-12-19 21:10:13 | experiment | INFO | Experiment started
+2026-12-19 21:10:13 | experiment | WARNING | Validation loss increased
+2026-12-19 21:10:13 | experiment | ERROR | An operation failed
+2026-12-19 21:11:52 | experiment   | DEBUG    | Debugging information
+2026-12-19 21:11:52 | experiment   | INFO     | Experiment started
+2026-12-19 21:11:52 | experiment   | WARNING  | Validation loss increased
+2026-12-19 21:11:52 | experiment   | ERROR    | An operation failed
