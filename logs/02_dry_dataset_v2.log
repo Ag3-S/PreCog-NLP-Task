@@ -1,0 +1,120 @@
+2026-12-20 23:05:03 | 02_dataset_v2    | INFO     | === NEW RUN 20261220T173503Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 23:05:03 | 02_dataset_v2    | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 23:06:12 | 02_dataset_v2    | INFO     | === NEW RUN 20261220T173612Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 23:06:13 | 02_dataset_v2    | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 23:06:13 | 02_dataset_v2    | INFO     | RUN_MODE=dry | dataset=v2_scene_crop_dry | splits=['train'] | config_hash=014500e853e8 | books to build=[1400, 244]
+2026-12-20 23:06:13 | 02_dataset_v2    | INFO     | DECISION D2-01 | Versioned folders per dataset + new log file | Everything for this dataset lives under its own name; the pilot's files and log are never overwritten.
+2026-12-20 23:06:13 | 02_dataset_v2    | INFO     | DECISION D2-02 | Drop every paragraph with double or single-quote quotation marks (human); AI told + validated the same | Removes the quote-mark shortcut seen in the pilot (0.23 vs 0.00 per 100 words).
+2026-12-20 23:06:13 | 02_dataset_v2    | INFO     | DECISION D2-03 | Cap human paragraphs at 3 proper-noun tokens; AI: no names + author-specific blocklist; names kept as analysis variable; names-free subset ablation | Reduces name shortcut without erasing natural text; masking would create a [NAME] token shortcut.
+2026-12-20 23:06:13 | 02_dataset_v2    | INFO     | DECISION D2-07 | Lite model for briefs/labels; ONE model for all generation | Avoids a second variable (generator identity) inside the AI classes.
+2026-12-20 23:06:13 | 02_dataset_v2    | INFO     | DECISION D2-08 | Session call budget, pacing, 429 retry-after, per-day stop, resumable cells | Free-tier quotas (15 RPM, 500 RPD per model).
+2026-12-20 23:06:13 | 02_dataset_v2    | INFO     | DECISION D2-09 | 400 train + 100 val per class now; tests later with frozen pipeline | API budget and 3-day deadline; pipeline frozen after dry run.
+2026-12-20 23:06:14 | 02_dataset_v2    | INFO     | verified 16 books
+2026-12-20 23:06:15 | 02_dataset_v2    | INFO     | unit tests passed
+2026-12-20 23:06:25 | 02_dataset_v2    | INFO     | paragraph funnel:
+status                                 bad_ending  boilerplate  caps  digits  empty   ok  quotes  too_long  too_many_names  too_short  verse  TOTAL_blocks
+title                                                                                                                                                     
+A Study in Scarlet [train]                      1            0    27       0      0   46      60        25              16        630      2           807
+A Tale of Two Cities [train]                    2            0    78       0     10  132      88        53              52       2899      2          3316
+Bleak House [train]                             1            0   105       0      0  340     422       143              85       6187     13          7296
+David Copperfield [train]                       6            0    98       1      0  413     329       141              87       6091      7          7173
+Frankenstein; or, The mode [test_ood]           3            0     2       0      0  112     111        74              11        476      3           792
+Great Expectations [train]                      0            0    88       0      0  202     173        81              70       3277      3          3894
+Hard Times [val]                                0            1    52       0      4   76     114        41              14       1962      1          2265
+Oliver Twist [train]                            4            0    38       0      0  159      85        39              31       3505     26          3887
+Our Mutual Friend [test_id]                     1            0   133       0      0  113     315       116             123       7739     17          8557
+The Hound of the Baskervil [train]              0            0    14       1      0   46      59        43              11       1284     26          1484
+The Last Man [test_ood]                         9            0    37       0      0  188     135       309             100        435     21          1234
+The Lost World [val]                            2            0    29       1      0  120      59        68              22        921      2          1224
+The Poison Belt [test_id]                       1            0    15       0      0   23      34        26               3        472      2           576
+The Sign of the Four [train]                    0            0     4       2      0   20      69        33               7        650      0           785
+The Valley of Fear [train]                      0            0    13       4      0   37      72         5              31       1361      2          1525
+The White Company [train]                       0            0    36       0      0   68     144       113              37       1650     11          2059
+2026-12-20 23:06:26 | 02_dataset_v2    | INFO     | blocklist: 80 author-specific names, e.g. ['oliver', 'joe', 'richard', 'copperfield', 'traddles', 'dora', 'leicester', 'agnes', 'holmes', 'ada', 'steerforth', 'alleyne', 'nigel', 'dedlock', 'charley', 'sikes', 'pip', 'jew', 'murdstone', 'havisham']
+2026-12-20 23:06:28 | 02_dataset_v2    | INFO     | topic pool: 1310 paragraphs from 10 train novels
+2026-12-20 23:06:30 | 02_dataset_v2    | INFO     | flash models visible: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 23:06:30 | 02_dataset_v2    | INFO     | loaded 0 cached calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\v2_scene_crop_dry\gemini_calls.jsonl
+2026-12-20 23:06:30 | 02_dataset_v2    | INFO     | DECISION D2-05 | NMF topics (train-fit, K=8) used for balanced sampling and reporting; briefs control content | Topic balance without relying on coarse topics for content.
+2026-12-20 23:06:30 | 02_dataset_v2    | INFO     | PLAN: 8 triplets from 2 books | [{'stage': 'briefs + labels', 'model': 'gemini-3.5-flash-lite', 'calls_est': 2, 'budget': 450}, {'stage': 'generation', 'model': 'gemini-3.1-flash-lite', 'calls_est': 4, 'budget': 450}]
+2026-12-20 23:06:30 | 02_dataset_v2    | INFO     | brief stage round 0: 2 calls
+2026-12-20 23:06:31 | 02_dataset_v2    | WARNING  | API error (brief, try 1/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 2s
+2026-12-20 23:06:35 | 02_dataset_v2    | WARNING  | API error (brief, try 1/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 1s
+2026-12-20 23:06:40 | 02_dataset_v2    | WARNING  | API error (brief, try 2/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 2s
+2026-12-20 23:06:44 | 02_dataset_v2    | WARNING  | API error (brief, try 2/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 2s
+2026-12-20 23:06:49 | 02_dataset_v2    | WARNING  | API error (brief, try 3/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 5s
+2026-12-20 23:06:53 | 02_dataset_v2    | WARNING  | API error (brief, try 3/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 5s
+2026-12-20 23:06:58 | 02_dataset_v2    | WARNING  | API error (brief, try 4/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 9s
+2026-12-20 23:07:02 | 02_dataset_v2    | WARNING  | API error (brief, try 4/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 8s
+2026-12-20 23:07:07 | 02_dataset_v2    | WARNING  | API error (brief, try 5/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 16s
+2026-12-20 23:07:12 | 02_dataset_v2    | WARNING  | API error (brief, try 5/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 16s
+2026-12-20 23:07:25 | 02_dataset_v2    | WARNING  | API error (brief, try 6/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 32s
+2026-12-20 23:07:29 | 02_dataset_v2    | WARNING  | API error (brief, try 6/6): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}} -> waiting 33s
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | === NEW RUN 20261220T174420Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | RUN_MODE=dry | dataset=v2_scene_crop_dry | splits=['train'] | config_hash=ecbfc9a999e2 | books to build=[1400, 244]
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | DECISION D2-01 | Versioned folders per dataset + new log file | Everything for this dataset lives under its own name; the pilot's files and log are never overwritten.
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | DECISION D2-02 | Drop every paragraph with double or single-quote quotation marks (human); AI told + validated the same | Removes the quote-mark shortcut seen in the pilot (0.23 vs 0.00 per 100 words).
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | DECISION D2-03 | Cap human paragraphs at 3 proper-noun tokens; AI: no names + author-specific blocklist; names kept as analysis variable; names-free subset ablation | Reduces name shortcut without erasing natural text; masking would create a [NAME] token shortcut.
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | DECISION D2-07 | Lite model for briefs/labels; ONE model for all generation | Avoids a second variable (generator identity) inside the AI classes.
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | DECISION D2-08 | Session call budget, pacing, 429 retry-after, per-day stop, resumable cells | Free-tier quotas (15 RPM, 500 RPD per model).
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | DECISION D2-09 | 400 train + 100 val per class now; tests later with frozen pipeline | API budget and 3-day deadline; pipeline frozen after dry run.
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | verified 16 books
+2026-12-20 23:14:20 | 02_dataset_v2    | INFO     | unit tests passed
+2026-12-20 23:14:31 | 02_dataset_v2    | INFO     | paragraph funnel:
+status                                 bad_ending  boilerplate  caps  digits  empty   ok  quotes  too_long  too_many_names  too_short  verse  TOTAL_blocks
+title                                                                                                                                                     
+A Study in Scarlet [train]                      1            0    27       0      0   46      60        25              16        630      2           807
+A Tale of Two Cities [train]                    2            0    78       0     10  132      88        53              52       2899      2          3316
+Bleak House [train]                             1            0   105       0      0  340     422       143              85       6187     13          7296
+David Copperfield [train]                       6            0    98       1      0  413     329       141              87       6091      7          7173
+Frankenstein; or, The mode [test_ood]           3            0     2       0      0  112     111        74              11        476      3           792
+Great Expectations [train]                      0            0    88       0      0  202     173        81              70       3277      3          3894
+Hard Times [val]                                0            1    52       0      4   76     114        41              14       1962      1          2265
+Oliver Twist [train]                            4            0    38       0      0  159      85        39              31       3505     26          3887
+Our Mutual Friend [test_id]                     1            0   133       0      0  113     315       116             123       7739     17          8557
+The Hound of the Baskervil [train]              0            0    14       1      0   46      59        43              11       1284     26          1484
+The Last Man [test_ood]                         9            0    37       0      0  188     135       309             100        435     21          1234
+The Lost World [val]                            2            0    29       1      0  120      59        68              22        921      2          1224
+The Poison Belt [test_id]                       1            0    15       0      0   23      34        26               3        472      2           576
+The Sign of the Four [train]                    0            0     4       2      0   20      69        33               7        650      0           785
+The Valley of Fear [train]                      0            0    13       4      0   37      72         5              31       1361      2          1525
+The White Company [train]                       0            0    36       0      0   68     144       113              37       1650     11          2059
+2026-12-20 23:14:31 | 02_dataset_v2    | INFO     | blocklist: 80 author-specific names, e.g. ['oliver', 'joe', 'richard', 'copperfield', 'traddles', 'dora', 'leicester', 'agnes', 'holmes', 'ada', 'steerforth', 'alleyne', 'nigel', 'dedlock', 'charley', 'sikes', 'pip', 'jew', 'murdstone', 'havisham']
+2026-12-20 23:14:33 | 02_dataset_v2    | INFO     | topic pool: 1310 paragraphs from 10 train novels
+2026-12-20 23:14:34 | 02_dataset_v2    | INFO     | flash models visible: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 23:14:34 | 02_dataset_v2    | INFO     | loaded 0 cached calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\v2_scene_crop_dry\gemini_calls.jsonl
+2026-12-20 23:14:34 | 02_dataset_v2    | INFO     | DECISION D2-05 | NMF topics (train-fit, K=8) used for balanced sampling and reporting; briefs control content | Topic balance without relying on coarse topics for content.
+2026-12-20 23:14:34 | 02_dataset_v2    | INFO     | PLAN: 8 triplets from 2 books | [{'stage': 'briefs + labels', 'model': 'gemini-3.5-flash-lite', 'calls_est': 2, 'budget': 450}, {'stage': 'generation', 'model': 'gemini-3.1-flash-lite', 'calls_est': 4, 'budget': 450}]
+2026-12-20 23:14:34 | 02_dataset_v2    | INFO     | brief stage round 0: 2 calls
+2026-12-20 23:14:38 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1400_0 | 3.3s | finish=FinishReason.STOP
+2026-12-20 23:14:43 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg244_0 | 3.9s | finish=FinishReason.STOP
+2026-12-20 23:14:43 | 02_dataset_v2    | INFO     | brief outcomes: {'ok': 12}
+2026-12-20 23:14:43 | 02_dataset_v2    | INFO     | pg1400: pool=6, valid briefs=6, need=4
+2026-12-20 23:14:43 | 02_dataset_v2    | INFO     | pg244: pool=6, valid briefs=6, need=4
+2026-12-20 23:14:43 | 02_dataset_v2    | INFO     | topic x split (human):
+split     train  All
+topic_id            
+0             2    2
+1             1    1
+2             1    1
+3             1    1
+4             1    1
+5             1    1
+6             1    1
+All           8    8
+2026-12-20 23:14:43 | 02_dataset_v2    | INFO     | generation round 0: 16 slots in 4 calls
+2026-12-20 23:14:55 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_0 | 12.1s | finish=FinishReason.STOP
+2026-12-20 23:14:58 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_0 | 10.6s | finish=FinishReason.STOP
+2026-12-20 23:15:05 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_0 | 12.8s | finish=FinishReason.STOP
+2026-12-20 23:15:07 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_0 | 10.6s | finish=FinishReason.STOP
+2026-12-20 23:15:08 | 02_dataset_v2    | INFO     | generation finished: ok=16 failed=0
+2026-12-20 23:15:08 | 02_dataset_v2    | INFO     | rejection reasons (all rounds): {}
+2026-12-20 23:15:08 | 02_dataset_v2    | INFO     | DECISION D2-06 | Crop: 5 paragraphs per scene, keep #3 (fallback 2,4); plain/styled never share a call; per-book batches | Fragment-like AI text, no cross-contamination, stable cache keys.
+2026-12-20 23:15:08 | 02_dataset_v2    | INFO     | DECISION D2-04 | Batched briefs (10/call, JSON), NO_SCENE dropped, brief may not reuse paragraph names; pool oversampled 1.5x | Fine-grained content control per paragraph at ~1/10 of the API cost.
+2026-12-20 23:15:08 | 02_dataset_v2    | INFO     | all dataset assertions passed
+2026-12-20 23:15:08 | 02_dataset_v2    | INFO     | saved 24 rows to C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\processed\v2_scene_crop_dry\main_crop
+2026-12-20 23:15:08 | 02_dataset_v2    | INFO     | audit files written to C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\reports\v2_scene_crop_dry\audit
+2026-12-20 23:15:09 | 02_dataset_v2    | INFO     | names-free subset: 1 of 8 triplets
+2026-12-20 23:15:09 | 02_dataset_v2    | INFO     | DECISION D2-11 | ablation_no_names = triplets with zero capitalized mid-sentence tokens in all three texts | Tests whether names are a shortcut without introducing a [NAME] token.
+2026-12-20 23:15:09 | 02_dataset_v2    | INFO     | manifest written: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\processed\v2_scene_crop_dry\manifest.json
+2026-12-20 23:30:35 | 02_dataset_v2    | INFO     | audit files written to C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\reports\v2_scene_crop_dry\audit

@@ -1,0 +1,708 @@
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | === NEW RUN 20261220T182317Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | RUN_MODE=build | dataset=v2_scene_crop | splits=['train', 'val', 'test_id', 'test_ood'] | config_hash=48d49f20683a | books to build=[1400, 730, 766, 98, 1023, 786, 883, 244, 2097, 2852, 3289, 903, 139, 126, 84, 18247]
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | DECISION D2-01 | Versioned folders per dataset + new log file | Everything for this dataset lives under its own name; the pilot's files and log are never overwritten.
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | DECISION D2-02 | Drop every paragraph with double or single-quote quotation marks (human); AI told + validated the same | Removes the quote-mark shortcut seen in the pilot (0.23 vs 0.00 per 100 words).
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | DECISION D2-03 | Cap human paragraphs at 3 proper-noun tokens; AI: no names + author-specific blocklist; names kept as analysis variable; names-free subset ablation | Reduces name shortcut without erasing natural text; masking would create a [NAME] token shortcut.
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | DECISION D2-07 | Lite model for briefs/labels; ONE model for all generation | Avoids a second variable (generator identity) inside the AI classes.
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | DECISION D2-08 | Session call budget, pacing, 429 retry-after, per-day stop, resumable cells | Free-tier quotas (15 RPM, 500 RPD per model).
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | DECISION D2-09 | 400 train + 100 val per class now; tests later with frozen pipeline | API budget and 3-day deadline; pipeline frozen after dry run.
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | verified 16 books
+2026-12-20 23:53:17 | 02_dataset_v2    | INFO     | unit tests passed
+2026-12-20 23:53:26 | 02_dataset_v2    | INFO     | paragraph funnel:
+status                                 bad_ending  boilerplate  caps  digits  empty   ok  quotes  too_long  too_many_names  too_short  verse  TOTAL_blocks
+title                                                                                                                                                     
+A Study in Scarlet [train]                      1            0    27       0      0   46      60        25              16        630      2           807
+A Tale of Two Cities [train]                    2            0    78       0     10  132      88        53              52       2899      2          3316
+Bleak House [train]                             1            0   105       0      0  340     422       143              85       6187     13          7296
+David Copperfield [train]                       6            0    98       1      0  413     329       141              87       6091      7          7173
+Frankenstein; or, The mode [test_ood]           3            0     2       0      0  112     111        74              11        476      3           792
+Great Expectations [train]                      0            0    88       0      0  202     173        81              70       3277      3          3894
+Hard Times [val]                                0            1    52       0      4   76     114        41              14       1962      1          2265
+Oliver Twist [train]                            4            0    38       0      0  159      85        39              31       3505     26          3887
+Our Mutual Friend [test_id]                     1            0   133       0      0  113     315       116             123       7739     17          8557
+The Hound of the Baskervil [train]              0            0    14       1      0   46      59        43              11       1284     26          1484
+The Last Man [test_ood]                         9            0    37       0      0  188     135       309             100        435     21          1234
+The Lost World [val]                            2            0    29       1      0  120      59        68              22        921      2          1224
+The Poison Belt [test_id]                       1            0    15       0      0   23      34        26               3        472      2           576
+The Sign of the Four [train]                    0            0     4       2      0   20      69        33               7        650      0           785
+The Valley of Fear [train]                      0            0    13       4      0   37      72         5              31       1361      2          1525
+The White Company [train]                       0            0    36       0      0   68     144       113              37       1650     11          2059
+2026-12-20 23:53:26 | 02_dataset_v2    | INFO     | blocklist: 80 author-specific names, e.g. ['oliver', 'joe', 'richard', 'copperfield', 'traddles', 'dora', 'leicester', 'agnes', 'holmes', 'ada', 'steerforth', 'alleyne', 'nigel', 'dedlock', 'charley', 'sikes', 'pip', 'jew', 'murdstone', 'havisham']
+2026-12-20 23:53:28 | 02_dataset_v2    | INFO     | topic pool: 1310 paragraphs from 10 train novels
+2026-12-20 23:53:29 | 02_dataset_v2    | INFO     | flash models visible: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 23:53:29 | 02_dataset_v2    | INFO     | loaded 0 cached calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\v2_scene_crop\gemini_calls.jsonl
+2026-12-20 23:53:33 | 02_dataset_v2    | DEBUG    | API ok | topic_label | topic0 | 4.0s | finish=FinishReason.STOP
+2026-12-20 23:53:35 | 02_dataset_v2    | DEBUG    | API ok | topic_label | topic1 | 2.3s | finish=FinishReason.STOP
+2026-12-20 23:53:40 | 02_dataset_v2    | DEBUG    | API ok | topic_label | topic2 | 2.5s | finish=FinishReason.STOP
+2026-12-20 23:53:44 | 02_dataset_v2    | DEBUG    | API ok | topic_label | topic3 | 2.1s | finish=FinishReason.STOP
+2026-12-20 23:53:50 | 02_dataset_v2    | DEBUG    | API ok | topic_label | topic4 | 3.3s | finish=FinishReason.STOP
+2026-12-20 23:53:53 | 02_dataset_v2    | DEBUG    | API ok | topic_label | topic5 | 2.2s | finish=FinishReason.STOP
+2026-12-20 23:53:58 | 02_dataset_v2    | DEBUG    | API ok | topic_label | topic6 | 2.6s | finish=FinishReason.STOP
+2026-12-20 23:54:03 | 02_dataset_v2    | DEBUG    | API ok | topic_label | topic7 | 2.9s | finish=FinishReason.STOP
+2026-12-20 23:54:03 | 02_dataset_v2    | INFO     | DECISION D2-05 | NMF topics (train-fit, K=8) used for balanced sampling and reporting; briefs control content | Topic balance without relying on coarse topics for content.
+2026-12-20 23:54:03 | 02_dataset_v2    | INFO     | PLAN: 700 triplets from 16 books | [{'stage': 'briefs + labels', 'model': 'gemini-3.5-flash-lite', 'calls_est': 139, 'budget': 450}, {'stage': 'generation', 'model': 'gemini-3.1-flash-lite', 'calls_est': 427, 'budget': 450}]
+2026-12-20 23:54:03 | 02_dataset_v2    | WARNING  | pool pg786 (round 0): non-adjacency relaxed to reach 75
+2026-12-20 23:54:03 | 02_dataset_v2    | WARNING  | pool pg244 (round 0): only 46 available, wanted 60
+2026-12-20 23:54:03 | 02_dataset_v2    | WARNING  | pool pg2097 (round 0): only 20 available, wanted 60
+2026-12-20 23:54:03 | 02_dataset_v2    | WARNING  | pool pg2852 (round 0): only 46 available, wanted 60
+2026-12-20 23:54:03 | 02_dataset_v2    | WARNING  | pool pg3289 (round 0): only 37 available, wanted 60
+2026-12-20 23:54:03 | 02_dataset_v2    | WARNING  | pool pg126 (round 0): only 23 available, wanted 75
+2026-12-20 23:54:03 | 02_dataset_v2    | INFO     | brief stage round 0: 95 calls
+2026-12-20 23:54:10 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1400_0 | 5.3s | finish=FinishReason.STOP
+2026-12-20 23:54:12 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1400_1 | 3.2s | finish=FinishReason.STOP
+2026-12-20 23:54:17 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1400_2 | 3.4s | finish=FinishReason.STOP
+2026-12-20 23:54:21 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1400_3 | 3.2s | finish=FinishReason.STOP
+2026-12-20 23:54:26 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1400_4 | 3.1s | finish=FinishReason.STOP
+2026-12-20 23:54:30 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1400_5 | 3.2s | finish=FinishReason.STOP
+2026-12-20 23:54:36 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg730_0 | 4.3s | finish=FinishReason.STOP
+2026-12-20 23:54:41 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg730_1 | 5.1s | finish=FinishReason.STOP
+2026-12-20 23:54:46 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg730_2 | 5.6s | finish=FinishReason.STOP
+2026-12-20 23:54:49 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg730_3 | 3.9s | finish=FinishReason.STOP
+2026-12-20 23:54:52 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg730_4 | 2.5s | finish=FinishReason.STOP
+2026-12-20 23:54:57 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg730_5 | 2.6s | finish=FinishReason.STOP
+2026-12-20 23:55:02 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg766_0 | 3.3s | finish=FinishReason.STOP
+2026-12-20 23:55:07 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg766_1 | 4.3s | finish=FinishReason.STOP
+2026-12-20 23:55:10 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg766_2 | 2.4s | finish=FinishReason.STOP
+2026-12-20 23:55:14 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg766_3 | 2.1s | finish=FinishReason.STOP
+2026-12-20 23:55:19 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg766_4 | 2.7s | finish=FinishReason.STOP
+2026-12-20 23:55:25 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg766_5 | 3.6s | finish=FinishReason.STOP
+2026-12-20 23:55:29 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg98_0 | 3.6s | finish=FinishReason.STOP
+2026-12-20 23:55:34 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg98_1 | 3.4s | finish=FinishReason.STOP
+2026-12-20 23:55:38 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg98_2 | 3.9s | finish=FinishReason.STOP
+2026-12-20 23:55:44 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg98_3 | 4.5s | finish=FinishReason.STOP
+2026-12-20 23:55:48 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg98_4 | 4.6s | finish=FinishReason.STOP
+2026-12-20 23:55:52 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg98_5 | 3.6s | finish=FinishReason.STOP
+2026-12-20 23:55:58 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1023_0 | 5.0s | finish=FinishReason.STOP
+2026-12-20 23:56:02 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1023_1 | 5.3s | finish=FinishReason.STOP
+2026-12-20 23:56:06 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1023_2 | 4.2s | finish=FinishReason.STOP
+2026-12-20 23:56:11 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1023_3 | 4.5s | finish=FinishReason.STOP
+2026-12-20 23:56:16 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1023_4 | 5.4s | finish=FinishReason.STOP
+2026-12-20 23:56:19 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg1023_5 | 4.3s | finish=FinishReason.STOP
+2026-12-20 23:56:22 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg786_0 | 2.3s | finish=FinishReason.STOP
+2026-12-20 23:56:27 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg786_1 | 3.4s | finish=FinishReason.STOP
+2026-12-20 23:56:31 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg786_2 | 2.6s | finish=FinishReason.STOP
+2026-12-20 23:56:40 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg786_3 | 6.6s | finish=FinishReason.STOP
+2026-12-20 23:56:42 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg786_4 | 4.4s | finish=FinishReason.STOP
+2026-12-20 23:56:45 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg786_5 | 3.1s | finish=FinishReason.STOP
+2026-12-20 23:56:50 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg786_6 | 3.3s | finish=FinishReason.STOP
+2026-12-20 23:56:53 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg786_7 | 1.7s | finish=FinishReason.STOP
+2026-12-20 23:56:58 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg883_0 | 2.3s | finish=FinishReason.STOP
+2026-12-20 23:57:04 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg883_1 | 3.8s | finish=FinishReason.STOP
+2026-12-20 23:57:08 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg883_2 | 3.0s | finish=FinishReason.STOP
+2026-12-20 23:57:13 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg883_3 | 3.4s | finish=FinishReason.STOP
+2026-12-20 23:57:17 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg883_4 | 3.1s | finish=FinishReason.STOP
+2026-12-20 23:57:21 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg883_5 | 3.0s | finish=FinishReason.STOP
+2026-12-20 23:57:27 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg883_6 | 4.3s | finish=FinishReason.STOP
+2026-12-20 23:57:30 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg883_7 | 3.0s | finish=FinishReason.STOP
+2026-12-20 23:57:34 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg244_0 | 2.7s | finish=FinishReason.STOP
+2026-12-20 23:57:38 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg244_1 | 2.4s | finish=FinishReason.STOP
+2026-12-20 23:57:45 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg244_2 | 4.2s | finish=FinishReason.STOP
+2026-12-20 23:57:49 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg244_3 | 3.8s | finish=FinishReason.STOP
+2026-12-20 23:57:52 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg244_4 | 2.2s | finish=FinishReason.STOP
+2026-12-20 23:57:59 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg2097_0 | 5.2s | finish=FinishReason.STOP
+2026-12-20 23:58:01 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg2097_1 | 2.4s | finish=FinishReason.STOP
+2026-12-20 23:58:06 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg2852_0 | 2.6s | finish=FinishReason.STOP
+2026-12-20 23:58:11 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg2852_1 | 3.1s | finish=FinishReason.STOP
+2026-12-20 23:58:14 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg2852_2 | 2.3s | finish=FinishReason.STOP
+2026-12-20 23:58:20 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg2852_3 | 3.1s | finish=FinishReason.STOP
+2026-12-20 23:58:24 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg2852_4 | 2.5s | finish=FinishReason.STOP
+2026-12-20 23:58:28 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg3289_0 | 2.3s | finish=FinishReason.STOP
+2026-12-20 23:58:33 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg3289_1 | 2.9s | finish=FinishReason.STOP
+2026-12-20 23:58:37 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg3289_2 | 1.9s | finish=FinishReason.STOP
+2026-12-20 23:58:42 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg3289_3 | 2.6s | finish=FinishReason.STOP
+2026-12-20 23:58:47 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg903_0 | 3.1s | finish=FinishReason.STOP
+2026-12-20 23:58:51 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg903_1 | 3.1s | finish=FinishReason.STOP
+2026-12-20 23:58:55 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg903_2 | 2.3s | finish=FinishReason.STOP
+2026-12-20 23:59:01 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg903_3 | 3.6s | finish=FinishReason.STOP
+2026-12-20 23:59:05 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg903_4 | 2.9s | finish=FinishReason.STOP
+2026-12-20 23:59:13 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg903_5 | 6.4s | finish=FinishReason.STOP
+2026-12-20 23:59:14 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg139_0 | 3.7s | finish=FinishReason.STOP
+2026-12-20 23:59:18 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg139_1 | 3.2s | finish=FinishReason.STOP
+2026-12-20 23:59:22 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg139_2 | 2.9s | finish=FinishReason.STOP
+2026-12-20 23:59:27 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg139_3 | 3.1s | finish=FinishReason.STOP
+2026-12-20 23:59:33 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg139_4 | 4.8s | finish=FinishReason.STOP
+2026-12-20 23:59:36 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg139_5 | 2.7s | finish=FinishReason.STOP
+2026-12-20 23:59:43 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg139_6 | 5.7s | finish=FinishReason.STOP
+2026-12-20 23:59:47 | 02_dataset_v2    | WARNING  | API error (brief, try 1/6): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again  -> waiting 2s
+2026-12-20 23:59:48 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg139_7 | 5.4s | finish=FinishReason.STOP
+2026-12-20 23:59:55 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg126_1 | 3.5s | finish=FinishReason.STOP
+2026-12-20 23:59:57 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg126_2 | 1.5s | finish=FinishReason.STOP
+2026-12-21 00:00:02 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg126_0 | 2.3s | finish=FinishReason.STOP
+2026-12-21 00:00:07 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg84_0 | 2.0s | finish=FinishReason.STOP
+2026-12-21 00:00:11 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg84_1 | 2.2s | finish=FinishReason.STOP
+2026-12-21 00:00:16 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg84_2 | 2.6s | finish=FinishReason.STOP
+2026-12-21 00:00:21 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg84_3 | 2.7s | finish=FinishReason.STOP
+2026-12-21 00:00:26 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg84_4 | 3.4s | finish=FinishReason.STOP
+2026-12-21 00:00:30 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg84_5 | 3.2s | finish=FinishReason.STOP
+2026-12-21 00:00:35 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg84_6 | 3.3s | finish=FinishReason.STOP
+2026-12-21 00:00:39 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg84_7 | 2.5s | finish=FinishReason.STOP
+2026-12-21 00:00:43 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg18247_0 | 2.6s | finish=FinishReason.STOP
+2026-12-21 00:00:48 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg18247_1 | 3.3s | finish=FinishReason.STOP
+2026-12-21 00:00:53 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg18247_2 | 3.7s | finish=FinishReason.STOP
+2026-12-21 00:00:56 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg18247_3 | 2.3s | finish=FinishReason.STOP
+2026-12-21 00:01:02 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg18247_4 | 3.8s | finish=FinishReason.STOP
+2026-12-21 00:01:05 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg18247_5 | 2.1s | finish=FinishReason.STOP
+2026-12-21 00:01:11 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg18247_6 | 3.5s | finish=FinishReason.STOP
+2026-12-21 00:01:15 | 02_dataset_v2    | DEBUG    | API ok | brief | brief_pg18247_7 | 3.3s | finish=FinishReason.STOP
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | brief outcomes: {'ok': 801, 'no_scene': 75, 'brief_leaks_name': 31}
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg1400: pool=60, valid briefs=55, need=40
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg730: pool=60, valid briefs=54, need=40
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg766: pool=60, valid briefs=48, need=40
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg98: pool=60, valid briefs=54, need=40
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg1023: pool=60, valid briefs=53, need=40
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg786: pool=75, valid briefs=67, need=50
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg883: pool=75, valid briefs=66, need=50
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg244: pool=46, valid briefs=36, need=40
+2026-12-21 00:01:15 | 02_dataset_v2    | WARNING  | final pg244: only 36 available, wanted 40
+2026-12-21 00:01:15 | 02_dataset_v2    | INFO     | pg2097: pool=20, valid briefs=20, need=40
+2026-12-21 00:01:15 | 02_dataset_v2    | WARNING  | final pg2097: only 20 available, wanted 40
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | pg2852: pool=46, valid briefs=44, need=40
+2026-12-21 00:01:16 | 02_dataset_v2    | WARNING  | final pg2852: non-adjacency relaxed to reach 40
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | pg3289: pool=37, valid briefs=33, need=40
+2026-12-21 00:01:16 | 02_dataset_v2    | WARNING  | final pg3289: only 33 available, wanted 40
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | pg903: pool=60, valid briefs=53, need=40
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | pg139: pool=75, valid briefs=71, need=50
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | pg126: pool=23, valid briefs=22, need=50
+2026-12-21 00:01:16 | 02_dataset_v2    | WARNING  | final pg126: only 22 available, wanted 50
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | pg84: pool=75, valid briefs=64, need=50
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | pg18247: pool=75, valid briefs=61, need=50
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | topic x split (human):
+split     test_id  test_ood  train  val  All
+topic_id                                    
+0               6        18     27   10   61
+1              15        12     76   16  119
+2              16        21     76   24  137
+3               9         8     48   12   77
+4               7         4     32    6   49
+5              10        17     42   17   86
+6               9        20     62   15  106
+7               0         0      6    0    6
+All            72       100    369  100  641
+2026-12-21 00:01:16 | 02_dataset_v2    | INFO     | generation round 0: 1282 slots in 328 calls
+2026-12-21 00:01:28 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_0 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:01:30 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_1 | 9.3s | finish=FinishReason.STOP
+2026-12-21 00:01:36 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_2 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:01:40 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_3 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:01:45 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_4 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:01:49 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_5 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:01:53 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_6 | 8.9s | finish=FinishReason.STOP
+2026-12-21 00:01:59 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_7 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:02:04 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_8 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:02:08 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_9 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:02:17 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_10 | 15.0s | finish=FinishReason.STOP
+2026-12-21 00:02:17 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_12 | 6.4s | finish=FinishReason.STOP
+2026-12-21 00:02:17 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r0_11 | 10.9s | finish=FinishReason.STOP
+2026-12-21 00:02:17 | 02_dataset_v2    | WARNING  | gen_pg84_ai_plain_r0_11 unparseable: Expecting value: line 10 column 5 (char 4220)
+2026-12-21 00:02:29 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_0 | 12.2s | finish=FinishReason.STOP
+2026-12-21 00:02:30 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_1 | 8.9s | finish=FinishReason.STOP
+2026-12-21 00:02:35 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_2 | 8.9s | finish=FinishReason.STOP
+2026-12-21 00:02:41 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_3 | 11.2s | finish=FinishReason.STOP
+2026-12-21 00:02:44 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_4 | 9.2s | finish=FinishReason.STOP
+2026-12-21 00:02:51 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_5 | 12.1s | finish=FinishReason.STOP
+2026-12-21 00:02:52 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_6 | 8.7s | finish=FinishReason.STOP
+2026-12-21 00:03:01 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_7 | 13.0s | finish=FinishReason.STOP
+2026-12-21 00:03:04 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_8 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:03:07 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_9 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:03:12 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_10 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:03:16 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_12 | 5.4s | finish=FinishReason.STOP
+2026-12-21 00:03:19 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r0_11 | 12.6s | finish=FinishReason.STOP
+2026-12-21 00:03:26 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_0 | 10.4s | finish=FinishReason.STOP
+2026-12-21 00:03:29 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_1 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:03:36 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_2 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:03:39 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_3 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:03:45 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_4 | 11.5s | finish=FinishReason.STOP
+2026-12-21 00:03:48 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_5 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:03:50 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_6 | 8.2s | finish=FinishReason.STOP
+2026-12-21 00:03:56 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_7 | 9.1s | finish=FinishReason.STOP
+2026-12-21 00:04:01 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_8 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:04:05 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r0_9 | 9.3s | finish=FinishReason.STOP
+2026-12-21 00:04:11 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_0 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:04:11 | 02_dataset_v2    | WARNING  | gen_pg98_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 4195)
+2026-12-21 00:04:15 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_1 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:04:21 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_2 | 11.7s | finish=FinishReason.STOP
+2026-12-21 00:04:23 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_3 | 9.4s | finish=FinishReason.STOP
+2026-12-21 00:04:28 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_4 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:04:34 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_5 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:04:39 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_6 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:04:41 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_7 | 9.5s | finish=FinishReason.STOP
+2026-12-21 00:04:46 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_8 | 10.3s | finish=FinishReason.STOP
+2026-12-21 00:04:50 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r0_9 | 9.1s | finish=FinishReason.STOP
+2026-12-21 00:04:58 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg126_ai_plain_r0_0 | 13.1s | finish=FinishReason.STOP
+2026-12-21 00:05:00 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg126_ai_plain_r0_1 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:05:04 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg126_ai_plain_r0_2 | 10.4s | finish=FinishReason.STOP
+2026-12-21 00:05:09 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg126_ai_plain_r0_3 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:05:13 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg126_ai_plain_r0_5 | 5.4s | finish=FinishReason.STOP
+2026-12-21 00:05:14 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg126_ai_plain_r0_4 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:05:24 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg126_ai_styled_r0_0 | 11.7s | finish=FinishReason.STOP
+2026-12-21 00:05:26 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg126_ai_styled_r0_1 | 9.3s | finish=FinishReason.STOP
+2026-12-21 00:05:32 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg126_ai_styled_r0_2 | 10.6s | finish=FinishReason.STOP
+2026-12-21 00:05:36 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg126_ai_styled_r0_3 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:05:40 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg126_ai_styled_r0_5 | 5.2s | finish=FinishReason.STOP
+2026-12-21 00:05:42 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg126_ai_styled_r0_4 | 11.7s | finish=FinishReason.STOP
+2026-12-21 00:05:48 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_0 | 9.1s | finish=FinishReason.STOP
+2026-12-21 00:05:56 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_1 | 12.7s | finish=FinishReason.STOP
+2026-12-21 00:06:00 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_2 | 12.0s | finish=FinishReason.STOP
+2026-12-21 00:06:01 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_3 | 7.9s | finish=FinishReason.STOP
+2026-12-21 00:06:09 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_4 | 11.7s | finish=FinishReason.STOP
+2026-12-21 00:06:10 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_5 | 8.8s | finish=FinishReason.STOP
+2026-12-21 00:06:18 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_6 | 12.0s | finish=FinishReason.STOP
+2026-12-21 00:06:22 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_7 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:06:29 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_8 | 14.1s | finish=FinishReason.STOP
+2026-12-21 00:06:32 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_9 | 12.2s | finish=FinishReason.STOP
+2026-12-21 00:06:37 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_10 | 13.1s | finish=FinishReason.STOP
+2026-12-21 00:06:39 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_12 | 4.9s | finish=FinishReason.STOP
+2026-12-21 00:06:39 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r0_11 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:06:54 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_1 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:06:59 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_2 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:07:05 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_3 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:07:12 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_4 | 13.2s | finish=FinishReason.STOP
+2026-12-21 00:07:17 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_5 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:07:27 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_7 | 10.5s | finish=FinishReason.STOP
+2026-12-21 00:07:35 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_0 | 56.8s | finish=FinishReason.STOP
+2026-12-21 00:07:39 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_8 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:07:45 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_9 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:07:50 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_10 | 10.3s | finish=FinishReason.STOP
+2026-12-21 00:07:56 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_12 | 5.9s | finish=FinishReason.STOP
+2026-12-21 00:07:56 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_11 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:08:08 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_0 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:08:10 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_1 | 9.8s | finish=FinishReason.STOP
+2026-12-21 00:08:17 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_2 | 8.9s | finish=FinishReason.STOP
+2026-12-21 00:08:22 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_3 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:08:27 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_4 | 10.5s | finish=FinishReason.STOP
+2026-12-21 00:08:32 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_5 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:08:39 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_6 | 11.7s | finish=FinishReason.STOP
+2026-12-21 00:08:42 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_7 | 10.3s | finish=FinishReason.STOP
+2026-12-21 00:08:50 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r0_8 | 10.9s | finish=FinishReason.STOP
+2026-12-21 00:08:54 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_0 | 10.6s | finish=FinishReason.STOP
+2026-12-21 00:08:54 | 02_dataset_v2    | WARNING  | gen_pg244_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 3849)
+2026-12-21 00:09:02 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_1 | 12.1s | finish=FinishReason.STOP
+2026-12-21 00:09:06 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_2 | 12.0s | finish=FinishReason.STOP
+2026-12-21 00:09:11 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_3 | 9.5s | finish=FinishReason.STOP
+2026-12-21 00:09:16 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_4 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:09:23 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_5 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:09:25 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_6 | 9.4s | finish=FinishReason.STOP
+2026-12-21 00:09:33 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_7 | 10.6s | finish=FinishReason.STOP
+2026-12-21 00:09:35 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r0_8 | 8.1s | finish=FinishReason.STOP
+2026-12-21 00:09:43 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_0 | 9.5s | finish=FinishReason.STOP
+2026-12-21 00:09:48 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_1 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:09:53 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_2 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:10:01 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_3 | 12.9s | finish=FinishReason.STOP
+2026-12-21 00:10:02 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_4 | 8.8s | finish=FinishReason.STOP
+2026-12-21 00:10:10 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_5 | 8.5s | finish=FinishReason.STOP
+2026-12-21 00:10:19 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_6 | 12.7s | finish=FinishReason.STOP
+2026-12-21 00:10:22 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_7 | 11.7s | finish=FinishReason.STOP
+2026-12-21 00:10:34 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_9 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:10:45 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_0 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:10:55 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_1 | 10.5s | finish=FinishReason.STOP
+2026-12-21 00:11:06 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_2 | 10.9s | finish=FinishReason.STOP
+2026-12-21 00:11:20 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_3 | 13.6s | finish=FinishReason.STOP
+2026-12-21 00:11:29 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_4 | 9.1s | finish=FinishReason.STOP
+2026-12-21 00:11:40 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_5 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:11:43 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r0_8 | 84.2s | finish=FinishReason.STOP
+2026-12-21 00:11:44 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r0_6 | 271.8s | finish=FinishReason.STOP
+2026-12-21 00:11:51 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_6 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:11:54 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_7 | 9.4s | finish=FinishReason.STOP
+2026-12-21 00:11:59 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_8 | 10.4s | finish=FinishReason.STOP
+2026-12-21 00:12:05 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r0_9 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:12:08 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_0 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:12:15 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_1 | 12.8s | finish=FinishReason.STOP
+2026-12-21 00:12:17 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_2 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:12:23 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_3 | 11.2s | finish=FinishReason.STOP
+2026-12-21 00:12:29 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_4 | 13.0s | finish=FinishReason.STOP
+2026-12-21 00:12:32 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_5 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:12:36 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_6 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:12:40 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_7 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:12:44 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_8 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:12:44 | 02_dataset_v2    | WARNING  | gen_pg766_ai_plain_r0_8 unparseable: Expecting value: line 10 column 5 (char 3422)
+2026-12-21 00:12:50 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r0_9 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:12:53 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_0 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:13:00 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_1 | 12.2s | finish=FinishReason.STOP
+2026-12-21 00:13:02 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_2 | 10.3s | finish=FinishReason.STOP
+2026-12-21 00:13:11 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_3 | 14.4s | finish=FinishReason.STOP
+2026-12-21 00:13:12 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_4 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:13:16 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_5 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:13:21 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_6 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:13:27 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_7 | 11.7s | finish=FinishReason.STOP
+2026-12-21 00:13:30 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_8 | 9.8s | finish=FinishReason.STOP
+2026-12-21 00:13:35 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r0_9 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:13:39 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_0 | 10.4s | finish=FinishReason.STOP
+2026-12-21 00:13:43 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_1 | 9.4s | finish=FinishReason.STOP
+2026-12-21 00:13:49 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_2 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:13:53 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_3 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:13:57 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_4 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:14:02 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_5 | 10.6s | finish=FinishReason.STOP
+2026-12-21 00:14:06 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_6 | 9.6s | finish=FinishReason.STOP
+2026-12-21 00:14:10 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_7 | 9.6s | finish=FinishReason.STOP
+2026-12-21 00:14:16 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_8 | 10.5s | finish=FinishReason.STOP
+2026-12-21 00:14:22 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_9 | 12.9s | finish=FinishReason.STOP
+2026-12-21 00:14:26 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_10 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:14:29 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_12 | 5.9s | finish=FinishReason.STOP
+2026-12-21 00:14:30 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r0_11 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:14:39 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_0 | 11.2s | finish=FinishReason.STOP
+2026-12-21 00:14:41 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_1 | 8.6s | finish=FinishReason.STOP
+2026-12-21 00:14:47 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_2 | 10.4s | finish=FinishReason.STOP
+2026-12-21 00:14:51 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_3 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:14:57 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_4 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:15:01 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_5 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:15:05 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_6 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:15:08 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_7 | 9.1s | finish=FinishReason.STOP
+2026-12-21 00:15:17 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_8 | 13.0s | finish=FinishReason.STOP
+2026-12-21 00:15:20 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_9 | 12.0s | finish=FinishReason.STOP
+2026-12-21 00:15:23 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_10 | 10.3s | finish=FinishReason.STOP
+2026-12-21 00:15:27 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_11 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:15:27 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r0_12 | 5.9s | finish=FinishReason.STOP
+2026-12-21 00:15:36 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_0 | 9.6s | finish=FinishReason.STOP
+2026-12-21 00:15:42 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_1 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:15:48 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_2 | 12.7s | finish=FinishReason.STOP
+2026-12-21 00:15:54 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_3 | 14.2s | finish=FinishReason.STOP
+2026-12-21 00:15:54 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_4 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:16:00 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_5 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:16:04 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_6 | 10.4s | finish=FinishReason.STOP
+2026-12-21 00:16:08 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_7 | 9.6s | finish=FinishReason.STOP
+2026-12-21 00:16:13 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_8 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:16:19 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_9 | 11.5s | finish=FinishReason.STOP
+2026-12-21 00:16:22 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_10 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:16:26 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_12 | 5.4s | finish=FinishReason.STOP
+2026-12-21 00:16:29 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r0_11 | 12.7s | finish=FinishReason.STOP
+2026-12-21 00:16:39 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_0 | 13.3s | finish=FinishReason.STOP
+2026-12-21 00:16:41 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_1 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:16:46 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_2 | 12.1s | finish=FinishReason.STOP
+2026-12-21 00:16:49 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_3 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:16:53 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_4 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:17:00 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_5 | 12.7s | finish=FinishReason.STOP
+2026-12-21 00:17:03 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_6 | 10.6s | finish=FinishReason.STOP
+2026-12-21 00:17:06 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_7 | 9.2s | finish=FinishReason.STOP
+2026-12-21 00:17:13 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_8 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:17:18 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_9 | 12.5s | finish=FinishReason.STOP
+2026-12-21 00:17:21 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_10 | 10.9s | finish=FinishReason.STOP
+2026-12-21 00:17:23 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_12 | 3.9s | finish=FinishReason.STOP
+2026-12-21 00:17:27 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r0_11 | 12.3s | finish=FinishReason.STOP
+2026-12-21 00:17:35 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_0 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:17:35 | 02_dataset_v2    | WARNING  | gen_pg903_ai_plain_r0_0 unparseable: Expecting value: line 10 column 5 (char 4092)
+2026-12-21 00:17:38 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_1 | 9.6s | finish=FinishReason.STOP
+2026-12-21 00:17:45 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_2 | 12.6s | finish=FinishReason.STOP
+2026-12-21 00:17:47 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_3 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:17:54 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_4 | 12.7s | finish=FinishReason.STOP
+2026-12-21 00:17:56 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_5 | 9.8s | finish=FinishReason.STOP
+2026-12-21 00:18:02 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_6 | 11.5s | finish=FinishReason.STOP
+2026-12-21 00:18:05 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_7 | 9.5s | finish=FinishReason.STOP
+2026-12-21 00:18:09 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_8 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:18:15 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r0_9 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:18:21 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_0 | 12.0s | finish=FinishReason.STOP
+2026-12-21 00:18:21 | 02_dataset_v2    | WARNING  | gen_pg903_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 4082)
+2026-12-21 00:18:23 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_1 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:18:30 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_2 | 12.1s | finish=FinishReason.STOP
+2026-12-21 00:18:31 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_3 | 8.7s | finish=FinishReason.STOP
+2026-12-21 00:18:38 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_4 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:18:42 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_5 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:18:45 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_6 | 9.3s | finish=FinishReason.STOP
+2026-12-21 00:18:50 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_7 | 9.5s | finish=FinishReason.STOP
+2026-12-21 00:18:56 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_8 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:19:01 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r0_9 | 12.2s | finish=FinishReason.STOP
+2026-12-21 00:19:05 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_0 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:19:10 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_1 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:19:11 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_2 | 8.4s | finish=FinishReason.STOP
+2026-12-21 00:19:17 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_3 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:19:23 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_4 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:19:26 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_5 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:19:31 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_6 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:19:34 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_7 | 9.2s | finish=FinishReason.STOP
+2026-12-21 00:19:39 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_8 | 9.5s | finish=FinishReason.STOP
+2026-12-21 00:19:45 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1023_ai_plain_r0_9 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:19:48 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_0 | 9.1s | finish=FinishReason.STOP
+2026-12-21 00:19:54 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_1 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:20:00 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_2 | 12.3s | finish=FinishReason.STOP
+2026-12-21 00:20:02 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_3 | 9.5s | finish=FinishReason.STOP
+2026-12-21 00:20:09 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_4 | 12.0s | finish=FinishReason.STOP
+2026-12-21 00:20:12 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_5 | 10.4s | finish=FinishReason.STOP
+2026-12-21 00:20:19 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_6 | 13.2s | finish=FinishReason.STOP
+2026-12-21 00:20:20 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_7 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:20:24 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_8 | 9.1s | finish=FinishReason.STOP
+2026-12-21 00:20:30 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1023_ai_styled_r0_9 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:20:35 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_0 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:20:41 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_1 | 12.6s | finish=FinishReason.STOP
+2026-12-21 00:20:45 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_2 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:20:49 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_3 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:20:49 | 02_dataset_v2    | WARNING  | gen_pg1400_ai_plain_r0_3 unparseable: Expecting value: line 10 column 5 (char 4317)
+2026-12-21 00:20:53 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_4 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:20:59 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_5 | 12.7s | finish=FinishReason.STOP
+2026-12-21 00:21:01 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_6 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:21:06 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_7 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:21:10 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_8 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:21:14 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r0_9 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:21:20 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_0 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:21:24 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_1 | 10.9s | finish=FinishReason.STOP
+2026-12-21 00:21:29 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_2 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:21:34 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_3 | 12.2s | finish=FinishReason.STOP
+2026-12-21 00:21:39 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_4 | 12.2s | finish=FinishReason.STOP
+2026-12-21 00:21:41 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_5 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:21:48 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_6 | 12.5s | finish=FinishReason.STOP
+2026-12-21 00:21:52 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_7 | 12.1s | finish=FinishReason.STOP
+2026-12-21 00:21:55 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_8 | 9.8s | finish=FinishReason.STOP
+2026-12-21 00:22:01 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg1400_ai_styled_r0_9 | 11.5s | finish=FinishReason.STOP
+2026-12-21 00:22:06 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2097_ai_plain_r0_0 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:22:08 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2097_ai_plain_r0_1 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:22:14 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2097_ai_plain_r0_2 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:22:17 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2097_ai_plain_r0_3 | 9.6s | finish=FinishReason.STOP
+2026-12-21 00:22:22 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2097_ai_plain_r0_4 | 9.8s | finish=FinishReason.STOP
+2026-12-21 00:22:27 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2097_ai_styled_r0_0 | 10.5s | finish=FinishReason.STOP
+2026-12-21 00:22:32 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2097_ai_styled_r0_1 | 11.6s | finish=FinishReason.STOP
+2026-12-21 00:22:37 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2097_ai_styled_r0_2 | 12.2s | finish=FinishReason.STOP
+2026-12-21 00:22:40 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2097_ai_styled_r0_3 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:22:44 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2097_ai_styled_r0_4 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:22:51 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_0 | 12.3s | finish=FinishReason.STOP
+2026-12-21 00:22:57 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_2 | 9.3s | finish=FinishReason.STOP
+2026-12-21 00:22:58 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_1 | 14.7s | finish=FinishReason.STOP
+2026-12-21 00:22:58 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_plain_r0_1 unparseable: Expecting value: line 10 column 5 (char 3370)
+2026-12-21 00:23:02 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_3 | 9.6s | finish=FinishReason.STOP
+2026-12-21 00:23:08 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_4 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:23:12 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_5 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:23:17 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_6 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:23:23 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_7 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:23:23 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_plain_r0_7 unparseable: Expecting value: line 10 column 5 (char 4145)
+2026-12-21 00:23:24 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_8 | 8.6s | finish=FinishReason.STOP
+2026-12-21 00:23:31 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r0_9 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:23:33 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_0 | 9.0s | finish=FinishReason.STOP
+2026-12-21 00:23:39 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_1 | 10.5s | finish=FinishReason.STOP
+2026-12-21 00:23:42 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_2 | 8.9s | finish=FinishReason.STOP
+2026-12-21 00:23:42 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_styled_r0_2 unparseable: Expecting value: line 10 column 5 (char 3482)
+2026-12-21 00:23:48 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_3 | 10.6s | finish=FinishReason.STOP
+2026-12-21 00:23:51 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_4 | 8.9s | finish=FinishReason.STOP
+2026-12-21 00:24:01 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_6 | 10.3s | finish=FinishReason.STOP
+2026-12-21 00:24:02 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_5 | 15.3s | finish=FinishReason.STOP
+2026-12-21 00:24:06 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_7 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:24:13 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_8 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:24:16 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r0_9 | 10.3s | finish=FinishReason.STOP
+2026-12-21 00:24:16 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_styled_r0_9 unparseable: Expecting value: line 10 column 5 (char 4473)
+2026-12-21 00:24:20 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_0 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:24:25 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_1 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:24:28 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_2 | 8.6s | finish=FinishReason.STOP
+2026-12-21 00:24:34 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_3 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:24:38 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_4 | 9.4s | finish=FinishReason.STOP
+2026-12-21 00:24:44 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_5 | 10.8s | finish=FinishReason.STOP
+2026-12-21 00:24:48 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_6 | 10.5s | finish=FinishReason.STOP
+2026-12-21 00:24:50 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_8 | 3.2s | finish=FinishReason.STOP
+2026-12-21 00:24:52 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r0_7 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:25:01 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_0 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:25:06 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_1 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:25:06 | 02_dataset_v2    | WARNING  | gen_pg3289_ai_styled_r0_1 unparseable: Expecting value: line 10 column 5 (char 4235)
+2026-12-21 00:25:14 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_2 | 14.1s | finish=FinishReason.STOP
+2026-12-21 00:25:16 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_3 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:25:20 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_4 | 11.5s | finish=FinishReason.STOP
+2026-12-21 00:25:25 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_5 | 11.2s | finish=FinishReason.STOP
+2026-12-21 00:25:28 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_6 | 9.8s | finish=FinishReason.STOP
+2026-12-21 00:25:31 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_8 | 3.4s | finish=FinishReason.STOP
+2026-12-21 00:25:32 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r0_7 | 8.6s | finish=FinishReason.STOP
+2026-12-21 00:25:43 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_0 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:25:48 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_1 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:25:53 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_2 | 12.1s | finish=FinishReason.STOP
+2026-12-21 00:25:53 | 02_dataset_v2    | WARNING  | gen_pg18247_ai_plain_r0_2 unparseable: Expecting value: line 10 column 5 (char 3861)
+2026-12-21 00:25:57 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_3 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:25:57 | 02_dataset_v2    | WARNING  | gen_pg18247_ai_plain_r0_3 unparseable: Expecting value: line 10 column 5 (char 3774)
+2026-12-21 00:26:00 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_4 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:26:05 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_5 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:26:11 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_6 | 11.5s | finish=FinishReason.STOP
+2026-12-21 00:26:14 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_7 | 10.0s | finish=FinishReason.STOP
+2026-12-21 00:26:18 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_8 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:26:24 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_9 | 11.8s | finish=FinishReason.STOP
+2026-12-21 00:26:29 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_10 | 11.5s | finish=FinishReason.STOP
+2026-12-21 00:26:31 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_12 | 5.2s | finish=FinishReason.STOP
+2026-12-21 00:26:32 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r0_11 | 10.2s | finish=FinishReason.STOP
+2026-12-21 00:26:41 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_0 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:26:46 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_1 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:26:49 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_2 | 9.7s | finish=FinishReason.STOP
+2026-12-21 00:26:54 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_3 | 9.8s | finish=FinishReason.STOP
+2026-12-21 00:27:00 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_4 | 11.0s | finish=FinishReason.STOP
+2026-12-21 00:27:05 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_5 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:27:09 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_6 | 11.3s | finish=FinishReason.STOP
+2026-12-21 00:27:11 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_7 | 9.1s | finish=FinishReason.STOP
+2026-12-21 00:27:16 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_8 | 9.3s | finish=FinishReason.STOP
+2026-12-21 00:27:22 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_9 | 10.7s | finish=FinishReason.STOP
+2026-12-21 00:27:28 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_10 | 12.1s | finish=FinishReason.STOP
+2026-12-21 00:27:31 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_12 | 6.1s | finish=FinishReason.STOP
+2026-12-21 00:27:31 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r0_11 | 11.4s | finish=FinishReason.STOP
+2026-12-21 00:27:31 | 02_dataset_v2    | INFO     | generation round 1: 112 slots in 42 calls
+2026-12-21 00:27:39 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r1_1 | 2.8s | finish=FinishReason.STOP
+2026-12-21 00:27:42 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg84_ai_plain_r1_0 | 10.1s | finish=FinishReason.STOP
+2026-12-21 00:27:46 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg84_ai_styled_r1_0 | 5.2s | finish=FinishReason.STOP
+2026-12-21 00:27:50 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg98_ai_plain_r1_0 | 4.6s | finish=FinishReason.STOP
+2026-12-21 00:27:57 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r1_1 | 3.0s | finish=FinishReason.STOP
+2026-12-21 00:28:01 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg98_ai_styled_r1_0 | 11.9s | finish=FinishReason.STOP
+2026-12-21 00:28:04 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg126_ai_styled_r1_0 | 5.8s | finish=FinishReason.STOP
+2026-12-21 00:28:11 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r1_0 | 8.5s | finish=FinishReason.STOP
+2026-12-21 00:28:13 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r1_1 | 5.5s | finish=FinishReason.STOP
+2026-12-21 00:28:20 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r1_1 | 3.9s | finish=FinishReason.STOP
+2026-12-21 00:28:22 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg139_ai_styled_r1_0 | 10.4s | finish=FinishReason.STOP
+2026-12-21 00:28:27 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg244_ai_plain_r1_0 | 6.5s | finish=FinishReason.STOP
+2026-12-21 00:28:33 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r1_1 | 2.9s | finish=FinishReason.STOP
+2026-12-21 00:28:35 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg244_ai_styled_r1_0 | 9.9s | finish=FinishReason.STOP
+2026-12-21 00:28:39 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg730_ai_plain_r1_0 | 4.4s | finish=FinishReason.STOP
+2026-12-21 00:28:41 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg730_ai_styled_r1_0 | 2.4s | finish=FinishReason.STOP
+2026-12-21 00:28:52 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r1_0 | 9.0s | finish=FinishReason.STOP
+2026-12-21 00:28:53 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg766_ai_plain_r1_1 | 5.5s | finish=FinishReason.STOP
+2026-12-21 00:28:55 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r1_0 | 2.7s | finish=FinishReason.STOP
+2026-12-21 00:29:05 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r1_1 | 3.7s | finish=FinishReason.STOP
+2026-12-21 00:29:11 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg786_ai_plain_r1_0 | 13.7s | finish=FinishReason.STOP
+2026-12-21 00:29:14 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r1_0 | 3.6s | finish=FinishReason.STOP
+2026-12-21 00:29:17 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r1_0 | 11.5s | finish=FinishReason.STOP
+2026-12-21 00:29:21 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg883_ai_styled_r1_0 | 6.1s | finish=FinishReason.STOP
+2026-12-21 00:29:30 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg903_ai_plain_r1_0 | 11.1s | finish=FinishReason.STOP
+2026-12-21 00:29:32 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r1_1 | 3.8s | finish=FinishReason.STOP
+2026-12-21 00:29:45 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2097_ai_plain_r1_0 | 2.8s | finish=FinishReason.STOP
+2026-12-21 00:29:45 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r1_0 | 12.1s | finish=FinishReason.STOP
+2026-12-21 00:30:04 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r1_0 | 8.7s | finish=FinishReason.STOP
+2026-12-21 00:30:14 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r1_0 | 9.4s | finish=FinishReason.STOP
+2026-12-21 00:30:46 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r1_1 | 45.7s | finish=FinishReason.STOP
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | === NEW RUN 20261221T075731Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | RUN_MODE=build | dataset=v2_scene_crop | splits=['train', 'val', 'test_id', 'test_ood'] | config_hash=48d49f20683a | books to build=[1400, 730, 766, 98, 1023, 786, 883, 244, 2097, 2852, 3289, 903, 139, 126, 84, 18247]
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | DECISION D2-01 | Versioned folders per dataset + new log file | Everything for this dataset lives under its own name; the pilot's files and log are never overwritten.
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | DECISION D2-02 | Drop every paragraph with double or single-quote quotation marks (human); AI told + validated the same | Removes the quote-mark shortcut seen in the pilot (0.23 vs 0.00 per 100 words).
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | DECISION D2-03 | Cap human paragraphs at 3 proper-noun tokens; AI: no names + author-specific blocklist; names kept as analysis variable; names-free subset ablation | Reduces name shortcut without erasing natural text; masking would create a [NAME] token shortcut.
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | DECISION D2-07 | Lite model for briefs/labels; ONE model for all generation | Avoids a second variable (generator identity) inside the AI classes.
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | DECISION D2-08 | Session call budget, pacing, 429 retry-after, per-day stop, resumable cells | Free-tier quotas (15 RPM, 500 RPD per model).
+2026-12-21 13:27:31 | 02_dataset_v2    | INFO     | DECISION D2-09 | 400 train + 100 val per class now; tests later with frozen pipeline | API budget and 3-day deadline; pipeline frozen after dry run.
+2026-12-21 13:27:32 | 02_dataset_v2    | INFO     | verified 16 books
+2026-12-21 13:27:32 | 02_dataset_v2    | INFO     | unit tests passed
+2026-12-21 13:27:40 | 02_dataset_v2    | INFO     | paragraph funnel:
+status                                 bad_ending  boilerplate  caps  digits  empty   ok  quotes  too_long  too_many_names  too_short  verse  TOTAL_blocks
+title                                                                                                                                                     
+A Study in Scarlet [train]                      1            0    27       0      0   46      60        25              16        630      2           807
+A Tale of Two Cities [train]                    2            0    78       0     10  132      88        53              52       2899      2          3316
+Bleak House [train]                             1            0   105       0      0  340     422       143              85       6187     13          7296
+David Copperfield [train]                       6            0    98       1      0  413     329       141              87       6091      7          7173
+Frankenstein; or, The mode [test_ood]           3            0     2       0      0  112     111        74              11        476      3           792
+Great Expectations [train]                      0            0    88       0      0  202     173        81              70       3277      3          3894
+Hard Times [val]                                0            1    52       0      4   76     114        41              14       1962      1          2265
+Oliver Twist [train]                            4            0    38       0      0  159      85        39              31       3505     26          3887
+Our Mutual Friend [test_id]                     1            0   133       0      0  113     315       116             123       7739     17          8557
+The Hound of the Baskervil [train]              0            0    14       1      0   46      59        43              11       1284     26          1484
+The Last Man [test_ood]                         9            0    37       0      0  188     135       309             100        435     21          1234
+The Lost World [val]                            2            0    29       1      0  120      59        68              22        921      2          1224
+The Poison Belt [test_id]                       1            0    15       0      0   23      34        26               3        472      2           576
+The Sign of the Four [train]                    0            0     4       2      0   20      69        33               7        650      0           785
+The Valley of Fear [train]                      0            0    13       4      0   37      72         5              31       1361      2          1525
+The White Company [train]                       0            0    36       0      0   68     144       113              37       1650     11          2059
+2026-12-21 13:27:40 | 02_dataset_v2    | INFO     | blocklist: 80 author-specific names, e.g. ['oliver', 'joe', 'richard', 'copperfield', 'traddles', 'dora', 'leicester', 'agnes', 'holmes', 'ada', 'steerforth', 'alleyne', 'nigel', 'dedlock', 'charley', 'sikes', 'pip', 'jew', 'murdstone', 'havisham']
+2026-12-21 13:27:42 | 02_dataset_v2    | INFO     | topic pool: 1310 paragraphs from 10 train novels
+2026-12-21 13:27:45 | 02_dataset_v2    | INFO     | flash models visible: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-21 13:27:45 | 02_dataset_v2    | INFO     | loaded 462 cached calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\v2_scene_crop\gemini_calls.jsonl
+2026-12-21 13:27:45 | 02_dataset_v2    | INFO     | DECISION D2-05 | NMF topics (train-fit, K=8) used for balanced sampling and reporting; briefs control content | Topic balance without relying on coarse topics for content.
+2026-12-21 13:27:45 | 02_dataset_v2    | INFO     | PLAN: 700 triplets from 16 books | [{'stage': 'briefs + labels', 'model': 'gemini-3.5-flash-lite', 'calls_est': 139, 'budget': 450}, {'stage': 'generation', 'model': 'gemini-3.1-flash-lite', 'calls_est': 427, 'budget': 450}]
+2026-12-21 13:27:46 | 02_dataset_v2    | WARNING  | pool pg786 (round 0): non-adjacency relaxed to reach 75
+2026-12-21 13:27:46 | 02_dataset_v2    | WARNING  | pool pg244 (round 0): only 46 available, wanted 60
+2026-12-21 13:27:46 | 02_dataset_v2    | WARNING  | pool pg2097 (round 0): only 20 available, wanted 60
+2026-12-21 13:27:46 | 02_dataset_v2    | WARNING  | pool pg2852 (round 0): only 46 available, wanted 60
+2026-12-21 13:27:46 | 02_dataset_v2    | WARNING  | pool pg3289 (round 0): only 37 available, wanted 60
+2026-12-21 13:27:46 | 02_dataset_v2    | WARNING  | pool pg126 (round 0): only 23 available, wanted 75
+2026-12-21 13:27:46 | 02_dataset_v2    | INFO     | brief stage round 0: 95 calls
+2026-12-21 13:27:46 | 02_dataset_v2    | INFO     | brief outcomes: {'ok': 801, 'no_scene': 75, 'brief_leaks_name': 31}
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg1400: pool=60, valid briefs=55, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg730: pool=60, valid briefs=54, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg766: pool=60, valid briefs=48, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg98: pool=60, valid briefs=54, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg1023: pool=60, valid briefs=53, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg786: pool=75, valid briefs=67, need=50
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg883: pool=75, valid briefs=66, need=50
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg244: pool=46, valid briefs=36, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | WARNING  | final pg244: only 36 available, wanted 40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg2097: pool=20, valid briefs=20, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | WARNING  | final pg2097: only 20 available, wanted 40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg2852: pool=46, valid briefs=44, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | WARNING  | final pg2852: non-adjacency relaxed to reach 40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg3289: pool=37, valid briefs=33, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | WARNING  | final pg3289: only 33 available, wanted 40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg903: pool=60, valid briefs=53, need=40
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg139: pool=75, valid briefs=71, need=50
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg126: pool=23, valid briefs=22, need=50
+2026-12-21 13:27:52 | 02_dataset_v2    | WARNING  | final pg126: only 22 available, wanted 50
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg84: pool=75, valid briefs=64, need=50
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | pg18247: pool=75, valid briefs=61, need=50
+2026-12-21 13:27:52 | 02_dataset_v2    | INFO     | topic x split (human):
+split     test_id  test_ood  train  val  All
+topic_id                                    
+0               6        18     27   10   61
+1              15        12     76   16  119
+2              16        21     76   24  137
+3               9         8     48   12   77
+4               7         4     32    6   49
+5              10        17     42   17   86
+6               9        20     62   15  106
+7               0         0      6    0    6
+All            72       100    369  100  641
+2026-12-21 13:27:54 | 02_dataset_v2    | INFO     | generation round 0: 1282 slots in 328 calls
+2026-12-21 13:27:54 | 02_dataset_v2    | WARNING  | gen_pg84_ai_plain_r0_11 unparseable: Expecting value: line 10 column 5 (char 4220)
+2026-12-21 13:27:54 | 02_dataset_v2    | WARNING  | gen_pg98_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 4195)
+2026-12-21 13:27:54 | 02_dataset_v2    | WARNING  | gen_pg244_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 3849)
+2026-12-21 13:27:54 | 02_dataset_v2    | WARNING  | gen_pg766_ai_plain_r0_8 unparseable: Expecting value: line 10 column 5 (char 3422)
+2026-12-21 13:27:54 | 02_dataset_v2    | WARNING  | gen_pg903_ai_plain_r0_0 unparseable: Expecting value: line 10 column 5 (char 4092)
+2026-12-21 13:27:54 | 02_dataset_v2    | WARNING  | gen_pg903_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 4082)
+2026-12-21 13:27:55 | 02_dataset_v2    | WARNING  | gen_pg1400_ai_plain_r0_3 unparseable: Expecting value: line 10 column 5 (char 4317)
+2026-12-21 13:27:55 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_plain_r0_1 unparseable: Expecting value: line 10 column 5 (char 3370)
+2026-12-21 13:27:55 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_plain_r0_7 unparseable: Expecting value: line 10 column 5 (char 4145)
+2026-12-21 13:27:55 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_styled_r0_2 unparseable: Expecting value: line 10 column 5 (char 3482)
+2026-12-21 13:27:55 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_styled_r0_9 unparseable: Expecting value: line 10 column 5 (char 4473)
+2026-12-21 13:27:55 | 02_dataset_v2    | WARNING  | gen_pg3289_ai_styled_r0_1 unparseable: Expecting value: line 10 column 5 (char 4235)
+2026-12-21 13:27:55 | 02_dataset_v2    | WARNING  | gen_pg18247_ai_plain_r0_2 unparseable: Expecting value: line 10 column 5 (char 3861)
+2026-12-21 13:27:55 | 02_dataset_v2    | WARNING  | gen_pg18247_ai_plain_r0_3 unparseable: Expecting value: line 10 column 5 (char 3774)
+2026-12-21 13:27:55 | 02_dataset_v2    | INFO     | generation round 1: 112 slots in 42 calls
+2026-12-21 13:30:04 | 02_dataset_v2    | INFO     | generation round 0: 1282 slots in 328 calls
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg84_ai_plain_r0_11 unparseable: Expecting value: line 10 column 5 (char 4220)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg98_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 4195)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg244_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 3849)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg766_ai_plain_r0_8 unparseable: Expecting value: line 10 column 5 (char 3422)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg903_ai_plain_r0_0 unparseable: Expecting value: line 10 column 5 (char 4092)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg903_ai_styled_r0_0 unparseable: Expecting value: line 10 column 5 (char 4082)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg1400_ai_plain_r0_3 unparseable: Expecting value: line 10 column 5 (char 4317)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_plain_r0_1 unparseable: Expecting value: line 10 column 5 (char 3370)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_plain_r0_7 unparseable: Expecting value: line 10 column 5 (char 4145)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_styled_r0_2 unparseable: Expecting value: line 10 column 5 (char 3482)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg2852_ai_styled_r0_9 unparseable: Expecting value: line 10 column 5 (char 4473)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg3289_ai_styled_r0_1 unparseable: Expecting value: line 10 column 5 (char 4235)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg18247_ai_plain_r0_2 unparseable: Expecting value: line 10 column 5 (char 3861)
+2026-12-21 13:30:04 | 02_dataset_v2    | WARNING  | gen_pg18247_ai_plain_r0_3 unparseable: Expecting value: line 10 column 5 (char 3774)
+2026-12-21 13:30:04 | 02_dataset_v2    | INFO     | generation round 1: 112 slots in 42 calls
+2026-12-21 13:30:12 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg1400_ai_plain_r1_1 | 3.3s | finish=FinishReason.STOP
+2026-12-21 13:30:18 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg903_ai_styled_r1_0 | 13.6s | finish=FinishReason.STOP
+2026-12-21 13:30:27 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r1_0 | 13.5s | finish=FinishReason.STOP
+2026-12-21 13:30:30 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r1_1 | 7.0s | finish=FinishReason.STOP
+2026-12-21 13:30:32 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg2852_ai_plain_r1_1 | 14.0s | finish=FinishReason.STOP
+2026-12-21 13:30:39 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r1_0 | 11.9s | finish=FinishReason.STOP
+2026-12-21 13:30:44 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r1_1 | 12.9s | finish=FinishReason.STOP
+2026-12-21 13:30:50 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r1_0 | 9.0s | finish=FinishReason.STOP
+2026-12-21 13:30:57 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r1_0 | 7.4s | finish=FinishReason.STOP
+2026-12-21 13:30:57 | 02_dataset_v2    | WARNING  | gen_pg18247_ai_styled_r1_0 unparseable: Expecting value: line 10 column 5 (char 4216)
+2026-12-21 13:31:05 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r1_1 | 20.0s | finish=FinishReason.STOP
+2026-12-21 13:32:35 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r1_2 | 119.1s | finish=FinishReason.STOP
+2026-12-21 13:32:35 | 02_dataset_v2    | INFO     | generation round 2: 15 slots in 9 calls
+2026-12-21 13:32:41 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r2_0 | 5.9s | finish=FinishReason.STOP
+2026-12-21 13:32:45 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg766_ai_styled_r2_0 | 5.5s | finish=FinishReason.STOP
+2026-12-21 13:32:49 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg786_ai_styled_r2_0 | 5.3s | finish=FinishReason.STOP
+2026-12-21 13:32:56 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg883_ai_plain_r2_0 | 7.1s | finish=FinishReason.STOP
+2026-12-21 13:33:08 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg3289_ai_plain_r2_0 | 10.1s | finish=FinishReason.STOP
+2026-12-21 13:33:08 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r2_0 | 6.2s | finish=FinishReason.STOP
+2026-12-21 13:33:14 | 02_dataset_v2    | WARNING  | API error (ai_styled, try 1/6): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again  -> waiting 2s
+2026-12-21 13:33:18 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg18247_ai_plain_r2_0 | 9.7s | finish=FinishReason.STOP
+2026-12-21 13:33:27 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r2_0 | 9.7s | finish=FinishReason.STOP
+2026-12-21 13:33:27 | 02_dataset_v2    | WARNING  | gen_pg18247_ai_styled_r2_0 unparseable: Expecting value: line 10 column 5 (char 4243)
+2026-12-21 13:33:59 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg2852_ai_styled_r2_0 | 65.6s | finish=FinishReason.STOP
+2026-12-21 13:33:59 | 02_dataset_v2    | INFO     | generation round 3: 5 slots in 3 calls
+2026-12-21 13:34:13 | 02_dataset_v2    | DEBUG    | API ok | ai_plain | gen_pg139_ai_plain_r3_0 | 14.3s | finish=FinishReason.STOP
+2026-12-21 13:34:15 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg18247_ai_styled_r3_0 | 6.8s | finish=FinishReason.STOP
+2026-12-21 13:34:17 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r3_0 | 13.7s | finish=FinishReason.STOP
+2026-12-21 13:34:17 | 02_dataset_v2    | INFO     | generation round 4: 1 slots in 1 calls
+2026-12-21 13:34:22 | 02_dataset_v2    | DEBUG    | API ok | ai_styled | gen_pg3289_ai_styled_r4_0 | 4.7s | finish=FinishReason.STOP
+2026-12-21 13:34:22 | 02_dataset_v2    | INFO     | generation finished: ok=1282 failed=0
+2026-12-21 13:34:22 | 02_dataset_v2    | INFO     | rejection reasons (all rounds): {'bad_structure': 71, 'too_short': 52, 'forbidden_name': 10}
+2026-12-21 13:34:22 | 02_dataset_v2    | INFO     | DECISION D2-06 | Crop: 5 paragraphs per scene, keep #3 (fallback 2,4); plain/styled never share a call; per-book batches | Fragment-like AI text, no cross-contamination, stable cache keys.
+2026-12-21 13:34:22 | 02_dataset_v2    | INFO     | DECISION D2-04 | Batched briefs (10/call, JSON), NO_SCENE dropped, brief may not reuse paragraph names; pool oversampled 1.5x | Fine-grained content control per paragraph at ~1/10 of the API cost.
+2026-12-21 13:34:23 | 02_dataset_v2    | INFO     | all dataset assertions passed
+2026-12-21 13:34:23 | 02_dataset_v2    | INFO     | saved 1923 rows to C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\processed\v2_scene_crop\main_crop
+2026-12-21 13:34:23 | 02_dataset_v2    | INFO     | audit files written to C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\reports\v2_scene_crop\audit
+2026-12-21 13:34:25 | 02_dataset_v2    | INFO     | PROBE length_only        val acc=0.387 (chance~0.333, n_val=300)
+2026-12-21 13:34:25 | 02_dataset_v2    | INFO     | PROBE confound_bundle    val acc=0.553 (chance~0.333, n_val=300)
+2026-12-21 13:34:25 | 02_dataset_v2    | INFO     | PROBE topic_only val acc=0.333
+2026-12-21 13:34:28 | 02_dataset_v2    | INFO     | names-free subset: 212 of 641 triplets
+2026-12-21 13:34:28 | 02_dataset_v2    | INFO     | DECISION D2-11 | ablation_no_names = triplets with zero capitalized mid-sentence tokens in all three texts | Tests whether names are a shortcut without introducing a [NAME] token.
+2026-12-21 13:34:28 | 02_dataset_v2    | INFO     | manifest written: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\processed\v2_scene_crop\manifest.json
