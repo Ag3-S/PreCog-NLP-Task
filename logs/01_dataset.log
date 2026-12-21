@@ -1,0 +1,698 @@
+2026-12-20 15:28:23 | 01_dataset       | INFO     | === NEW RUN 20261220T095823Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 15:28:23 | 01_dataset       | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 16:14:25 | 01_dataset       | INFO     | SAMPLE_RUN=True | dataset_version=v0_sample | config_hash=b35276de3f37
+2026-12-20 16:14:25 | 01_dataset       | INFO     | DECISION D01 | Matched-slot 3-class design | Each human paragraph defines a slot (topic, length); one AI-plain and one AI-stylized paragraph generated per slot, so topic/length are controlled.
+2026-12-20 16:14:25 | 01_dataset       | INFO     | DECISION D02 | Split by novel + validation set + separate ID/OOD tests | Prevents book-level leakage; val used for tuning/GA; ID and OOD answer different questions.
+2026-12-20 16:14:25 | 01_dataset       | INFO     | DECISION D03 | Authors: Dickens+Doyle (train/val/test_id), Shelley (OOD) | Stylistically distinct authors; unseen-author test for generalization; Holmes-name shortcut flagged.
+2026-12-20 16:14:25 | 01_dataset       | INFO     | DECISION D05 | Equal per-novel quota, seeded non-adjacent sampling | Prevents long books dominating; reduces near-duplicate content.
+2026-12-20 16:15:26 | 01_dataset       | INFO     | SAMPLE_RUN=True | dataset_version=v0_sample | config_hash=b35276de3f37
+2026-12-20 16:15:26 | 01_dataset       | INFO     | DECISION D01 | Matched-slot 3-class design | Each human paragraph defines a slot (topic, length); one AI-plain and one AI-stylized paragraph generated per slot, so topic/length are controlled.
+2026-12-20 16:15:26 | 01_dataset       | INFO     | DECISION D02 | Split by novel + validation set + separate ID/OOD tests | Prevents book-level leakage; val used for tuning/GA; ID and OOD answer different questions.
+2026-12-20 16:15:26 | 01_dataset       | INFO     | DECISION D03 | Authors: Dickens+Doyle (train/val/test_id), Shelley (OOD) | Stylistically distinct authors; unseen-author test for generalization; Holmes-name shortcut flagged.
+2026-12-20 16:15:26 | 01_dataset       | INFO     | DECISION D05 | Equal per-novel quota, seeded non-adjacent sampling | Prevents long books dominating; reduces near-duplicate content.
+2026-12-20 16:15:30 | 01_dataset       | INFO     | pg1400: downloaded https://www.gutenberg.org/cache/epub/1400/pg1400.txt (1058204 bytes)
+2026-12-20 16:15:31 | 01_dataset       | INFO     | VERIFIED pg1400 | Great Expectations | Charles Dickens | split=train | sha=9a637118af
+2026-12-20 16:15:33 | 01_dataset       | INFO     | pg730: downloaded https://www.gutenberg.org/cache/epub/730/pg730.txt (955858 bytes)
+2026-12-20 16:15:34 | 01_dataset       | INFO     | VERIFIED pg730 | Oliver Twist | Charles Dickens | split=train | sha=6c37f41a8a
+2026-12-20 16:15:37 | 01_dataset       | INFO     | pg766: downloaded https://www.gutenberg.org/cache/epub/766/pg766.txt (2033321 bytes)
+2026-12-20 16:15:38 | 01_dataset       | INFO     | VERIFIED pg766 | David Copperfield | Charles Dickens | split=train | sha=51650d3488
+2026-12-20 16:15:40 | 01_dataset       | INFO     | pg98: downloaded https://www.gutenberg.org/cache/epub/98/pg98.txt (807197 bytes)
+2026-12-20 16:15:41 | 01_dataset       | INFO     | VERIFIED pg98 | A Tale of Two Cities | Charles Dickens | split=train | sha=d54c2b80d4
+2026-12-20 16:15:44 | 01_dataset       | INFO     | pg1023: downloaded https://www.gutenberg.org/cache/epub/1023/pg1023.txt (2044802 bytes)
+2026-12-20 16:15:45 | 01_dataset       | INFO     | VERIFIED pg1023 | Bleak House | Charles Dickens | split=train | sha=27e002dee4
+2026-12-20 16:15:47 | 01_dataset       | INFO     | pg786: downloaded https://www.gutenberg.org/cache/epub/786/pg786.txt (626278 bytes)
+2026-12-20 16:15:48 | 01_dataset       | INFO     | VERIFIED pg786 | Hard Times | Charles Dickens | split=val | sha=dd239b4a0c
+2026-12-20 16:15:50 | 01_dataset       | INFO     | pg883: downloaded https://www.gutenberg.org/cache/epub/883/pg883.txt (1924202 bytes)
+2026-12-20 16:15:51 | 01_dataset       | INFO     | VERIFIED pg883 | Our Mutual Friend | Charles Dickens | split=test_id | sha=0ef01467f5
+2026-12-20 16:15:52 | 01_dataset       | INFO     | pg244: downloaded https://www.gutenberg.org/cache/epub/244/pg244.txt (268777 bytes)
+2026-12-20 16:15:53 | 01_dataset       | INFO     | VERIFIED pg244 | A Study in Scarlet | Arthur Conan Doyle | split=train | sha=8bbec71f9f
+2026-12-20 16:15:53 | 01_dataset       | INFO     | pg2097: downloaded https://www.gutenberg.org/cache/epub/2097/pg2097.txt (261152 bytes)
+2026-12-20 16:15:54 | 01_dataset       | INFO     | VERIFIED pg2097 | The Sign of the Four | Arthur Conan Doyle | split=train | sha=4cdea89cf6
+2026-12-20 16:15:56 | 01_dataset       | INFO     | pg2852: downloaded https://www.gutenberg.org/cache/epub/2852/pg2852.txt (388057 bytes)
+2026-12-20 16:15:57 | 01_dataset       | INFO     | VERIFIED pg2852 | The Hound of the Baskervilles | Arthur Conan Doyle | split=train | sha=aea75dfb39
+2026-12-20 16:15:59 | 01_dataset       | INFO     | pg3289: downloaded https://www.gutenberg.org/cache/epub/3289/pg3289.txt (349283 bytes)
+2026-12-20 16:16:00 | 01_dataset       | INFO     | VERIFIED pg3289 | The Valley of Fear | Arthur Conan Doyle | split=train | sha=380bfdbf3a
+2026-12-20 16:16:02 | 01_dataset       | INFO     | pg903: downloaded https://www.gutenberg.org/cache/epub/903/pg903.txt (860736 bytes)
+2026-12-20 16:16:03 | 01_dataset       | INFO     | VERIFIED pg903 | The White Company | Arthur Conan Doyle | split=train | sha=c3ebc40de1
+2026-12-20 16:16:05 | 01_dataset       | INFO     | pg139: downloaded https://www.gutenberg.org/cache/epub/139/pg139.txt (451824 bytes)
+2026-12-20 16:16:06 | 01_dataset       | INFO     | VERIFIED pg139 | The Lost World | Arthur Conan Doyle | split=val | sha=9fa6ee0467
+2026-12-20 16:16:06 | 01_dataset       | INFO     | pg126: downloaded https://www.gutenberg.org/cache/epub/126/pg126.txt (187696 bytes)
+2026-12-20 16:16:07 | 01_dataset       | INFO     | VERIFIED pg126 | The Poison Belt | Arthur Conan Doyle | split=test_id | sha=86f24c0c53
+2026-12-20 16:16:09 | 01_dataset       | INFO     | pg84: downloaded https://www.gutenberg.org/cache/epub/84/pg84.txt (448885 bytes)
+2026-12-20 16:16:10 | 01_dataset       | INFO     | VERIFIED pg84 | Frankenstein; or, The modern Prometheus | Mary Wollstonecraft Shelley | split=test_ood | sha=2b97b7f8aa
+2026-12-20 16:16:12 | 01_dataset       | INFO     | pg18247: downloaded https://www.gutenberg.org/cache/epub/18247/pg18247.txt (1042910 bytes)
+2026-12-20 16:16:13 | 01_dataset       | INFO     | VERIFIED pg18247 | The Last Man | Mary Wollstonecraft Shelley | split=test_ood | sha=03b5558f6d
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg1400 | Great Expectations | Charles Dickens | split=train | sha=9a637118af
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg730 | Oliver Twist | Charles Dickens | split=train | sha=6c37f41a8a
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg766 | David Copperfield | Charles Dickens | split=train | sha=51650d3488
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg98 | A Tale of Two Cities | Charles Dickens | split=train | sha=d54c2b80d4
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg1023 | Bleak House | Charles Dickens | split=train | sha=27e002dee4
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg786 | Hard Times | Charles Dickens | split=val | sha=dd239b4a0c
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg883 | Our Mutual Friend | Charles Dickens | split=test_id | sha=0ef01467f5
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg244 | A Study in Scarlet | Arthur Conan Doyle | split=train | sha=8bbec71f9f
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg2097 | The Sign of the Four | Arthur Conan Doyle | split=train | sha=4cdea89cf6
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg2852 | The Hound of the Baskervilles | Arthur Conan Doyle | split=train | sha=aea75dfb39
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg3289 | The Valley of Fear | Arthur Conan Doyle | split=train | sha=380bfdbf3a
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg903 | The White Company | Arthur Conan Doyle | split=train | sha=c3ebc40de1
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg139 | The Lost World | Arthur Conan Doyle | split=val | sha=9fa6ee0467
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg126 | The Poison Belt | Arthur Conan Doyle | split=test_id | sha=86f24c0c53
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg84 | Frankenstein; or, The modern Prometheus | Mary Wollstonecraft Shelley | split=test_ood | sha=2b97b7f8aa
+2026-12-20 16:29:48 | 01_dataset       | INFO     | VERIFIED pg18247 | The Last Man | Mary Wollstonecraft Shelley | split=test_ood | sha=03b5558f6d
+2026-12-20 18:45:55 | 01_dataset       | INFO     | pgtest: cleaning removed front=35 chars, back=23 chars (of 2653)
+2026-12-20 18:45:55 | 01_dataset       | INFO     | cleaning unit tests passed
+2026-12-20 18:45:55 | 01_dataset       | INFO     | pg1400: cleaning removed front=967 chars, back=0 chars (of 994623)
+2026-12-20 18:45:55 | 01_dataset       | INFO     | pg730: cleaning removed front=5422 chars, back=0 chars (of 893170)
+2026-12-20 18:45:56 | 01_dataset       | INFO     | pg766: cleaning removed front=5803 chars, back=0 chars (of 1934735)
+2026-12-20 18:45:57 | 01_dataset       | INFO     | pg98: cleaning removed front=1861 chars, back=0 chars (of 757611)
+2026-12-20 18:45:57 | 01_dataset       | INFO     | pg1023: cleaning removed front=6834 chars, back=0 chars (of 1939465)
+2026-12-20 18:45:58 | 01_dataset       | INFO     | pg786: cleaning removed front=3595 chars, back=0 chars (of 579455)
+2026-12-20 18:45:59 | 01_dataset       | INFO     | pg883: cleaning removed front=2642 chars, back=0 chars (of 1811108)
+2026-12-20 18:46:00 | 01_dataset       | INFO     | pg244: cleaning removed front=855 chars, back=0 chars (of 239436)
+2026-12-20 18:46:00 | 01_dataset       | INFO     | pg2097: cleaning removed front=587 chars, back=0 chars (of 232131)
+2026-12-20 18:46:00 | 01_dataset       | INFO     | pg2852: cleaning removed front=907 chars, back=11 chars (of 354140)
+2026-12-20 18:46:00 | 01_dataset       | INFO     | pg3289: cleaning removed front=1172 chars, back=0 chars (of 313591)
+2026-12-20 18:46:00 | 01_dataset       | INFO     | pg903: cleaning removed front=141670 chars, back=0 chars (of 812739)
+2026-12-20 18:46:01 | 01_dataset       | INFO     | pg139: cleaning removed front=1682 chars, back=0 chars (of 424051)
+2026-12-20 18:46:01 | 01_dataset       | INFO     | pg126: cleaning removed front=394 chars, back=0 chars (of 164749)
+2026-12-20 18:46:01 | 01_dataset       | INFO     | pg84: cleaning removed front=420 chars, back=0 chars (of 419343)
+2026-12-20 18:46:01 | 01_dataset       | INFO     | pg18247: cleaning removed front=521 chars, back=13 chars (of 999991)
+2026-12-20 18:46:01 | 01_dataset       | INFO     | paragraph funnel:
+status                        bad_ending  boilerplate  caps  dialogue  digits  empty   ok  too_long  too_short  verse  TOTAL_blocks
+title                                                                                                                              
+A Study in Scarlet                     1            0    27        51       0      0   71        25        630      2           807
+A Tale of Two Cities                   2            0    78        67       0     10  205        53       2899      2          3316
+Bleak House                            2            0   105       298       0      0  548       143       6187     13          7296
+David Copperfield                     18            0    98        14       1      0  803       141       6091      7          7173
+Frankenstein; or, The modern           4            0     2        94       0      0  139        74        476      3           792
+Great Expectations                     2            0    88        91       0      0  352        81       3277      3          3894
+Hard Times                             1            1    52         2       0      4  201        41       1962      1          2265
+Oliver Twist                           4            0    38        67       0      0  208        39       3505     26          3887
+Our Mutual Friend                     10            0   133        13       0      0  529       116       7739     17          8557
+The Hound of the Baskerville           0            0    14        55       1      0   61        43       1284     26          1484
+The Last Man                          14            0    37        98       0      0  320       309        435     21          1234
+The Lost World                         2            0    29        44       1      0  157        68        921      2          1224
+The Poison Belt                        1            0    15        29       0      0   31        26        472      2           576
+The Sign of the Four                   0            0     4        67       2      0   29        33        650      0           785
+The Valley of Fear                     1            0    13        65       4      0   74         5       1361      2          1525
+The White Company                      0            0    36       130       0      0  119       113       1650     11          2059
+2026-12-20 19:18:14 | 01_dataset       | INFO     | sampled human paragraphs per split/author:
+author    dickens  doyle  shelley
+split                            
+test_id         4      4        0
+test_ood        0      0        8
+train          20     20        0
+val             4      4        0
+2026-12-20 19:18:52 | 01_dataset       | INFO     | leakage guard #1 passed: 16 novels, 64 human paragraphs, no cross-split books/duplicates
+2026-12-20 19:20:17 | 01_dataset       | INFO     | topic pool: 1667 paragraphs from 10 train novels
+2026-12-20 19:20:17 | 01_dataset       | INFO     | proper-noun stoplist: 323 words, e.g. ['abbey', 'ada', 'adour', 'aged', 'agnes', 'allan', 'alleyne', 'america', 'american', 'ames', 'andrews', 'angel', 'annie', 'antiquity', 'antoine']
+2026-12-20 19:20:18 | 01_dataset       | INFO     | NMF topics:
+   topic_id                                                                                                     top_words  n_pool  share_dickens
+0         0                             night, day, morning, house, home, time, man, hour, people, evening, streets, gone     159       0.830189
+1         1                                 long, lay, great, white, men, high, broad, horses, road, round, ground, water     270       0.429630
+2         2                           face, man, eyes, head, hand, hair, black, looked, expression, looking, young, hands     254       0.696850
+3         3                                room, door, window, house, table, open, hand, sat, wall, little, looked, stood     208       0.846154
+4         4                                   time, way, little, great, got, good, quite, took, aunt, having, going, make     367       0.942779
+5         5  micawber, family, copperfield, dear, quite, life, pocket, disposition, position, immediately, friend, mutton      27       1.000000
+6         6                                 love, child, life, mother, heart, told, knew, mind, dear, better, hope, think     220       0.854545
+7         7                            old, peggotty, gummidge, lady, home, away, soon, dear, house, little, bagnet, good     162       0.932099
+2026-12-20 20:05:56 | 01_dataset       | INFO     | topic pool: 1667 paragraphs from 10 train novels
+2026-12-20 20:05:56 | 01_dataset       | INFO     | proper-noun stoplist: 323 words, e.g. ['abbey', 'ada', 'adour', 'aged', 'agnes', 'allan', 'alleyne', 'america', 'american', 'ames', 'andrews', 'angel', 'annie', 'antiquity', 'antoine']
+2026-12-20 20:05:56 | 01_dataset       | INFO     | NMF topics:
+   topic_id                                                                               top_words  n_pool  share_dickens
+0         0  felt, gentleman, new, strong, manner, occasion, state, began, leave, work, taken, best     365       0.868493
+1         1            lay, light, white, broad, trees, high, dark, water, wind, air, horses, black     294       0.452381
+2         2          room, door, window, table, open, bed, light, opened, wall, heard, rooms, chair     211       0.819905
+3         3         face, eyes, head, hair, expression, look, black, figure, saw, seen, white, gave     261       0.750958
+4         4          love, mother, heart, mind, poor, father, lady, loved, story, hope, word, sleep     194       0.871134
+5         5   aunt, dick, window, head, greatly, believe, wopsle, fan, box, garden, bonnet, cottage      47       1.000000
+6         6   pocket, handkerchief, baby, half, dinner, book, table, play, read, lady, gave, showed      68       0.955882
+7         7   street, coach, road, windows, shop, streets, town, gate, houses, snagsby, left, court     227       0.938326
+2026-12-20 20:07:14 | 01_dataset       | INFO     | topic pool: 1667 paragraphs from 10 train novels
+2026-12-20 20:07:14 | 01_dataset       | INFO     | proper-noun stoplist: 323 words, e.g. ['abbey', 'ada', 'adour', 'aged', 'agnes', 'allan', 'alleyne', 'america', 'american', 'ames', 'andrews', 'angel', 'annie', 'antiquity', 'antoine']
+2026-12-20 20:07:15 | 01_dataset       | INFO     | NMF topics:
+   topic_id                                                                                                 top_words  n_pool  share_dickens
+0         0                           lay, white, horses, arms, horse, faces, rode, blood, broad, archers, left, feet     127       0.141732
+1         1  pocket, gentleman, dinner, called, present, course, business, circumstances, work, really, known, things     506       0.869565
+2         2                          room, door, table, window, open, bed, chair, wall, floor, heard, opened, entered     186       0.795699
+3         3                     face, eyes, head, hair, black, expression, white, chair, dressed, handsome, hat, neck     248       0.729839
+4         4                           love, mother, heart, mind, father, hope, loved, hear, gone, tried, times, sleep     168       0.869048
+5         5                      aunt, window, head, fan, box, garden, yes, things, cottage, bonnet, account, keeping      47       1.000000
+6         6                                light, dark, water, wind, air, trees, boat, cold, low, river, high, leaves     205       0.824390
+7         7                           street, coach, road, town, streets, shop, windows, left, hill, gate, walk, mind     180       0.911111
+2026-12-20 20:11:25 | 01_dataset       | INFO     | topic pool: 1667 paragraphs from 10 train novels
+2026-12-20 20:11:25 | 01_dataset       | INFO     | proper-noun stoplist: 323 words, e.g. ['abbey', 'ada', 'adour', 'aged', 'agnes', 'allan', 'alleyne', 'america', 'american', 'ames', 'andrews', 'angel', 'annie', 'antiquity', 'antoine']
+2026-12-20 20:11:25 | 01_dataset       | INFO     | NMF topics:
+   topic_id                                                                                                 top_words  n_pool  share_dickens
+0         0                           lay, white, horses, arms, horse, faces, rode, blood, broad, archers, left, feet     127       0.141732
+1         1  pocket, gentleman, dinner, called, present, course, business, circumstances, work, really, known, things     506       0.869565
+2         2                          room, door, table, window, open, bed, chair, wall, floor, heard, opened, entered     186       0.795699
+3         3                     face, eyes, head, hair, black, expression, white, chair, dressed, handsome, hat, neck     248       0.729839
+4         4                           love, mother, heart, mind, father, hope, loved, hear, gone, tried, times, sleep     168       0.869048
+5         5                      aunt, window, head, fan, box, garden, yes, things, cottage, bonnet, account, keeping      47       1.000000
+6         6                                light, dark, water, wind, air, trees, boat, cold, low, river, high, leaves     205       0.824390
+7         7                           street, coach, road, town, streets, shop, windows, left, hill, gate, walk, mind     180       0.911111
+2026-12-20 20:12:51 | 01_dataset       | INFO     | Gemini flash models visible to your key: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 20:12:51 | 01_dataset       | INFO     | loaded 0 cached Gemini calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\gemini_calls.jsonl
+2026-12-20 20:12:51 | 01_dataset       | INFO     | DECISION D10 | Cached, logged, retried Gemini calls; cache is the reproducible artifact | LLM output isn't bit-reproducible; hash-keyed cache + per-call metadata makes the dataset auditable.
+2026-12-20 20:12:51 | 01_dataset       | INFO     | DECISION D13 | API key from environment/.env only | Avoid leaking credentials via the GitHub repo.
+2026-12-20 20:15:23 | 01_dataset       | INFO     | Gemini flash models visible to your key: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 20:15:23 | 01_dataset       | INFO     | loaded 0 cached Gemini calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\gemini_calls.jsonl
+2026-12-20 20:15:23 | 01_dataset       | INFO     | DECISION D10 | Cached, logged, retried Gemini calls; cache is the reproducible artifact | LLM output isn't bit-reproducible; hash-keyed cache + per-call metadata makes the dataset auditable.
+2026-12-20 20:15:23 | 01_dataset       | INFO     | DECISION D13 | API key from environment/.env only | Avoid leaking credentials via the GitHub repo.
+2026-12-20 20:16:05 | 01_dataset       | WARNING  | API error (topic_label, attempt 1/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}} -> sleeping 1.6s
+2026-12-20 20:16:07 | 01_dataset       | WARNING  | API error (topic_label, attempt 2/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}} -> sleeping 2.9s
+2026-12-20 20:16:10 | 01_dataset       | WARNING  | API error (topic_label, attempt 3/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}} -> sleeping 4.5s
+2026-12-20 20:16:15 | 01_dataset       | WARNING  | API error (topic_label, attempt 4/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}} -> sleeping 8.7s
+2026-12-20 20:17:03 | 01_dataset       | INFO     | SAMPLE_RUN=True | dataset_version=v0_sample | config_hash=c95d25855b87
+2026-12-20 20:17:03 | 01_dataset       | INFO     | DECISION D01 | Matched-slot 3-class design | Each human paragraph defines a slot (topic, length); one AI-plain and one AI-stylized paragraph generated per slot, so topic/length are controlled.
+2026-12-20 20:17:03 | 01_dataset       | INFO     | DECISION D02 | Split by novel + validation set + separate ID/OOD tests | Prevents book-level leakage; val used for tuning/GA; ID and OOD answer different questions.
+2026-12-20 20:17:03 | 01_dataset       | INFO     | DECISION D03 | Authors: Dickens+Doyle (train/val/test_id), Shelley (OOD) | Stylistically distinct authors; unseen-author test for generalization; Holmes-name shortcut flagged.
+2026-12-20 20:17:03 | 01_dataset       | INFO     | DECISION D05 | Equal per-novel quota, seeded non-adjacent sampling | Prevents long books dominating; reduces near-duplicate content.
+2026-12-20 20:17:26 | 01_dataset       | INFO     | Gemini flash models visible to your key: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 20:17:26 | 01_dataset       | INFO     | loaded 0 cached Gemini calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\gemini_calls.jsonl
+2026-12-20 20:17:26 | 01_dataset       | INFO     | DECISION D10 | Cached, logged, retried Gemini calls; cache is the reproducible artifact | LLM output isn't bit-reproducible; hash-keyed cache + per-call metadata makes the dataset auditable.
+2026-12-20 20:17:26 | 01_dataset       | INFO     | DECISION D13 | API key from environment/.env only | Avoid leaking credentials via the GitHub repo.
+2026-12-20 20:17:29 | 01_dataset       | WARNING  | API error (topic_label, attempt 1/5): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} -> sleeping 1.6s
+2026-12-20 20:20:31 | 01_dataset       | INFO     | === NEW RUN 20261220T145031Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 20:20:31 | 01_dataset       | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 20:20:31 | 01_dataset       | INFO     | SAMPLE_RUN=True | dataset_version=v0_sample | config_hash=c95d25855b87
+2026-12-20 20:20:31 | 01_dataset       | INFO     | DECISION D01 | Matched-slot 3-class design | Each human paragraph defines a slot (topic, length); one AI-plain and one AI-stylized paragraph generated per slot, so topic/length are controlled.
+2026-12-20 20:20:31 | 01_dataset       | INFO     | DECISION D02 | Split by novel + validation set + separate ID/OOD tests | Prevents book-level leakage; val used for tuning/GA; ID and OOD answer different questions.
+2026-12-20 20:20:31 | 01_dataset       | INFO     | DECISION D03 | Authors: Dickens+Doyle (train/val/test_id), Shelley (OOD) | Stylistically distinct authors; unseen-author test for generalization; Holmes-name shortcut flagged.
+2026-12-20 20:20:31 | 01_dataset       | INFO     | DECISION D05 | Equal per-novel quota, seeded non-adjacent sampling | Prevents long books dominating; reduces near-duplicate content.
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg1400 | Great Expectations | Charles Dickens | split=train | sha=9a637118af
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg730 | Oliver Twist | Charles Dickens | split=train | sha=6c37f41a8a
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg766 | David Copperfield | Charles Dickens | split=train | sha=51650d3488
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg98 | A Tale of Two Cities | Charles Dickens | split=train | sha=d54c2b80d4
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg1023 | Bleak House | Charles Dickens | split=train | sha=27e002dee4
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg786 | Hard Times | Charles Dickens | split=val | sha=dd239b4a0c
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg883 | Our Mutual Friend | Charles Dickens | split=test_id | sha=0ef01467f5
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg244 | A Study in Scarlet | Arthur Conan Doyle | split=train | sha=8bbec71f9f
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg2097 | The Sign of the Four | Arthur Conan Doyle | split=train | sha=4cdea89cf6
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg2852 | The Hound of the Baskervilles | Arthur Conan Doyle | split=train | sha=aea75dfb39
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg3289 | The Valley of Fear | Arthur Conan Doyle | split=train | sha=380bfdbf3a
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg903 | The White Company | Arthur Conan Doyle | split=train | sha=c3ebc40de1
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg139 | The Lost World | Arthur Conan Doyle | split=val | sha=9fa6ee0467
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg126 | The Poison Belt | Arthur Conan Doyle | split=test_id | sha=86f24c0c53
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg84 | Frankenstein; or, The modern Prometheus | Mary Wollstonecraft Shelley | split=test_ood | sha=2b97b7f8aa
+2026-12-20 20:20:31 | 01_dataset       | INFO     | VERIFIED pg18247 | The Last Man | Mary Wollstonecraft Shelley | split=test_ood | sha=03b5558f6d
+2026-12-20 20:20:32 | 01_dataset       | INFO     | pgtest: cleaning removed front=35 chars, back=23 chars (of 2653)
+2026-12-20 20:20:32 | 01_dataset       | INFO     | cleaning unit tests passed
+2026-12-20 20:20:32 | 01_dataset       | INFO     | pg1400: cleaning removed front=967 chars, back=0 chars (of 994623)
+2026-12-20 20:20:33 | 01_dataset       | INFO     | pg730: cleaning removed front=5422 chars, back=0 chars (of 893170)
+2026-12-20 20:20:33 | 01_dataset       | INFO     | pg766: cleaning removed front=5803 chars, back=0 chars (of 1934735)
+2026-12-20 20:20:34 | 01_dataset       | INFO     | pg98: cleaning removed front=1861 chars, back=0 chars (of 757611)
+2026-12-20 20:20:34 | 01_dataset       | INFO     | pg1023: cleaning removed front=6834 chars, back=0 chars (of 1939465)
+2026-12-20 20:20:35 | 01_dataset       | INFO     | pg786: cleaning removed front=3595 chars, back=0 chars (of 579455)
+2026-12-20 20:20:36 | 01_dataset       | INFO     | pg883: cleaning removed front=2642 chars, back=0 chars (of 1811108)
+2026-12-20 20:20:36 | 01_dataset       | INFO     | pg244: cleaning removed front=855 chars, back=0 chars (of 239436)
+2026-12-20 20:20:37 | 01_dataset       | INFO     | pg2097: cleaning removed front=587 chars, back=0 chars (of 232131)
+2026-12-20 20:20:37 | 01_dataset       | INFO     | pg2852: cleaning removed front=907 chars, back=11 chars (of 354140)
+2026-12-20 20:20:37 | 01_dataset       | INFO     | pg3289: cleaning removed front=1172 chars, back=0 chars (of 313591)
+2026-12-20 20:20:37 | 01_dataset       | INFO     | pg903: cleaning removed front=141670 chars, back=0 chars (of 812739)
+2026-12-20 20:20:37 | 01_dataset       | INFO     | pg139: cleaning removed front=1682 chars, back=0 chars (of 424051)
+2026-12-20 20:20:37 | 01_dataset       | INFO     | pg126: cleaning removed front=394 chars, back=0 chars (of 164749)
+2026-12-20 20:20:38 | 01_dataset       | INFO     | pg84: cleaning removed front=420 chars, back=0 chars (of 419343)
+2026-12-20 20:21:44 | 01_dataset       | INFO     | === NEW RUN 20261220T145144Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 20:21:44 | 01_dataset       | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 20:21:46 | 01_dataset       | INFO     | SAMPLE_RUN=True | dataset_version=v0_sample | config_hash=c95d25855b87
+2026-12-20 20:21:46 | 01_dataset       | INFO     | DECISION D01 | Matched-slot 3-class design | Each human paragraph defines a slot (topic, length); one AI-plain and one AI-stylized paragraph generated per slot, so topic/length are controlled.
+2026-12-20 20:21:46 | 01_dataset       | INFO     | DECISION D02 | Split by novel + validation set + separate ID/OOD tests | Prevents book-level leakage; val used for tuning/GA; ID and OOD answer different questions.
+2026-12-20 20:21:46 | 01_dataset       | INFO     | DECISION D03 | Authors: Dickens+Doyle (train/val/test_id), Shelley (OOD) | Stylistically distinct authors; unseen-author test for generalization; Holmes-name shortcut flagged.
+2026-12-20 20:21:46 | 01_dataset       | INFO     | DECISION D05 | Equal per-novel quota, seeded non-adjacent sampling | Prevents long books dominating; reduces near-duplicate content.
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg1400 | Great Expectations | Charles Dickens | split=train | sha=9a637118af
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg730 | Oliver Twist | Charles Dickens | split=train | sha=6c37f41a8a
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg766 | David Copperfield | Charles Dickens | split=train | sha=51650d3488
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg98 | A Tale of Two Cities | Charles Dickens | split=train | sha=d54c2b80d4
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg1023 | Bleak House | Charles Dickens | split=train | sha=27e002dee4
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg786 | Hard Times | Charles Dickens | split=val | sha=dd239b4a0c
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg883 | Our Mutual Friend | Charles Dickens | split=test_id | sha=0ef01467f5
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg244 | A Study in Scarlet | Arthur Conan Doyle | split=train | sha=8bbec71f9f
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg2097 | The Sign of the Four | Arthur Conan Doyle | split=train | sha=4cdea89cf6
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg2852 | The Hound of the Baskervilles | Arthur Conan Doyle | split=train | sha=aea75dfb39
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg3289 | The Valley of Fear | Arthur Conan Doyle | split=train | sha=380bfdbf3a
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg903 | The White Company | Arthur Conan Doyle | split=train | sha=c3ebc40de1
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg139 | The Lost World | Arthur Conan Doyle | split=val | sha=9fa6ee0467
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg126 | The Poison Belt | Arthur Conan Doyle | split=test_id | sha=86f24c0c53
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg84 | Frankenstein; or, The modern Prometheus | Mary Wollstonecraft Shelley | split=test_ood | sha=2b97b7f8aa
+2026-12-20 20:21:48 | 01_dataset       | INFO     | VERIFIED pg18247 | The Last Man | Mary Wollstonecraft Shelley | split=test_ood | sha=03b5558f6d
+2026-12-20 20:21:49 | 01_dataset       | INFO     | pgtest: cleaning removed front=35 chars, back=23 chars (of 2653)
+2026-12-20 20:21:49 | 01_dataset       | INFO     | cleaning unit tests passed
+2026-12-20 20:21:49 | 01_dataset       | INFO     | pg1400: cleaning removed front=967 chars, back=0 chars (of 994623)
+2026-12-20 20:21:50 | 01_dataset       | INFO     | pg730: cleaning removed front=5422 chars, back=0 chars (of 893170)
+2026-12-20 20:21:50 | 01_dataset       | INFO     | pg766: cleaning removed front=5803 chars, back=0 chars (of 1934735)
+2026-12-20 20:21:51 | 01_dataset       | INFO     | pg98: cleaning removed front=1861 chars, back=0 chars (of 757611)
+2026-12-20 20:21:51 | 01_dataset       | INFO     | pg1023: cleaning removed front=6834 chars, back=0 chars (of 1939465)
+2026-12-20 20:21:52 | 01_dataset       | INFO     | pg786: cleaning removed front=3595 chars, back=0 chars (of 579455)
+2026-12-20 20:21:53 | 01_dataset       | INFO     | pg883: cleaning removed front=2642 chars, back=0 chars (of 1811108)
+2026-12-20 20:21:53 | 01_dataset       | INFO     | pg244: cleaning removed front=855 chars, back=0 chars (of 239436)
+2026-12-20 20:21:54 | 01_dataset       | INFO     | pg2097: cleaning removed front=587 chars, back=0 chars (of 232131)
+2026-12-20 20:21:54 | 01_dataset       | INFO     | pg2852: cleaning removed front=907 chars, back=11 chars (of 354140)
+2026-12-20 20:21:54 | 01_dataset       | INFO     | pg3289: cleaning removed front=1172 chars, back=0 chars (of 313591)
+2026-12-20 20:21:54 | 01_dataset       | INFO     | pg903: cleaning removed front=141670 chars, back=0 chars (of 812739)
+2026-12-20 20:21:54 | 01_dataset       | INFO     | pg139: cleaning removed front=1682 chars, back=0 chars (of 424051)
+2026-12-20 20:21:55 | 01_dataset       | INFO     | pg126: cleaning removed front=394 chars, back=0 chars (of 164749)
+2026-12-20 20:21:55 | 01_dataset       | INFO     | pg84: cleaning removed front=420 chars, back=0 chars (of 419343)
+2026-12-20 20:22:15 | 01_dataset       | INFO     | pgtest: cleaning removed front=35 chars, back=23 chars (of 2653)
+2026-12-20 20:22:15 | 01_dataset       | INFO     | cleaning unit tests passed
+2026-12-20 20:22:15 | 01_dataset       | INFO     | pg1400: cleaning removed front=967 chars, back=0 chars (of 994623)
+2026-12-20 20:22:16 | 01_dataset       | INFO     | pg730: cleaning removed front=5422 chars, back=0 chars (of 893170)
+2026-12-20 20:22:16 | 01_dataset       | INFO     | pg766: cleaning removed front=5803 chars, back=0 chars (of 1934735)
+2026-12-20 20:22:17 | 01_dataset       | INFO     | pg98: cleaning removed front=1861 chars, back=0 chars (of 757611)
+2026-12-20 20:22:18 | 01_dataset       | INFO     | pg1023: cleaning removed front=6834 chars, back=0 chars (of 1939465)
+2026-12-20 20:22:19 | 01_dataset       | INFO     | pg786: cleaning removed front=3595 chars, back=0 chars (of 579455)
+2026-12-20 20:22:19 | 01_dataset       | INFO     | pg883: cleaning removed front=2642 chars, back=0 chars (of 1811108)
+2026-12-20 20:22:20 | 01_dataset       | INFO     | pg244: cleaning removed front=855 chars, back=0 chars (of 239436)
+2026-12-20 20:22:20 | 01_dataset       | INFO     | pg2097: cleaning removed front=587 chars, back=0 chars (of 232131)
+2026-12-20 20:22:20 | 01_dataset       | INFO     | pg2852: cleaning removed front=907 chars, back=11 chars (of 354140)
+2026-12-20 20:22:21 | 01_dataset       | INFO     | pg3289: cleaning removed front=1172 chars, back=0 chars (of 313591)
+2026-12-20 20:22:21 | 01_dataset       | INFO     | pg903: cleaning removed front=141670 chars, back=0 chars (of 812739)
+2026-12-20 20:22:21 | 01_dataset       | INFO     | pg139: cleaning removed front=1682 chars, back=0 chars (of 424051)
+2026-12-20 20:22:21 | 01_dataset       | INFO     | pg126: cleaning removed front=394 chars, back=0 chars (of 164749)
+2026-12-20 20:22:21 | 01_dataset       | INFO     | pg84: cleaning removed front=420 chars, back=0 chars (of 419343)
+2026-12-20 20:23:39 | 01_dataset       | INFO     | pgtest: cleaning removed front=35 chars, back=23 chars (of 2653)
+2026-12-20 20:23:39 | 01_dataset       | INFO     | cleaning unit tests passed
+2026-12-20 20:23:39 | 01_dataset       | INFO     | pg1400: cleaning removed front=967 chars, back=0 chars (of 994623)
+2026-12-20 20:23:39 | 01_dataset       | INFO     | pg730: cleaning removed front=5422 chars, back=0 chars (of 893170)
+2026-12-20 20:23:40 | 01_dataset       | INFO     | pg766: cleaning removed front=5803 chars, back=0 chars (of 1934735)
+2026-12-20 20:23:41 | 01_dataset       | INFO     | pg98: cleaning removed front=1861 chars, back=0 chars (of 757611)
+2026-12-20 20:23:41 | 01_dataset       | INFO     | pg1023: cleaning removed front=6834 chars, back=0 chars (of 1939465)
+2026-12-20 20:23:42 | 01_dataset       | INFO     | pg786: cleaning removed front=3595 chars, back=0 chars (of 579455)
+2026-12-20 20:23:43 | 01_dataset       | INFO     | pg883: cleaning removed front=2642 chars, back=0 chars (of 1811108)
+2026-12-20 20:23:43 | 01_dataset       | INFO     | pg244: cleaning removed front=855 chars, back=0 chars (of 239436)
+2026-12-20 20:23:44 | 01_dataset       | INFO     | pg2097: cleaning removed front=587 chars, back=0 chars (of 232131)
+2026-12-20 20:23:44 | 01_dataset       | INFO     | pg2852: cleaning removed front=907 chars, back=11 chars (of 354140)
+2026-12-20 20:23:44 | 01_dataset       | INFO     | pg3289: cleaning removed front=1172 chars, back=0 chars (of 313591)
+2026-12-20 20:23:44 | 01_dataset       | INFO     | pg903: cleaning removed front=141670 chars, back=0 chars (of 812739)
+2026-12-20 20:23:44 | 01_dataset       | INFO     | pg139: cleaning removed front=1682 chars, back=0 chars (of 424051)
+2026-12-20 20:23:44 | 01_dataset       | INFO     | pg126: cleaning removed front=394 chars, back=0 chars (of 164749)
+2026-12-20 20:23:45 | 01_dataset       | INFO     | pg84: cleaning removed front=420 chars, back=0 chars (of 419343)
+2026-12-20 20:23:45 | 01_dataset       | INFO     | pg18247: cleaning removed front=521 chars, back=13 chars (of 999991)
+2026-12-20 20:23:45 | 01_dataset       | INFO     | paragraph funnel:
+status                        bad_ending  boilerplate  caps  dialogue  digits  empty   ok  too_long  too_short  verse  TOTAL_blocks
+title                                                                                                                              
+A Study in Scarlet                     1            0    27        51       0      0   71        25        630      2           807
+A Tale of Two Cities                   2            0    78        67       0     10  205        53       2899      2          3316
+Bleak House                            2            0   105       298       0      0  548       143       6187     13          7296
+David Copperfield                     18            0    98        14       1      0  803       141       6091      7          7173
+Frankenstein; or, The modern           4            0     2        94       0      0  139        74        476      3           792
+Great Expectations                     2            0    88        91       0      0  352        81       3277      3          3894
+Hard Times                             1            1    52         2       0      4  201        41       1962      1          2265
+Oliver Twist                           4            0    38        67       0      0  208        39       3505     26          3887
+Our Mutual Friend                     10            0   133        13       0      0  529       116       7739     17          8557
+The Hound of the Baskerville           0            0    14        55       1      0   61        43       1284     26          1484
+The Last Man                          14            0    37        98       0      0  320       309        435     21          1234
+The Lost World                         2            0    29        44       1      0  157        68        921      2          1224
+The Poison Belt                        1            0    15        29       0      0   31        26        472      2           576
+The Sign of the Four                   0            0     4        67       2      0   29        33        650      0           785
+The Valley of Fear                     1            0    13        65       4      0   74         5       1361      2          1525
+The White Company                      0            0    36       130       0      0  119       113       1650     11          2059
+2026-12-20 20:23:45 | 01_dataset       | INFO     | sampled human paragraphs per split/author:
+author    dickens  doyle  shelley
+split                            
+test_id         4      4        0
+test_ood        0      0        8
+train          20     20        0
+val             4      4        0
+2026-12-20 20:23:45 | 01_dataset       | INFO     | leakage guard #1 passed: 16 novels, 64 human paragraphs, no cross-split books/duplicates
+2026-12-20 20:23:47 | 01_dataset       | INFO     | topic pool: 1667 paragraphs from 10 train novels
+2026-12-20 20:23:47 | 01_dataset       | INFO     | proper-noun stoplist: 323 words, e.g. ['abbey', 'ada', 'adour', 'aged', 'agnes', 'allan', 'alleyne', 'america', 'american', 'ames', 'andrews', 'angel', 'annie', 'antiquity', 'antoine']
+2026-12-20 20:23:47 | 01_dataset       | INFO     | NMF topics:
+   topic_id                                                                                                 top_words  n_pool  share_dickens
+0         0                           lay, white, horses, arms, horse, faces, rode, blood, broad, archers, left, feet     127       0.141732
+1         1  pocket, gentleman, dinner, called, present, course, business, circumstances, work, really, known, things     506       0.869565
+2         2                          room, door, table, window, open, bed, chair, wall, floor, heard, opened, entered     186       0.795699
+3         3                     face, eyes, head, hair, black, expression, white, chair, dressed, handsome, hat, neck     248       0.729839
+4         4                           love, mother, heart, mind, father, hope, loved, hear, gone, tried, times, sleep     168       0.869048
+5         5                      aunt, window, head, fan, box, garden, yes, things, cottage, bonnet, account, keeping      47       1.000000
+6         6                                light, dark, water, wind, air, trees, boat, cold, low, river, high, leaves     205       0.824390
+7         7                           street, coach, road, town, streets, shop, windows, left, hill, gate, walk, mind     180       0.911111
+2026-12-20 20:23:49 | 01_dataset       | INFO     | Gemini flash models visible to your key: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 20:23:49 | 01_dataset       | INFO     | loaded 0 cached Gemini calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\gemini_calls.jsonl
+2026-12-20 20:23:49 | 01_dataset       | INFO     | DECISION D10 | Cached, logged, retried Gemini calls; cache is the reproducible artifact | LLM output isn't bit-reproducible; hash-keyed cache + per-call metadata makes the dataset auditable.
+2026-12-20 20:23:49 | 01_dataset       | INFO     | DECISION D13 | API key from environment/.env only | Avoid leaking credentials via the GitHub repo.
+2026-12-20 20:23:51 | 01_dataset       | WARNING  | API error (topic_label, attempt 1/5): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} -> sleeping 1.6s
+2026-12-20 20:23:54 | 01_dataset       | WARNING  | API error (topic_label, attempt 2/5): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} -> sleeping 2.9s
+2026-12-20 20:23:59 | 01_dataset       | WARNING  | API error (topic_label, attempt 3/5): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} -> sleeping 4.5s
+2026-12-20 20:24:06 | 01_dataset       | WARNING  | API error (topic_label, attempt 4/5): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} -> sleeping 8.7s
+2026-12-20 20:30:22 | 01_dataset       | DEBUG    | API ok | topic_label | topic0 | 367.43s | finish=FinishReason.STOP
+2026-12-20 20:33:43 | 01_dataset       | INFO     | === NEW RUN 20261220T150343Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 20:33:43 | 01_dataset       | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 20:33:43 | 01_dataset       | INFO     | SAMPLE_RUN=True | dataset_version=v0_sample | config_hash=558be1235a4e
+2026-12-20 20:33:43 | 01_dataset       | INFO     | DECISION D01 | Matched-slot 3-class design | Each human paragraph defines a slot (topic, length); one AI-plain and one AI-stylized paragraph generated per slot, so topic/length are controlled.
+2026-12-20 20:33:43 | 01_dataset       | INFO     | DECISION D02 | Split by novel + validation set + separate ID/OOD tests | Prevents book-level leakage; val used for tuning/GA; ID and OOD answer different questions.
+2026-12-20 20:33:43 | 01_dataset       | INFO     | DECISION D03 | Authors: Dickens+Doyle (train/val/test_id), Shelley (OOD) | Stylistically distinct authors; unseen-author test for generalization; Holmes-name shortcut flagged.
+2026-12-20 20:33:43 | 01_dataset       | INFO     | DECISION D05 | Equal per-novel quota, seeded non-adjacent sampling | Prevents long books dominating; reduces near-duplicate content.
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg1400 | Great Expectations | Charles Dickens | split=train | sha=9a637118af
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg730 | Oliver Twist | Charles Dickens | split=train | sha=6c37f41a8a
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg766 | David Copperfield | Charles Dickens | split=train | sha=51650d3488
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg98 | A Tale of Two Cities | Charles Dickens | split=train | sha=d54c2b80d4
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg1023 | Bleak House | Charles Dickens | split=train | sha=27e002dee4
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg786 | Hard Times | Charles Dickens | split=val | sha=dd239b4a0c
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg883 | Our Mutual Friend | Charles Dickens | split=test_id | sha=0ef01467f5
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg244 | A Study in Scarlet | Arthur Conan Doyle | split=train | sha=8bbec71f9f
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg2097 | The Sign of the Four | Arthur Conan Doyle | split=train | sha=4cdea89cf6
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg2852 | The Hound of the Baskervilles | Arthur Conan Doyle | split=train | sha=aea75dfb39
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg3289 | The Valley of Fear | Arthur Conan Doyle | split=train | sha=380bfdbf3a
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg903 | The White Company | Arthur Conan Doyle | split=train | sha=c3ebc40de1
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg139 | The Lost World | Arthur Conan Doyle | split=val | sha=9fa6ee0467
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg126 | The Poison Belt | Arthur Conan Doyle | split=test_id | sha=86f24c0c53
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg84 | Frankenstein; or, The modern Prometheus | Mary Wollstonecraft Shelley | split=test_ood | sha=2b97b7f8aa
+2026-12-20 20:33:43 | 01_dataset       | INFO     | VERIFIED pg18247 | The Last Man | Mary Wollstonecraft Shelley | split=test_ood | sha=03b5558f6d
+2026-12-20 20:33:44 | 01_dataset       | INFO     | pgtest: cleaning removed front=35 chars, back=23 chars (of 2653)
+2026-12-20 20:33:44 | 01_dataset       | INFO     | cleaning unit tests passed
+2026-12-20 20:33:44 | 01_dataset       | INFO     | pg1400: cleaning removed front=967 chars, back=0 chars (of 994623)
+2026-12-20 20:33:44 | 01_dataset       | INFO     | pg730: cleaning removed front=5422 chars, back=0 chars (of 893170)
+2026-12-20 20:33:44 | 01_dataset       | INFO     | pg766: cleaning removed front=5803 chars, back=0 chars (of 1934735)
+2026-12-20 20:33:45 | 01_dataset       | INFO     | pg98: cleaning removed front=1861 chars, back=0 chars (of 757611)
+2026-12-20 20:33:46 | 01_dataset       | INFO     | pg1023: cleaning removed front=6834 chars, back=0 chars (of 1939465)
+2026-12-20 20:33:47 | 01_dataset       | INFO     | pg786: cleaning removed front=3595 chars, back=0 chars (of 579455)
+2026-12-20 20:33:47 | 01_dataset       | INFO     | pg883: cleaning removed front=2642 chars, back=0 chars (of 1811108)
+2026-12-20 20:33:48 | 01_dataset       | INFO     | pg244: cleaning removed front=855 chars, back=0 chars (of 239436)
+2026-12-20 20:33:48 | 01_dataset       | INFO     | pg2097: cleaning removed front=587 chars, back=0 chars (of 232131)
+2026-12-20 20:33:48 | 01_dataset       | INFO     | pg2852: cleaning removed front=907 chars, back=11 chars (of 354140)
+2026-12-20 20:33:48 | 01_dataset       | INFO     | pg3289: cleaning removed front=1172 chars, back=0 chars (of 313591)
+2026-12-20 20:33:48 | 01_dataset       | INFO     | pg903: cleaning removed front=141670 chars, back=0 chars (of 812739)
+2026-12-20 20:33:49 | 01_dataset       | INFO     | pg139: cleaning removed front=1682 chars, back=0 chars (of 424051)
+2026-12-20 20:33:49 | 01_dataset       | INFO     | pg126: cleaning removed front=394 chars, back=0 chars (of 164749)
+2026-12-20 20:33:49 | 01_dataset       | INFO     | pg84: cleaning removed front=420 chars, back=0 chars (of 419343)
+2026-12-20 20:33:49 | 01_dataset       | INFO     | pg18247: cleaning removed front=521 chars, back=13 chars (of 999991)
+2026-12-20 20:33:50 | 01_dataset       | INFO     | paragraph funnel:
+status                        bad_ending  boilerplate  caps  dialogue  digits  empty   ok  too_long  too_short  verse  TOTAL_blocks
+title                                                                                                                              
+A Study in Scarlet                     1            0    27        51       0      0   71        25        630      2           807
+A Tale of Two Cities                   2            0    78        67       0     10  205        53       2899      2          3316
+Bleak House                            2            0   105       298       0      0  548       143       6187     13          7296
+David Copperfield                     18            0    98        14       1      0  803       141       6091      7          7173
+Frankenstein; or, The modern           4            0     2        94       0      0  139        74        476      3           792
+Great Expectations                     2            0    88        91       0      0  352        81       3277      3          3894
+Hard Times                             1            1    52         2       0      4  201        41       1962      1          2265
+Oliver Twist                           4            0    38        67       0      0  208        39       3505     26          3887
+Our Mutual Friend                     10            0   133        13       0      0  529       116       7739     17          8557
+The Hound of the Baskerville           0            0    14        55       1      0   61        43       1284     26          1484
+The Last Man                          14            0    37        98       0      0  320       309        435     21          1234
+The Lost World                         2            0    29        44       1      0  157        68        921      2          1224
+The Poison Belt                        1            0    15        29       0      0   31        26        472      2           576
+The Sign of the Four                   0            0     4        67       2      0   29        33        650      0           785
+The Valley of Fear                     1            0    13        65       4      0   74         5       1361      2          1525
+The White Company                      0            0    36       130       0      0  119       113       1650     11          2059
+2026-12-20 20:33:50 | 01_dataset       | INFO     | sampled human paragraphs per split/author:
+author    dickens  doyle  shelley
+split                            
+test_id         4      4        0
+test_ood        0      0        8
+train          20     20        0
+val             4      4        0
+2026-12-20 20:33:50 | 01_dataset       | INFO     | leakage guard #1 passed: 16 novels, 64 human paragraphs, no cross-split books/duplicates
+2026-12-20 20:33:51 | 01_dataset       | INFO     | topic pool: 1667 paragraphs from 10 train novels
+2026-12-20 20:33:51 | 01_dataset       | INFO     | proper-noun stoplist: 323 words, e.g. ['abbey', 'ada', 'adour', 'aged', 'agnes', 'allan', 'alleyne', 'america', 'american', 'ames', 'andrews', 'angel', 'annie', 'antiquity', 'antoine']
+2026-12-20 20:33:52 | 01_dataset       | INFO     | NMF topics:
+   topic_id                                                                                                 top_words  n_pool  share_dickens
+0         0                           lay, white, horses, arms, horse, faces, rode, blood, broad, archers, left, feet     127       0.141732
+1         1  pocket, gentleman, dinner, called, present, course, business, circumstances, work, really, known, things     506       0.869565
+2         2                          room, door, table, window, open, bed, chair, wall, floor, heard, opened, entered     186       0.795699
+3         3                     face, eyes, head, hair, black, expression, white, chair, dressed, handsome, hat, neck     248       0.729839
+4         4                           love, mother, heart, mind, father, hope, loved, hear, gone, tried, times, sleep     168       0.869048
+5         5                      aunt, window, head, fan, box, garden, yes, things, cottage, bonnet, account, keeping      47       1.000000
+6         6                                light, dark, water, wind, air, trees, boat, cold, low, river, high, leaves     205       0.824390
+7         7                           street, coach, road, town, streets, shop, windows, left, hill, gate, walk, mind     180       0.911111
+2026-12-20 20:33:53 | 01_dataset       | INFO     | Gemini flash models visible to your key: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 20:33:53 | 01_dataset       | WARNING  | Configured model 'gemini-3.1-flash' not in your model list! Pick one above and edit CFG.
+2026-12-20 20:33:53 | 01_dataset       | INFO     | loaded 1 cached Gemini calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\gemini_calls.jsonl
+2026-12-20 20:33:53 | 01_dataset       | INFO     | DECISION D10 | Cached, logged, retried Gemini calls; cache is the reproducible artifact | LLM output isn't bit-reproducible; hash-keyed cache + per-call metadata makes the dataset auditable.
+2026-12-20 20:33:53 | 01_dataset       | INFO     | DECISION D13 | API key from environment/.env only | Avoid leaking credentials via the GitHub repo.
+2026-12-20 20:33:53 | 01_dataset       | WARNING  | API error (topic_label, attempt 1/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 1.6s
+2026-12-20 20:33:55 | 01_dataset       | WARNING  | API error (topic_label, attempt 2/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 2.9s
+2026-12-20 20:33:58 | 01_dataset       | WARNING  | API error (topic_label, attempt 3/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 4.5s
+2026-12-20 20:34:03 | 01_dataset       | WARNING  | API error (topic_label, attempt 4/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 8.7s
+2026-12-20 20:34:12 | 01_dataset       | WARNING  | API error (topic_label, attempt 5/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 16.9s
+2026-12-20 20:34:29 | 01_dataset       | WARNING  | topic 0: label suggestion failed (Gemini call failed after retries: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}); using keyword fallback
+2026-12-20 20:34:29 | 01_dataset       | WARNING  | API error (topic_label, attempt 1/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 1.5s
+2026-12-20 20:34:31 | 01_dataset       | WARNING  | API error (topic_label, attempt 2/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 2.7s
+2026-12-20 20:34:34 | 01_dataset       | WARNING  | API error (topic_label, attempt 3/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 4.7s
+2026-12-20 20:34:38 | 01_dataset       | WARNING  | API error (topic_label, attempt 4/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 8.9s
+2026-12-20 20:34:47 | 01_dataset       | WARNING  | API error (topic_label, attempt 5/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 16.0s
+2026-12-20 20:35:03 | 01_dataset       | WARNING  | topic 1: label suggestion failed (Gemini call failed after retries: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}); using keyword fallback
+2026-12-20 20:35:04 | 01_dataset       | WARNING  | API error (topic_label, attempt 1/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 1.2s
+2026-12-20 20:35:06 | 01_dataset       | WARNING  | API error (topic_label, attempt 2/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 3.0s
+2026-12-20 20:35:09 | 01_dataset       | WARNING  | API error (topic_label, attempt 3/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 4.7s
+2026-12-20 20:35:14 | 01_dataset       | WARNING  | API error (topic_label, attempt 4/5): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}} -> sleeping 8.3s
+2026-12-20 20:35:26 | 01_dataset       | INFO     | === NEW RUN 20261220T150526Z | project root: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-20 20:35:26 | 01_dataset       | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "requests": "2.34.2", "matplotlib": "3.11.2", "tqdm": "4.70.2", "google-genai": "3.12.0", "python-dotenv": "1.2.4"}, "git": {"commit": null, "dirty": null}}
+2026-12-20 20:35:26 | 01_dataset       | INFO     | SAMPLE_RUN=True | dataset_version=v0_sample | config_hash=49d1e8cc560c
+2026-12-20 20:35:26 | 01_dataset       | INFO     | DECISION D01 | Matched-slot 3-class design | Each human paragraph defines a slot (topic, length); one AI-plain and one AI-stylized paragraph generated per slot, so topic/length are controlled.
+2026-12-20 20:35:26 | 01_dataset       | INFO     | DECISION D02 | Split by novel + validation set + separate ID/OOD tests | Prevents book-level leakage; val used for tuning/GA; ID and OOD answer different questions.
+2026-12-20 20:35:26 | 01_dataset       | INFO     | DECISION D03 | Authors: Dickens+Doyle (train/val/test_id), Shelley (OOD) | Stylistically distinct authors; unseen-author test for generalization; Holmes-name shortcut flagged.
+2026-12-20 20:35:26 | 01_dataset       | INFO     | DECISION D05 | Equal per-novel quota, seeded non-adjacent sampling | Prevents long books dominating; reduces near-duplicate content.
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg1400 | Great Expectations | Charles Dickens | split=train | sha=9a637118af
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg730 | Oliver Twist | Charles Dickens | split=train | sha=6c37f41a8a
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg766 | David Copperfield | Charles Dickens | split=train | sha=51650d3488
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg98 | A Tale of Two Cities | Charles Dickens | split=train | sha=d54c2b80d4
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg1023 | Bleak House | Charles Dickens | split=train | sha=27e002dee4
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg786 | Hard Times | Charles Dickens | split=val | sha=dd239b4a0c
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg883 | Our Mutual Friend | Charles Dickens | split=test_id | sha=0ef01467f5
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg244 | A Study in Scarlet | Arthur Conan Doyle | split=train | sha=8bbec71f9f
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg2097 | The Sign of the Four | Arthur Conan Doyle | split=train | sha=4cdea89cf6
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg2852 | The Hound of the Baskervilles | Arthur Conan Doyle | split=train | sha=aea75dfb39
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg3289 | The Valley of Fear | Arthur Conan Doyle | split=train | sha=380bfdbf3a
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg903 | The White Company | Arthur Conan Doyle | split=train | sha=c3ebc40de1
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg139 | The Lost World | Arthur Conan Doyle | split=val | sha=9fa6ee0467
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg126 | The Poison Belt | Arthur Conan Doyle | split=test_id | sha=86f24c0c53
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg84 | Frankenstein; or, The modern Prometheus | Mary Wollstonecraft Shelley | split=test_ood | sha=2b97b7f8aa
+2026-12-20 20:35:27 | 01_dataset       | INFO     | VERIFIED pg18247 | The Last Man | Mary Wollstonecraft Shelley | split=test_ood | sha=03b5558f6d
+2026-12-20 20:35:27 | 01_dataset       | INFO     | pgtest: cleaning removed front=35 chars, back=23 chars (of 2653)
+2026-12-20 20:35:27 | 01_dataset       | INFO     | cleaning unit tests passed
+2026-12-20 20:35:27 | 01_dataset       | INFO     | pg1400: cleaning removed front=967 chars, back=0 chars (of 994623)
+2026-12-20 20:35:28 | 01_dataset       | INFO     | pg730: cleaning removed front=5422 chars, back=0 chars (of 893170)
+2026-12-20 20:35:28 | 01_dataset       | INFO     | pg766: cleaning removed front=5803 chars, back=0 chars (of 1934735)
+2026-12-20 20:35:29 | 01_dataset       | INFO     | pg98: cleaning removed front=1861 chars, back=0 chars (of 757611)
+2026-12-20 20:35:30 | 01_dataset       | INFO     | pg1023: cleaning removed front=6834 chars, back=0 chars (of 1939465)
+2026-12-20 20:35:30 | 01_dataset       | INFO     | pg786: cleaning removed front=3595 chars, back=0 chars (of 579455)
+2026-12-20 20:35:31 | 01_dataset       | INFO     | pg883: cleaning removed front=2642 chars, back=0 chars (of 1811108)
+2026-12-20 20:35:32 | 01_dataset       | INFO     | pg244: cleaning removed front=855 chars, back=0 chars (of 239436)
+2026-12-20 20:35:32 | 01_dataset       | INFO     | pg2097: cleaning removed front=587 chars, back=0 chars (of 232131)
+2026-12-20 20:35:32 | 01_dataset       | INFO     | pg2852: cleaning removed front=907 chars, back=11 chars (of 354140)
+2026-12-20 20:35:32 | 01_dataset       | INFO     | pg3289: cleaning removed front=1172 chars, back=0 chars (of 313591)
+2026-12-20 20:35:32 | 01_dataset       | INFO     | pg903: cleaning removed front=141670 chars, back=0 chars (of 812739)
+2026-12-20 20:35:33 | 01_dataset       | INFO     | pg139: cleaning removed front=1682 chars, back=0 chars (of 424051)
+2026-12-20 20:35:33 | 01_dataset       | INFO     | pg126: cleaning removed front=394 chars, back=0 chars (of 164749)
+2026-12-20 20:35:33 | 01_dataset       | INFO     | pg84: cleaning removed front=420 chars, back=0 chars (of 419343)
+2026-12-20 20:35:33 | 01_dataset       | INFO     | pg18247: cleaning removed front=521 chars, back=13 chars (of 999991)
+2026-12-20 20:35:34 | 01_dataset       | INFO     | paragraph funnel:
+status                        bad_ending  boilerplate  caps  dialogue  digits  empty   ok  too_long  too_short  verse  TOTAL_blocks
+title                                                                                                                              
+A Study in Scarlet                     1            0    27        51       0      0   71        25        630      2           807
+A Tale of Two Cities                   2            0    78        67       0     10  205        53       2899      2          3316
+Bleak House                            2            0   105       298       0      0  548       143       6187     13          7296
+David Copperfield                     18            0    98        14       1      0  803       141       6091      7          7173
+Frankenstein; or, The modern           4            0     2        94       0      0  139        74        476      3           792
+Great Expectations                     2            0    88        91       0      0  352        81       3277      3          3894
+Hard Times                             1            1    52         2       0      4  201        41       1962      1          2265
+Oliver Twist                           4            0    38        67       0      0  208        39       3505     26          3887
+Our Mutual Friend                     10            0   133        13       0      0  529       116       7739     17          8557
+The Hound of the Baskerville           0            0    14        55       1      0   61        43       1284     26          1484
+The Last Man                          14            0    37        98       0      0  320       309        435     21          1234
+The Lost World                         2            0    29        44       1      0  157        68        921      2          1224
+The Poison Belt                        1            0    15        29       0      0   31        26        472      2           576
+The Sign of the Four                   0            0     4        67       2      0   29        33        650      0           785
+The Valley of Fear                     1            0    13        65       4      0   74         5       1361      2          1525
+The White Company                      0            0    36       130       0      0  119       113       1650     11          2059
+2026-12-20 20:35:34 | 01_dataset       | INFO     | sampled human paragraphs per split/author:
+author    dickens  doyle  shelley
+split                            
+test_id         4      4        0
+test_ood        0      0        8
+train          20     20        0
+val             4      4        0
+2026-12-20 20:35:34 | 01_dataset       | INFO     | leakage guard #1 passed: 16 novels, 64 human paragraphs, no cross-split books/duplicates
+2026-12-20 20:35:34 | 01_dataset       | INFO     | topic pool: 1667 paragraphs from 10 train novels
+2026-12-20 20:35:34 | 01_dataset       | INFO     | proper-noun stoplist: 323 words, e.g. ['abbey', 'ada', 'adour', 'aged', 'agnes', 'allan', 'alleyne', 'america', 'american', 'ames', 'andrews', 'angel', 'annie', 'antiquity', 'antoine']
+2026-12-20 20:35:34 | 01_dataset       | INFO     | NMF topics:
+   topic_id                                                                                                 top_words  n_pool  share_dickens
+0         0                           lay, white, horses, arms, horse, faces, rode, blood, broad, archers, left, feet     127       0.141732
+1         1  pocket, gentleman, dinner, called, present, course, business, circumstances, work, really, known, things     506       0.869565
+2         2                          room, door, table, window, open, bed, chair, wall, floor, heard, opened, entered     186       0.795699
+3         3                     face, eyes, head, hair, black, expression, white, chair, dressed, handsome, hat, neck     248       0.729839
+4         4                           love, mother, heart, mind, father, hope, loved, hear, gone, tried, times, sleep     168       0.869048
+5         5                      aunt, window, head, fan, box, garden, yes, things, cottage, bonnet, account, keeping      47       1.000000
+6         6                                light, dark, water, wind, air, trees, boat, cold, low, river, high, leaves     205       0.824390
+7         7                           street, coach, road, town, streets, shop, windows, left, hill, gate, walk, mind     180       0.911111
+2026-12-20 20:35:35 | 01_dataset       | INFO     | Gemini flash models visible to your key: ['models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3.1-flash-lite', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.2-flash', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash']
+2026-12-20 20:35:35 | 01_dataset       | INFO     | loaded 1 cached Gemini calls from C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\cache\gemini_calls.jsonl
+2026-12-20 20:35:35 | 01_dataset       | INFO     | DECISION D10 | Cached, logged, retried Gemini calls; cache is the reproducible artifact | LLM output isn't bit-reproducible; hash-keyed cache + per-call metadata makes the dataset auditable.
+2026-12-20 20:35:35 | 01_dataset       | INFO     | DECISION D13 | API key from environment/.env only | Avoid leaking credentials via the GitHub repo.
+2026-12-20 20:35:36 | 01_dataset       | DEBUG    | API ok | topic_label | topic0 | 1.25s | finish=FinishReason.STOP
+2026-12-20 20:35:38 | 01_dataset       | DEBUG    | API ok | topic_label | topic1 | 0.76s | finish=FinishReason.STOP
+2026-12-20 20:35:40 | 01_dataset       | DEBUG    | API ok | topic_label | topic2 | 0.63s | finish=FinishReason.STOP
+2026-12-20 20:35:41 | 01_dataset       | DEBUG    | API ok | topic_label | topic3 | 0.63s | finish=FinishReason.STOP
+2026-12-20 20:35:43 | 01_dataset       | DEBUG    | API ok | topic_label | topic4 | 0.64s | finish=FinishReason.STOP
+2026-12-20 20:35:45 | 01_dataset       | DEBUG    | API ok | topic_label | topic5 | 0.68s | finish=FinishReason.STOP
+2026-12-20 20:35:46 | 01_dataset       | DEBUG    | API ok | topic_label | topic6 | 0.74s | finish=FinishReason.STOP
+2026-12-20 20:35:48 | 01_dataset       | DEBUG    | API ok | topic_label | topic7 | 0.63s | finish=FinishReason.STOP
+2026-12-20 20:35:49 | 01_dataset       | INFO     | DECISION D08 | NMF topics on train pool only, K=8, proper-noun filter, LLM-suggested + manual labels | Topic content is controlled across classes without test-set influence.
+2026-12-20 20:39:18 | 01_dataset       | INFO     | topic distribution (human):
+split     test_id  test_ood  train  val
+topic_id                               
+0               0         2      3    1
+1               1         0     13    1
+2               2         0      6    1
+3               2         1      3    1
+4               0         4      7    1
+5               0         0      1    0
+6               3         1      4    3
+7               0         0      3    0
+2026-12-20 20:40:18 | 01_dataset       | INFO     | DECISION D09 | Single prompt template; Class 3 = Class 2 + one style sentence; no era/dialogue instruction | Isolates the effect of the style instruction; leaves confounds to be measured, not hidden.
+2026-12-20 20:40:18 | 01_dataset       | INFO     | built 128 generation slots (64 per class)
+2026-12-20 20:40:52 | 01_dataset       | INFO     | DECISION D09 | Single prompt template; Class 3 = Class 2 + one style sentence; no era/dialogue instruction | Isolates the effect of the style instruction; leaves confounds to be measured, not hidden.
+2026-12-20 20:40:52 | 01_dataset       | INFO     | built 128 generation slots (64 per class)
+2026-12-20 20:40:55 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg1400_1541__ai_plain | 1.88s | finish=FinishReason.STOP
+2026-12-20 20:40:58 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg1400_1541__ai_styled | 1.21s | finish=FinishReason.STOP
+2026-12-20 20:41:00 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg1400_2999__ai_plain | 1.89s | finish=FinishReason.STOP
+2026-12-20 20:41:05 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg1400_2999__ai_styled | 3.12s | finish=FinishReason.STOP
+2026-12-20 20:41:08 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg1400_3096__ai_plain | 2.59s | finish=FinishReason.STOP
+2026-12-20 20:41:11 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg1400_3096__ai_styled | 2.18s | finish=FinishReason.STOP
+2026-12-20 20:41:14 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg1400_3453__ai_plain | 1.25s | finish=FinishReason.STOP
+2026-12-20 20:41:16 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg1400_3453__ai_styled | 1.50s | finish=FinishReason.STOP
+2026-12-20 20:41:19 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg730_1588__ai_plain | 1.88s | finish=FinishReason.STOP
+2026-12-20 20:41:21 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg730_1588__ai_styled | 1.49s | finish=FinishReason.STOP
+2026-12-20 20:41:24 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg730_2237__ai_plain | 1.63s | finish=FinishReason.STOP
+2026-12-20 20:41:27 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg730_2237__ai_styled | 1.57s | finish=FinishReason.STOP
+2026-12-20 20:41:31 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg730_3206__ai_plain | 3.24s | finish=FinishReason.STOP
+2026-12-20 20:41:33 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg730_3206__ai_styled | 1.50s | finish=FinishReason.STOP
+2026-12-20 20:41:36 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg730_3885__ai_plain | 1.71s | finish=FinishReason.STOP
+2026-12-20 20:41:39 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg730_3885__ai_styled | 1.34s | finish=FinishReason.STOP
+2026-12-20 20:41:42 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg766_738__ai_plain | 2.03s | finish=FinishReason.STOP
+2026-12-20 20:41:44 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg766_738__ai_styled | 1.42s | finish=FinishReason.STOP
+2026-12-20 20:41:46 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg766_3587__ai_plain | 0.98s | finish=FinishReason.STOP
+2026-12-20 20:41:48 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg766_3587__ai_styled | 1.18s | finish=FinishReason.STOP
+2026-12-20 20:41:50 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg766_4090__ai_plain | 1.03s | finish=FinishReason.STOP
+2026-12-20 20:41:52 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg766_4090__ai_styled | 1.19s | finish=FinishReason.STOP
+2026-12-20 20:41:55 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg766_6245__ai_plain | 1.82s | finish=FinishReason.STOP
+2026-12-20 20:41:58 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg766_6245__ai_styled | 2.24s | finish=FinishReason.STOP
+2026-12-20 20:42:01 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg98_1361__ai_plain | 1.20s | finish=FinishReason.STOP
+2026-12-20 20:42:03 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg98_1361__ai_styled | 1.14s | finish=FinishReason.STOP
+2026-12-20 20:42:05 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg98_1427__ai_plain | 1.22s | finish=FinishReason.STOP
+2026-12-20 20:42:07 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg98_1427__ai_styled | 1.32s | finish=FinishReason.STOP
+2026-12-20 20:42:10 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg98_2496__ai_plain | 1.27s | finish=FinishReason.STOP
+2026-12-20 20:42:12 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg98_2496__ai_styled | 1.36s | finish=FinishReason.STOP
+2026-12-20 20:42:14 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg98_3019__ai_plain | 0.98s | finish=FinishReason.STOP
+2026-12-20 20:42:16 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg98_3019__ai_styled | 1.29s | finish=FinishReason.STOP
+2026-12-20 20:42:17 | 01_dataset       | WARNING  | API error (ai_plain, attempt 1/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 42.107779227s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '42s'}]}} -> sleeping 1.6s
+2026-12-20 20:42:19 | 01_dataset       | WARNING  | API error (ai_plain, attempt 2/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 40.337485293s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '40s'}]}} -> sleeping 2.9s
+2026-12-20 20:42:23 | 01_dataset       | WARNING  | API error (ai_plain, attempt 3/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 36.917610241s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '36s'}]}} -> sleeping 4.5s
+2026-12-20 20:42:27 | 01_dataset       | WARNING  | API error (ai_plain, attempt 4/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 32.308960823s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '32s'}]}} -> sleeping 8.7s
+2026-12-20 20:42:38 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg1023_87__ai_plain | 1.80s | finish=FinishReason.STOP
+2026-12-20 20:42:41 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg1023_87__ai_styled | 2.07s | finish=FinishReason.STOP
+2026-12-20 20:42:46 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg1023_3563__ai_plain | 3.48s | finish=FinishReason.STOP
+2026-12-20 20:43:31 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg1023_3563__ai_styled | 44.32s | finish=FinishReason.STOP
+2026-12-20 20:43:33 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg1023_3727__ai_plain | 1.22s | finish=FinishReason.STOP
+2026-12-20 20:43:35 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg1023_3727__ai_styled | 1.15s | finish=FinishReason.STOP
+2026-12-20 20:43:38 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg1023_6298__ai_plain | 1.82s | finish=FinishReason.STOP
+2026-12-20 20:43:41 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg1023_6298__ai_styled | 1.74s | finish=FinishReason.STOP
+2026-12-20 20:43:43 | 01_dataset       | DEBUG    | API ok | ai_plain | H_val_pg786_141__ai_plain | 0.84s | finish=FinishReason.STOP
+2026-12-20 20:43:45 | 01_dataset       | DEBUG    | API ok | ai_styled | H_val_pg786_141__ai_styled | 1.73s | finish=FinishReason.STOP
+2026-12-20 20:43:48 | 01_dataset       | DEBUG    | API ok | ai_plain | H_val_pg786_441__ai_plain | 1.28s | finish=FinishReason.STOP
+2026-12-20 20:43:50 | 01_dataset       | DEBUG    | API ok | ai_styled | H_val_pg786_441__ai_styled | 1.31s | finish=FinishReason.STOP
+2026-12-20 20:43:52 | 01_dataset       | DEBUG    | API ok | ai_plain | H_val_pg786_1426__ai_plain | 1.39s | finish=FinishReason.STOP
+2026-12-20 20:43:55 | 01_dataset       | DEBUG    | API ok | ai_styled | H_val_pg786_1426__ai_styled | 1.66s | finish=FinishReason.STOP
+2026-12-20 20:43:57 | 01_dataset       | DEBUG    | API ok | ai_plain | H_val_pg786_1497__ai_plain | 1.06s | finish=FinishReason.STOP
+2026-12-20 20:43:59 | 01_dataset       | DEBUG    | API ok | ai_styled | H_val_pg786_1497__ai_styled | 1.32s | finish=FinishReason.STOP
+2026-12-20 20:44:02 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_id_pg883_1190__ai_plain | 1.34s | finish=FinishReason.STOP
+2026-12-20 20:44:53 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_id_pg883_1190__ai_styled | 50.66s | finish=FinishReason.STOP
+2026-12-20 20:44:56 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_id_pg883_2254__ai_plain | 1.16s | finish=FinishReason.STOP
+2026-12-20 20:44:58 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_id_pg883_2254__ai_styled | 1.29s | finish=FinishReason.STOP
+2026-12-20 20:45:00 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_id_pg883_3944__ai_plain | 1.24s | finish=FinishReason.STOP
+2026-12-20 20:45:03 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_id_pg883_3944__ai_styled | 1.38s | finish=FinishReason.STOP
+2026-12-20 20:45:05 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_id_pg883_7955__ai_plain | 1.51s | finish=FinishReason.STOP
+2026-12-20 20:45:07 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_id_pg883_7955__ai_styled | 1.09s | finish=FinishReason.STOP
+2026-12-20 20:45:10 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg244_74__ai_plain | 1.93s | finish=FinishReason.STOP
+2026-12-20 20:45:12 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg244_74__ai_styled | 1.25s | finish=FinishReason.STOP
+2026-12-20 20:45:15 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg244_537__ai_plain | 1.82s | finish=FinishReason.STOP
+2026-12-20 20:45:17 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg244_537__ai_styled | 1.32s | finish=FinishReason.STOP
+2026-12-20 20:45:22 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg244_561__ai_plain | 3.05s | finish=FinishReason.STOP
+2026-12-20 20:45:24 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg244_561__ai_styled | 1.51s | finish=FinishReason.STOP
+2026-12-20 20:45:27 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg244_576__ai_plain | 1.72s | finish=FinishReason.STOP
+2026-12-20 20:45:29 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg244_576__ai_plain | 1.58s | finish=FinishReason.STOP
+2026-12-20 20:45:33 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg244_576__ai_plain | 2.30s | finish=FinishReason.STOP
+2026-12-20 20:45:34 | 01_dataset       | WARNING  | API error (ai_plain, attempt 1/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 25.73810895s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '25s'}]}} -> sleeping 1.9s
+2026-12-20 20:45:37 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg244_576__ai_plain | 1.66s | finish=FinishReason.STOP
+2026-12-20 20:45:40 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg244_576__ai_styled | 1.32s | finish=FinishReason.STOP
+2026-12-20 20:45:42 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg2097_17__ai_plain | 1.40s | finish=FinishReason.STOP
+2026-12-20 20:45:45 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg2097_17__ai_styled | 1.44s | finish=FinishReason.STOP
+2026-12-20 20:48:31 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg2097_191__ai_plain | 165.11s | finish=FinishReason.STOP
+2026-12-20 20:48:34 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg2097_191__ai_styled | 1.84s | finish=FinishReason.STOP
+2026-12-20 20:48:36 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg2097_254__ai_plain | 1.49s | finish=FinishReason.STOP
+2026-12-20 20:51:43 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg2097_254__ai_styled | 186.39s | finish=FinishReason.STOP
+2026-12-20 20:51:46 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg2097_306__ai_plain | 1.35s | finish=FinishReason.STOP
+2026-12-20 20:51:48 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg2097_306__ai_styled | 1.37s | finish=FinishReason.STOP
+2026-12-20 20:51:50 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg2852_207__ai_plain | 0.95s | finish=FinishReason.STOP
+2026-12-20 20:51:52 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg2852_207__ai_styled | 0.79s | finish=FinishReason.STOP
+2026-12-20 20:51:54 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg2852_737__ai_plain | 1.35s | finish=FinishReason.STOP
+2026-12-20 20:51:56 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg2852_737__ai_styled | 1.19s | finish=FinishReason.STOP
+2026-12-20 20:51:59 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg2852_754__ai_plain | 1.47s | finish=FinishReason.STOP
+2026-12-20 20:52:01 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg2852_754__ai_styled | 1.26s | finish=FinishReason.STOP
+2026-12-20 20:52:03 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg2852_1089__ai_plain | 1.13s | finish=FinishReason.STOP
+2026-12-20 20:52:06 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg2852_1089__ai_styled | 1.20s | finish=FinishReason.STOP
+2026-12-20 20:52:08 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg3289_79__ai_plain | 1.09s | finish=FinishReason.STOP
+2026-12-20 20:52:10 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg3289_79__ai_styled | 1.24s | finish=FinishReason.STOP
+2026-12-20 20:52:12 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg3289_182__ai_plain | 1.11s | finish=FinishReason.STOP
+2026-12-20 20:52:14 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg3289_182__ai_styled | 1.11s | finish=FinishReason.STOP
+2026-12-20 20:52:16 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg3289_485__ai_plain | 1.37s | finish=FinishReason.STOP
+2026-12-20 20:52:22 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg3289_485__ai_styled | 4.33s | finish=FinishReason.STOP
+2026-12-20 20:52:23 | 01_dataset       | WARNING  | API error (ai_plain, attempt 1/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 36.445018493s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '36s'}]}} -> sleeping 1.5s
+2026-12-20 20:52:30 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg3289_780__ai_plain | 5.24s | finish=FinishReason.STOP
+2026-12-20 20:52:32 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg3289_780__ai_styled | 1.31s | finish=FinishReason.STOP
+2026-12-20 20:59:28 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg903_1810__ai_plain | 1.35s | finish=FinishReason.STOP
+2026-12-20 20:59:30 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg903_1810__ai_styled | 1.13s | finish=FinishReason.STOP
+2026-12-20 20:59:32 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg903_1934__ai_plain | 1.22s | finish=FinishReason.STOP
+2026-12-20 20:59:34 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg903_1934__ai_styled | 1.12s | finish=FinishReason.STOP
+2026-12-20 20:59:36 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg903_1964__ai_plain | 1.04s | finish=FinishReason.STOP
+2026-12-20 20:59:38 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg903_1964__ai_styled | 0.87s | finish=FinishReason.STOP
+2026-12-20 20:59:41 | 01_dataset       | DEBUG    | API ok | ai_plain | H_train_pg903_1969__ai_plain | 2.26s | finish=FinishReason.STOP
+2026-12-20 20:59:44 | 01_dataset       | DEBUG    | API ok | ai_styled | H_train_pg903_1969__ai_styled | 1.75s | finish=FinishReason.STOP
+2026-12-20 20:59:46 | 01_dataset       | DEBUG    | API ok | ai_plain | H_val_pg139_504__ai_plain | 1.28s | finish=FinishReason.STOP
+2026-12-20 20:59:49 | 01_dataset       | DEBUG    | API ok | ai_styled | H_val_pg139_504__ai_styled | 1.39s | finish=FinishReason.STOP
+2026-12-20 20:59:51 | 01_dataset       | DEBUG    | API ok | ai_plain | H_val_pg139_654__ai_plain | 1.21s | finish=FinishReason.STOP
+2026-12-20 20:59:54 | 01_dataset       | DEBUG    | API ok | ai_styled | H_val_pg139_654__ai_styled | 1.49s | finish=FinishReason.STOP
+2026-12-20 20:59:56 | 01_dataset       | DEBUG    | API ok | ai_plain | H_val_pg139_938__ai_plain | 1.41s | finish=FinishReason.STOP
+2026-12-20 20:59:59 | 01_dataset       | DEBUG    | API ok | ai_styled | H_val_pg139_938__ai_styled | 1.68s | finish=FinishReason.STOP
+2026-12-20 21:00:01 | 01_dataset       | DEBUG    | API ok | ai_plain | H_val_pg139_1016__ai_plain | 1.50s | finish=FinishReason.STOP
+2026-12-20 21:00:04 | 01_dataset       | DEBUG    | API ok | ai_styled | H_val_pg139_1016__ai_styled | 1.86s | finish=FinishReason.STOP
+2026-12-20 21:00:07 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_id_pg126_88__ai_plain | 1.45s | finish=FinishReason.STOP
+2026-12-20 21:00:09 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_id_pg126_88__ai_styled | 1.86s | finish=FinishReason.STOP
+2026-12-20 21:00:12 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_id_pg126_268__ai_plain | 1.37s | finish=FinishReason.STOP
+2026-12-20 21:00:14 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_id_pg126_268__ai_styled | 1.05s | finish=FinishReason.STOP
+2026-12-20 21:00:15 | 01_dataset       | WARNING  | API error (ai_plain, attempt 1/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 44.568934534s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '44s'}]}} -> sleeping 1.7s
+2026-12-20 21:00:17 | 01_dataset       | WARNING  | API error (ai_plain, attempt 2/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 42.629453569s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '42s'}]}} -> sleeping 2.7s
+2026-12-20 21:00:20 | 01_dataset       | WARNING  | API error (ai_plain, attempt 3/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 39.761335245s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '39s'}]}} -> sleeping 4.9s
+2026-12-20 21:00:25 | 01_dataset       | WARNING  | API error (ai_plain, attempt 4/5): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 34.679113699s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '34s'}]}} -> sleeping 8.0s
+2026-12-20 21:00:34 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_id_pg126_386__ai_plain | 1.18s | finish=FinishReason.STOP
+2026-12-20 21:00:36 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_id_pg126_386__ai_styled | 1.15s | finish=FinishReason.STOP
+2026-12-20 21:00:39 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_id_pg126_477__ai_plain | 1.45s | finish=FinishReason.STOP
+2026-12-20 21:01:34 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_id_pg126_477__ai_styled | 53.88s | finish=FinishReason.STOP
+2026-12-20 21:01:36 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_ood_pg84_47__ai_plain | 1.45s | finish=FinishReason.STOP
+2026-12-20 21:01:39 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_ood_pg84_47__ai_styled | 1.89s | finish=FinishReason.STOP
+2026-12-20 21:01:41 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_ood_pg84_161__ai_plain | 1.03s | finish=FinishReason.STOP
+2026-12-20 21:01:43 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_ood_pg84_161__ai_styled | 1.22s | finish=FinishReason.STOP
+2026-12-20 21:01:46 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_ood_pg84_222__ai_plain | 1.25s | finish=FinishReason.STOP
+2026-12-20 21:01:48 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_ood_pg84_222__ai_styled | 1.55s | finish=FinishReason.STOP
+2026-12-20 21:01:51 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_ood_pg84_632__ai_plain | 1.45s | finish=FinishReason.STOP
+2026-12-20 21:01:53 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_ood_pg84_632__ai_styled | 1.35s | finish=FinishReason.STOP
+2026-12-20 21:01:56 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_ood_pg18247_28__ai_plain | 1.86s | finish=FinishReason.STOP
+2026-12-20 21:01:58 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_ood_pg18247_28__ai_styled | 1.35s | finish=FinishReason.STOP
+2026-12-20 21:02:01 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_ood_pg18247_437__ai_plain | 1.86s | finish=FinishReason.STOP
+2026-12-20 21:02:04 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_ood_pg18247_437__ai_styled | 1.97s | finish=FinishReason.STOP
+2026-12-20 21:02:06 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_ood_pg18247_927__ai_plain | 1.25s | finish=FinishReason.STOP
+2026-12-20 21:02:09 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_ood_pg18247_927__ai_styled | 1.35s | finish=FinishReason.STOP
+2026-12-20 21:02:11 | 01_dataset       | DEBUG    | API ok | ai_plain | H_test_ood_pg18247_1023__ai_plain | 1.27s | finish=FinishReason.STOP
+2026-12-20 21:02:13 | 01_dataset       | DEBUG    | API ok | ai_styled | H_test_ood_pg18247_1023__ai_styled | 1.33s | finish=FinishReason.STOP
+2026-12-20 21:02:14 | 01_dataset       | INFO     | generation done | ok=127 failed=1 | rejection reasons={'too_long': 4} | mean attempts=1.02
+2026-12-20 21:02:14 | 01_dataset       | INFO     | API usage (cache total): calls=140, prompt_tokens=13520, output_tokens=20894
+2026-12-20 21:02:38 | 01_dataset       | WARNING  | dropping 1 complete triplets because >=1 slot failed: ['H_train_pg244_576']
+2026-12-20 21:02:38 | 01_dataset       | INFO     | DECISION D11 | Drop whole triplet when any slot fails | Keeps classes balanced and paired; failures are logged, never silent.
+2026-12-20 21:02:38 | 01_dataset       | INFO     | leakage guard #2 + schema checks passed
+2026-12-20 21:02:38 | 01_dataset       | INFO     | saved dataset: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\processed\v0_sample (189 rows)
+2026-12-20 21:03:56 | 01_dataset       | INFO     | PROBE length only                  val acc = 0.333 (chance ~ 0.333, n_val=24)
+2026-12-20 21:03:56 | 01_dataset       | INFO     | PROBE length + dialogue_frac       val acc = 0.375 (chance ~ 0.333, n_val=24)
+2026-12-20 21:03:56 | 01_dataset       | INFO     | PROBE topic only (one-hot)         val acc = 0.333 (chance ~ 0.333, n_val=24)
+2026-12-20 21:03:58 | 01_dataset       | INFO     | manifest written: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\processed\v0_sample\manifest.json
