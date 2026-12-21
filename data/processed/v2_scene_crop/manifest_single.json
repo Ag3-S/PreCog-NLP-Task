@@ -1,0 +1,119 @@
+{
+  "run_id": "20261221T110102Z",
+  "dataset": "v2_scene_crop",
+  "variant": "single_paragraph",
+  "run_mode": "build",
+  "config_hash": "fbc01295c7bf",
+  "config_hash_notebook_02": "48d49f20683a",
+  "env": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.2",
+      "google-genai": "3.12.0",
+      "python-dotenv": "1.2.4"
+    },
+    "git": {
+      "commit": null,
+      "dirty": null
+    }
+  },
+  "model_generate": "gemini-3.1-flash-lite",
+  "counts": {
+    "test_id/ai_plain": 71,
+    "test_id/ai_styled": 71,
+    "test_id/human": 71,
+    "test_ood/ai_plain": 100,
+    "test_ood/ai_styled": 100,
+    "test_ood/human": 100,
+    "train/ai_plain": 362,
+    "train/ai_styled": 362,
+    "train/human": 362,
+    "val/ai_plain": 96,
+    "val/ai_styled": 96,
+    "val/human": 96
+  },
+  "dropped_triplets": [
+    "H_test_id_pg883_865",
+    "H_train_pg1023_1421",
+    "H_train_pg1400_2724",
+    "H_train_pg2097_210",
+    "H_train_pg2852_770",
+    "H_train_pg3289_351",
+    "H_train_pg3289_363",
+    "H_train_pg903_1178",
+    "H_val_pg786_1484",
+    "H_val_pg786_279",
+    "H_val_pg786_836",
+    "H_val_pg786_839"
+  ],
+  "generation_rejections": {
+    "forbidden_name": 187,
+    "too_short": 53,
+    "too_long": 16
+  },
+  "shared_with_main_crop": 629,
+  "api_usage": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "ai_plain_single",
+      "calls": 214,
+      "out_tokens": 133266
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "ai_styled_single",
+      "calls": 217,
+      "out_tokens": 136689
+    }
+  ],
+  "gemini_cache": {
+    "path": "data\\cache\\v2_scene_crop\\gemini_calls_single.jsonl",
+    "n_calls": 431,
+    "sha256": "3d9759c77a6215c7b29f5b6d679c034b99b831f5cafce59ea678335e3d4f5a37"
+  },
+  "output_files": {
+    "main_single\\dataset.csv": "14ac18aa3190dc8e9ef4acc7d8bea2b11808cb2378c458bd3f94ac42e3c80126",
+    "main_single\\dataset.jsonl": "ecb68ccc49caa5c686e38233ab453dd91bebe5f906d2df7299963fe7e46b6584",
+    "main_single\\test_id.csv": "6ddd630cbfdbdefac40984efad91a834019ee4b20d8bc34b539518875d4f5176",
+    "main_single\\test_ood.csv": "4e2c085994d24c9ce7ecef6e5199a0145a5966af4a9898c53ebfe48227dfe5d5",
+    "main_single\\train.csv": "dda065f6ad7d7ee3bfd7c0a34fc9e838c83755e513394c5b8febb815f5abf553",
+    "main_single\\val.csv": "7c842cd5807d78ae749ea7b9d3acb6881d0e5713db4469cd1fae1ff1488d2bb7",
+    "comparison_crop_vs_single\\combined_shared.csv": "be60c210f948555c86e92cdba55ef4242ddaf9b12e1aedb84627c08ab279cc38",
+    "comparison_crop_vs_single\\comparable_pair_ids.csv": "998a2e2a7f1b7f1abd613056b7db1a2260561edd19ed16992dd72bf76a9a0ba6"
+  },
+  "probes": {
+    "single/length_only": 0.3402777777777778,
+    "single/confound_bundle": 0.5659722222222222,
+    "single/bag_of_words": 0.9409722222222222,
+    "crop/length_only": 0.3888888888888889,
+    "crop/confound_bundle": 0.5486111111111112,
+    "crop/bag_of_words": 0.8472222222222222
+  },
+  "decisions": [
+    {
+      "id": "D3-01",
+      "title": "Own folders, log, cache, config and manifest for the single-paragraph variant",
+      "why": "Notebook 02's outputs are read-only here; nothing can be overwritten or confused."
+    },
+    {
+      "id": "D3-02",
+      "title": "CFG loaded from notebook 02's config.json",
+      "why": "Same seed, limits, model, temperature and batching: the generation method is the ONLY difference between the two datasets."
+    },
+    {
+      "id": "D3-03",
+      "title": "Standalone paragraph per scene; same briefs and same human paragraphs as main_crop",
+      "why": "Isolates the effect of cropping (fragment shortcut) from content, length and class balance."
+    },
+    {
+      "id": "D3-05",
+      "title": "Compare on shared triplets only (comparable_pair_ids.csv)",
+      "why": "Failures differ between variants; one-to-one comparison needs identical scene sets."
+    }
+  ]
+}

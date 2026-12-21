@@ -1,0 +1,138 @@
+{
+  "CFG": {
+    "dataset_version": "v0_sample",
+    "seed": 53,
+    "paragraph": {
+      "min_words": 100,
+      "max_words": 200,
+      "max_dialogue_frac": 0.2,
+      "verse_mean_line_len": 45
+    },
+    "n_per_novel": {
+      "train": 4,
+      "val": 4,
+      "test_id": 4,
+      "test_ood": 4
+    },
+    "topics": {
+      "k": 8,
+      "max_features": 8000,
+      "min_df": 5,
+      "max_df": 0.5,
+      "pool_per_novel": 300,
+      "n_exemplars": 3
+    },
+    "gemini": {
+      "model": "gemini-3.1-flash-lite",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_output_tokens": 1024,
+      "thinking_budget": 0,
+      "label_temperature": 0.2,
+      "min_interval_s": 1.0,
+      "max_api_retries": 5,
+      "max_validation_retries": 4
+    },
+    "prompt_version": "p1"
+  },
+  "BOOKS": [
+    [
+      1400,
+      "dickens",
+      "train",
+      "Great Expectations"
+    ],
+    [
+      730,
+      "dickens",
+      "train",
+      "Oliver Twist"
+    ],
+    [
+      766,
+      "dickens",
+      "train",
+      "David Copperfield"
+    ],
+    [
+      98,
+      "dickens",
+      "train",
+      "Tale of Two Cities"
+    ],
+    [
+      1023,
+      "dickens",
+      "train",
+      "Bleak House"
+    ],
+    [
+      786,
+      "dickens",
+      "val",
+      "Hard Times"
+    ],
+    [
+      883,
+      "dickens",
+      "test_id",
+      "Our Mutual Friend"
+    ],
+    [
+      244,
+      "doyle",
+      "train",
+      "Study in Scarlet"
+    ],
+    [
+      2097,
+      "doyle",
+      "train",
+      "Sign of"
+    ],
+    [
+      2852,
+      "doyle",
+      "train",
+      "Hound of the Baskervilles"
+    ],
+    [
+      3289,
+      "doyle",
+      "train",
+      "Valley of Fear"
+    ],
+    [
+      903,
+      "doyle",
+      "train",
+      "White Company"
+    ],
+    [
+      139,
+      "doyle",
+      "val",
+      "Lost World"
+    ],
+    [
+      126,
+      "doyle",
+      "test_id",
+      "Poison Belt"
+    ],
+    [
+      84,
+      "shelley",
+      "test_ood",
+      "Frankenstein"
+    ],
+    [
+      18247,
+      "shelley",
+      "test_ood",
+      "Last Man"
+    ]
+  ],
+  "config_hash": "49d1e8cc560c",
+  "run_id": "20261220T150526Z"
+}

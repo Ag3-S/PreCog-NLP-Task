@@ -1,0 +1,369 @@
+{
+  "run_id": "20261221T075731Z",
+  "dataset": "v2_scene_crop",
+  "run_mode": "build",
+  "config_hash": "48d49f20683a",
+  "env": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "requests": "2.34.2",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.2",
+      "google-genai": "3.12.0",
+      "python-dotenv": "1.2.4"
+    },
+    "git": {
+      "commit": null,
+      "dirty": null
+    }
+  },
+  "models": {
+    "brief": "gemini-3.5-flash-lite",
+    "generate": "gemini-3.1-flash-lite"
+  },
+  "books": [
+    {
+      "gid": 1400,
+      "author": "dickens",
+      "split": "train",
+      "title": "Great Expectations",
+      "raw_sha256": "9a637118af8e953e9764ec603d9b0a032883384d465acac2e27966a80cf1c6f8",
+      "raw_chars": 1013928
+    },
+    {
+      "gid": 730,
+      "author": "dickens",
+      "split": "train",
+      "title": "Oliver Twist",
+      "raw_sha256": "6c37f41a8a253e95eba0f990f61cf60ac2e6d625c306c13027672d67885a6b6a",
+      "raw_chars": 912468
+    },
+    {
+      "gid": 766,
+      "author": "dickens",
+      "split": "train",
+      "title": "David Copperfield",
+      "raw_sha256": "51650d348820a64ca4d4233da035f804819d2231801b59373db4e1279a1985e0",
+      "raw_chars": 1954062
+    },
+    {
+      "gid": 98,
+      "author": "dickens",
+      "split": "train",
+      "title": "A Tale of Two Cities",
+      "raw_sha256": "d54c2b80d40a40b982cd88852c6180bb944d95acdb028af3d0e01a1750681784",
+      "raw_chars": 776912
+    },
+    {
+      "gid": 1023,
+      "author": "dickens",
+      "split": "train",
+      "title": "Bleak House",
+      "raw_sha256": "27e002dee487817b00ba884f3d5ffd8dbb821f82353e914cdc22bf33c413ba16",
+      "raw_chars": 1958834
+    },
+    {
+      "gid": 786,
+      "author": "dickens",
+      "split": "val",
+      "title": "Hard Times",
+      "raw_sha256": "dd239b4a0c9c1b72be40f9f7e1aabce511c022b238a8feb2a9e63f169a7436d9",
+      "raw_chars": 598756
+    },
+    {
+      "gid": 883,
+      "author": "dickens",
+      "split": "test_id",
+      "title": "Our Mutual Friend",
+      "raw_sha256": "0ef01467f55bdb988048e6dbf3459ce3e9dd1733f84227ceb59036685d80c88e",
+      "raw_chars": 1830410
+    },
+    {
+      "gid": 244,
+      "author": "doyle",
+      "split": "train",
+      "title": "A Study in Scarlet",
+      "raw_sha256": "8bbec71f9fa9c2acc9afe9be70560ca5f65c1bc95ef5af8252e9097f8d012497",
+      "raw_chars": 258734
+    },
+    {
+      "gid": 2097,
+      "author": "doyle",
+      "split": "train",
+      "title": "The Sign of the Four",
+      "raw_sha256": "4cdea89cf6cd2567a556d0e6901edb89949dd79e200dbaf4ced4cabf1d5d2c26",
+      "raw_chars": 251394
+    },
+    {
+      "gid": 2852,
+      "author": "doyle",
+      "split": "train",
+      "title": "The Hound of the Baskervilles",
+      "raw_sha256": "aea75dfb3977a0a0222f838593c45dfbcb1af9fbb7bf5b60b1f13d5e452cbcf7",
+      "raw_chars": 373485
+    },
+    {
+      "gid": 3289,
+      "author": "doyle",
+      "split": "train",
+      "title": "The Valley of Fear",
+      "raw_sha256": "380bfdbf3ab3b2a9e1e059a17de187929f3ac91629225daa093d01b6cb348d48",
+      "raw_chars": 332900
+    },
+    {
+      "gid": 903,
+      "author": "doyle",
+      "split": "train",
+      "title": "The White Company",
+      "raw_sha256": "c3ebc40de1a437c1870c3dc222cd88abdb0473f241b3bd06d15932636bea7e59",
+      "raw_chars": 832097
+    },
+    {
+      "gid": 139,
+      "author": "doyle",
+      "split": "val",
+      "title": "The Lost World",
+      "raw_sha256": "9fa6ee046745c09b5077f68c232f210ac672196d27e25b1aca13dbc643805c65",
+      "raw_chars": 443353
+    },
+    {
+      "gid": 126,
+      "author": "doyle",
+      "split": "test_id",
+      "title": "The Poison Belt",
+      "raw_sha256": "86f24c0c5364a3cdcbf5cedb48816c0bdee482477dc6d1d88a434740d0009771",
+      "raw_chars": 183993
+    },
+    {
+      "gid": 84,
+      "author": "shelley",
+      "split": "test_ood",
+      "title": "Frankenstein; or, The modern Prometheus",
+      "raw_sha256": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      "raw_chars": 438841
+    },
+    {
+      "gid": 18247,
+      "author": "shelley",
+      "split": "test_ood",
+      "title": "The Last Man",
+      "raw_sha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639",
+      "raw_chars": 1019237
+    }
+  ],
+  "cleaning_stats": {
+    "1400": {
+      "front_removed": 967,
+      "back_removed": 0,
+      "body_chars": 993474
+    },
+    "730": {
+      "front_removed": 5422,
+      "back_removed": 0,
+      "body_chars": 887748
+    },
+    "766": {
+      "front_removed": 5803,
+      "back_removed": 0,
+      "body_chars": 1928932
+    },
+    "98": {
+      "front_removed": 1861,
+      "back_removed": 0,
+      "body_chars": 755750
+    },
+    "1023": {
+      "front_removed": 6834,
+      "back_removed": 0,
+      "body_chars": 1932631
+    },
+    "786": {
+      "front_removed": 3595,
+      "back_removed": 0,
+      "body_chars": 575860
+    },
+    "883": {
+      "front_removed": 2642,
+      "back_removed": 0,
+      "body_chars": 1808466
+    },
+    "244": {
+      "front_removed": 855,
+      "back_removed": 0,
+      "body_chars": 238577
+    },
+    "2097": {
+      "front_removed": 587,
+      "back_removed": 0,
+      "body_chars": 231544
+    },
+    "2852": {
+      "front_removed": 907,
+      "back_removed": 11,
+      "body_chars": 353222
+    },
+    "3289": {
+      "front_removed": 1172,
+      "back_removed": 0,
+      "body_chars": 311756
+    },
+    "903": {
+      "front_removed": 141670,
+      "back_removed": 0,
+      "body_chars": 671069
+    },
+    "139": {
+      "front_removed": 1682,
+      "back_removed": 0,
+      "body_chars": 422369
+    },
+    "126": {
+      "front_removed": 394,
+      "back_removed": 0,
+      "body_chars": 164355
+    },
+    "84": {
+      "front_removed": 420,
+      "back_removed": 0,
+      "body_chars": 418923
+    },
+    "18247": {
+      "front_removed": 521,
+      "back_removed": 13,
+      "body_chars": 999317
+    }
+  },
+  "counts": {
+    "test_id/ai_plain": 72,
+    "test_id/ai_styled": 72,
+    "test_id/human": 72,
+    "test_ood/ai_plain": 100,
+    "test_ood/ai_styled": 100,
+    "test_ood/human": 100,
+    "train/ai_plain": 369,
+    "train/ai_styled": 369,
+    "train/human": 369,
+    "val/ai_plain": 100,
+    "val/ai_styled": 100,
+    "val/human": 100
+  },
+  "dropped_triplets": [],
+  "brief_outcomes": {
+    "ok": 801,
+    "no_scene": 75,
+    "brief_leaks_name": 31
+  },
+  "generation_rejections": {
+    "bad_structure": 71,
+    "too_short": 52,
+    "forbidden_name": 10
+  },
+  "blocklist_n": 80,
+  "no_names_triplets": 212,
+  "api_usage": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "ai_plain",
+      "calls": 191,
+      "out_tokens": 506904
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "ai_styled",
+      "calls": 192,
+      "out_tokens": 505938
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "brief",
+      "calls": 95,
+      "out_tokens": 45489
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "topic_label",
+      "calls": 8,
+      "out_tokens": 58
+    }
+  ],
+  "gemini_cache": {
+    "path": "data\\cache\\v2_scene_crop\\gemini_calls.jsonl",
+    "n_calls": 486,
+    "sha256": "d3331bb14f53cfdad61ff51c5213ad42d50de347bbee8b7c7c8d08bb29442e6a"
+  },
+  "output_files": {
+    "ablation_no_names\\dataset.csv": "a886988ceee461f40389cd1d5dad9ec03b91688d497437d09ddc9d494f61ebe7",
+    "ablation_no_names\\test_id.csv": "4042dbc4db6c615922185d0dd37011a3c273595e9012e26fdb3c1594517ab05b",
+    "ablation_no_names\\test_ood.csv": "28bb624a9f683ec562386a0e556532965e424032b734d48ea8c178cefeb89ba4",
+    "ablation_no_names\\train.csv": "91e8e7b7c4c16b7ec03a906a0956a03bbd4f42e17b157348c523860d5b580242",
+    "ablation_no_names\\val.csv": "b43736294d09dd15081a331228a9f0d962ccbb7c07216ad2b6856e3ffd7c6d75",
+    "config.json": "951ae686c04e74f49aad250c545425ff7b84e1437d14248741ad386e99b70671",
+    "main_crop\\dataset.csv": "e18d2dcf0b21cc05b5c403531e73df526b27066b3081107d26a0e123280fb4e1",
+    "main_crop\\dataset.jsonl": "004dbe9ff333954885e434af15d0a6bcbe98ba506c0492fa74ad18376d231e30",
+    "main_crop\\test_id.csv": "ffb21752eec77f354a8d7f9d269328dc75076742aae90f2d9d3ff4e89e48cad3",
+    "main_crop\\test_ood.csv": "a821d65c177509af1fa55e1ff08628e6f77480caa219b915cccf9d7ef7744a44",
+    "main_crop\\train.csv": "b62348293bc6277ab2c389b27f9930642fa4a5a228cda754ad13a0d7b376c425",
+    "main_crop\\val.csv": "150081175ca33c4e4b9db97cdbb0a83305f9af2d327fd14ecee25466be30e026"
+  },
+  "probes": {
+    "length_only": 0.38666666666666666,
+    "confound_bundle": 0.5533333333333333,
+    "topic_only": 0.3333333333333333
+  },
+  "decisions": [
+    {
+      "id": "D2-01",
+      "title": "Versioned folders per dataset + new log file",
+      "why": "Everything for this dataset lives under its own name; the pilot's files and log are never overwritten."
+    },
+    {
+      "id": "D2-02",
+      "title": "Drop every paragraph with double or single-quote quotation marks (human); AI told + validated the same",
+      "why": "Removes the quote-mark shortcut seen in the pilot (0.23 vs 0.00 per 100 words)."
+    },
+    {
+      "id": "D2-03",
+      "title": "Cap human paragraphs at 3 proper-noun tokens; AI: no names + author-specific blocklist; names kept as analysis variable; names-free subset ablation",
+      "why": "Reduces name shortcut without erasing natural text; masking would create a [NAME] token shortcut."
+    },
+    {
+      "id": "D2-07",
+      "title": "Lite model for briefs/labels; ONE model for all generation",
+      "why": "Avoids a second variable (generator identity) inside the AI classes."
+    },
+    {
+      "id": "D2-08",
+      "title": "Session call budget, pacing, 429 retry-after, per-day stop, resumable cells",
+      "why": "Free-tier quotas (15 RPM, 500 RPD per model)."
+    },
+    {
+      "id": "D2-09",
+      "title": "400 train + 100 val per class now; tests later with frozen pipeline",
+      "why": "API budget and 3-day deadline; pipeline frozen after dry run."
+    },
+    {
+      "id": "D2-05",
+      "title": "NMF topics (train-fit, K=8) used for balanced sampling and reporting; briefs control content",
+      "why": "Topic balance without relying on coarse topics for content."
+    },
+    {
+      "id": "D2-06",
+      "title": "Crop: 5 paragraphs per scene, keep #3 (fallback 2,4); plain/styled never share a call; per-book batches",
+      "why": "Fragment-like AI text, no cross-contamination, stable cache keys."
+    },
+    {
+      "id": "D2-04",
+      "title": "Batched briefs (10/call, JSON), NO_SCENE dropped, brief may not reuse paragraph names; pool oversampled 1.5x",
+      "why": "Fine-grained content control per paragraph at ~1/10 of the API cost."
+    },
+    {
+      "id": "D2-11",
+      "title": "ablation_no_names = triplets with zero capitalized mid-sentence tokens in all three texts",
+      "why": "Tests whether names are a shortcut without introducing a [NAME] token."
+    }
+  ]
+}

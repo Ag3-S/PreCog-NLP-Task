@@ -1,0 +1,321 @@
+{
+  "run_id": "20261220T150526Z",
+  "dataset_version": "v0_sample",
+  "config_hash": "49d1e8cc560c",
+  "sample_run": true,
+  "env": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "requests": "2.34.2",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.2",
+      "google-genai": "3.12.0",
+      "python-dotenv": "1.2.4"
+    },
+    "git": {
+      "commit": null,
+      "dirty": null
+    }
+  },
+  "gemini_model": "gemini-3.1-flash-lite",
+  "prompt_version": "p1",
+  "books": [
+    {
+      "gid": 1400,
+      "author": "dickens",
+      "split": "train",
+      "title": "Great Expectations",
+      "raw_sha256": "9a637118af8e953e9764ec603d9b0a032883384d465acac2e27966a80cf1c6f8",
+      "raw_chars": 1013928
+    },
+    {
+      "gid": 730,
+      "author": "dickens",
+      "split": "train",
+      "title": "Oliver Twist",
+      "raw_sha256": "6c37f41a8a253e95eba0f990f61cf60ac2e6d625c306c13027672d67885a6b6a",
+      "raw_chars": 912468
+    },
+    {
+      "gid": 766,
+      "author": "dickens",
+      "split": "train",
+      "title": "David Copperfield",
+      "raw_sha256": "51650d348820a64ca4d4233da035f804819d2231801b59373db4e1279a1985e0",
+      "raw_chars": 1954062
+    },
+    {
+      "gid": 98,
+      "author": "dickens",
+      "split": "train",
+      "title": "A Tale of Two Cities",
+      "raw_sha256": "d54c2b80d40a40b982cd88852c6180bb944d95acdb028af3d0e01a1750681784",
+      "raw_chars": 776912
+    },
+    {
+      "gid": 1023,
+      "author": "dickens",
+      "split": "train",
+      "title": "Bleak House",
+      "raw_sha256": "27e002dee487817b00ba884f3d5ffd8dbb821f82353e914cdc22bf33c413ba16",
+      "raw_chars": 1958834
+    },
+    {
+      "gid": 786,
+      "author": "dickens",
+      "split": "val",
+      "title": "Hard Times",
+      "raw_sha256": "dd239b4a0c9c1b72be40f9f7e1aabce511c022b238a8feb2a9e63f169a7436d9",
+      "raw_chars": 598756
+    },
+    {
+      "gid": 883,
+      "author": "dickens",
+      "split": "test_id",
+      "title": "Our Mutual Friend",
+      "raw_sha256": "0ef01467f55bdb988048e6dbf3459ce3e9dd1733f84227ceb59036685d80c88e",
+      "raw_chars": 1830410
+    },
+    {
+      "gid": 244,
+      "author": "doyle",
+      "split": "train",
+      "title": "A Study in Scarlet",
+      "raw_sha256": "8bbec71f9fa9c2acc9afe9be70560ca5f65c1bc95ef5af8252e9097f8d012497",
+      "raw_chars": 258734
+    },
+    {
+      "gid": 2097,
+      "author": "doyle",
+      "split": "train",
+      "title": "The Sign of the Four",
+      "raw_sha256": "4cdea89cf6cd2567a556d0e6901edb89949dd79e200dbaf4ced4cabf1d5d2c26",
+      "raw_chars": 251394
+    },
+    {
+      "gid": 2852,
+      "author": "doyle",
+      "split": "train",
+      "title": "The Hound of the Baskervilles",
+      "raw_sha256": "aea75dfb3977a0a0222f838593c45dfbcb1af9fbb7bf5b60b1f13d5e452cbcf7",
+      "raw_chars": 373485
+    },
+    {
+      "gid": 3289,
+      "author": "doyle",
+      "split": "train",
+      "title": "The Valley of Fear",
+      "raw_sha256": "380bfdbf3ab3b2a9e1e059a17de187929f3ac91629225daa093d01b6cb348d48",
+      "raw_chars": 332900
+    },
+    {
+      "gid": 903,
+      "author": "doyle",
+      "split": "train",
+      "title": "The White Company",
+      "raw_sha256": "c3ebc40de1a437c1870c3dc222cd88abdb0473f241b3bd06d15932636bea7e59",
+      "raw_chars": 832097
+    },
+    {
+      "gid": 139,
+      "author": "doyle",
+      "split": "val",
+      "title": "The Lost World",
+      "raw_sha256": "9fa6ee046745c09b5077f68c232f210ac672196d27e25b1aca13dbc643805c65",
+      "raw_chars": 443353
+    },
+    {
+      "gid": 126,
+      "author": "doyle",
+      "split": "test_id",
+      "title": "The Poison Belt",
+      "raw_sha256": "86f24c0c5364a3cdcbf5cedb48816c0bdee482477dc6d1d88a434740d0009771",
+      "raw_chars": 183993
+    },
+    {
+      "gid": 84,
+      "author": "shelley",
+      "split": "test_ood",
+      "title": "Frankenstein; or, The modern Prometheus",
+      "raw_sha256": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      "raw_chars": 438841
+    },
+    {
+      "gid": 18247,
+      "author": "shelley",
+      "split": "test_ood",
+      "title": "The Last Man",
+      "raw_sha256": "03b5558f6df1d26c10db5b64fa67ca5d3d8e9f91f04fce30fb76f5c05bb51639",
+      "raw_chars": 1019237
+    }
+  ],
+  "cleaning_stats": {
+    "1400": {
+      "front_removed": 967,
+      "back_removed": 0,
+      "body_chars": 993474
+    },
+    "730": {
+      "front_removed": 5422,
+      "back_removed": 0,
+      "body_chars": 887748
+    },
+    "766": {
+      "front_removed": 5803,
+      "back_removed": 0,
+      "body_chars": 1928932
+    },
+    "98": {
+      "front_removed": 1861,
+      "back_removed": 0,
+      "body_chars": 755750
+    },
+    "1023": {
+      "front_removed": 6834,
+      "back_removed": 0,
+      "body_chars": 1932631
+    },
+    "786": {
+      "front_removed": 3595,
+      "back_removed": 0,
+      "body_chars": 575860
+    },
+    "883": {
+      "front_removed": 2642,
+      "back_removed": 0,
+      "body_chars": 1808466
+    },
+    "244": {
+      "front_removed": 855,
+      "back_removed": 0,
+      "body_chars": 238577
+    },
+    "2097": {
+      "front_removed": 587,
+      "back_removed": 0,
+      "body_chars": 231544
+    },
+    "2852": {
+      "front_removed": 907,
+      "back_removed": 11,
+      "body_chars": 353222
+    },
+    "3289": {
+      "front_removed": 1172,
+      "back_removed": 0,
+      "body_chars": 311756
+    },
+    "903": {
+      "front_removed": 141670,
+      "back_removed": 0,
+      "body_chars": 671069
+    },
+    "139": {
+      "front_removed": 1682,
+      "back_removed": 0,
+      "body_chars": 422369
+    },
+    "126": {
+      "front_removed": 394,
+      "back_removed": 0,
+      "body_chars": 164355
+    },
+    "84": {
+      "front_removed": 420,
+      "back_removed": 0,
+      "body_chars": 418923
+    },
+    "18247": {
+      "front_removed": 521,
+      "back_removed": 13,
+      "body_chars": 999317
+    }
+  },
+  "counts": {
+    "test_id/ai_plain": 8,
+    "test_id/ai_styled": 8,
+    "test_id/human": 8,
+    "test_ood/ai_plain": 8,
+    "test_ood/ai_styled": 8,
+    "test_ood/human": 8,
+    "train/ai_plain": 39,
+    "train/ai_styled": 39,
+    "train/human": 39,
+    "val/ai_plain": 8,
+    "val/ai_styled": 8,
+    "val/human": 8
+  },
+  "dropped_triplets": [
+    "H_train_pg244_576"
+  ],
+  "gemini_cache": {
+    "path": "data\\cache\\gemini_calls.jsonl",
+    "n_calls": 140,
+    "sha256": "075cc698d75454e9d60b336c4337af0059c2647014a8be5d1767494a5e3c4062"
+  },
+  "output_files": {
+    "config.json": "e3fbb2eb519d8dc33ae4155322cc6a40cd472655c54eda6742c49a117e0e75e5",
+    "dataset.csv": "f5300b0fe06aa409024cb604046adb24fc1103ae32525e9da969a959a8076677",
+    "dataset.jsonl": "72f91d3b9be5c2f1860b61c03ae2e1b02d63b6eb2a79eb22e426058585de9e54",
+    "test_id.csv": "a9a8f7af0c6e4993f240160c64080a705f5628b8f8b44a4f239639ad3c1010f0",
+    "test_ood.csv": "14c5bb9791ef1957845592e95b902092e20acd49f1d05b17744e7b24eafe8814",
+    "train.csv": "480b0eff886299d69aaba3671c24228879fa15b5393096acd8224edef45fe814",
+    "val.csv": "ce81373f0565366f714c76654492e4931e28570ffc3f1d13206886409858ccb8"
+  },
+  "probes": {
+    "length_only": 0.3333333333333333,
+    "length_plus_dialogue": 0.375,
+    "topic_only": 0.3333333333333333
+  },
+  "decisions": [
+    {
+      "id": "D01",
+      "title": "Matched-slot 3-class design",
+      "why": "Each human paragraph defines a slot (topic, length); one AI-plain and one AI-stylized paragraph generated per slot, so topic/length are controlled."
+    },
+    {
+      "id": "D02",
+      "title": "Split by novel + validation set + separate ID/OOD tests",
+      "why": "Prevents book-level leakage; val used for tuning/GA; ID and OOD answer different questions."
+    },
+    {
+      "id": "D03",
+      "title": "Authors: Dickens+Doyle (train/val/test_id), Shelley (OOD)",
+      "why": "Stylistically distinct authors; unseen-author test for generalization; Holmes-name shortcut flagged."
+    },
+    {
+      "id": "D05",
+      "title": "Equal per-novel quota, seeded non-adjacent sampling",
+      "why": "Prevents long books dominating; reduces near-duplicate content."
+    },
+    {
+      "id": "D10",
+      "title": "Cached, logged, retried Gemini calls; cache is the reproducible artifact",
+      "why": "LLM output isn't bit-reproducible; hash-keyed cache + per-call metadata makes the dataset auditable."
+    },
+    {
+      "id": "D13",
+      "title": "API key from environment/.env only",
+      "why": "Avoid leaking credentials via the GitHub repo."
+    },
+    {
+      "id": "D08",
+      "title": "NMF topics on train pool only, K=8, proper-noun filter, LLM-suggested + manual labels",
+      "why": "Topic content is controlled across classes without test-set influence."
+    },
+    {
+      "id": "D09",
+      "title": "Single prompt template; Class 3 = Class 2 + one style sentence; no era/dialogue instruction",
+      "why": "Isolates the effect of the style instruction; leaves confounds to be measured, not hidden."
+    },
+    {
+      "id": "D11",
+      "title": "Drop whole triplet when any slot fails",
+      "why": "Keeps classes balanced and paired; failures are logged, never silent."
+    }
+  ]
+}
