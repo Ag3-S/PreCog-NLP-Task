@@ -1,0 +1,4 @@
+label,semicolon,emdash,exclam,comma,colon,question
+Human,0.648,0.274,0.035,7.341,0.1,0.04
+AI plain,0.012,0.005,0.0,6.76,0.003,0.0
+AI styled,0.011,0.02,0.0,7.048,0.0,0.008

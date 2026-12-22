@@ -1,0 +1,15 @@
+{
+  "archive": "task1_attempt1_stylometry",
+  "moved": [
+    "data/interim/v2_scene_crop/features_cache.csv",
+    "data/processed/v2_scene_crop/features",
+    "data/processed/v2_scene_crop/manifest_task1.json",
+    "logs/04_task1_fingerprint.log",
+    "logs/05_task1_simple.log",
+    "notebooks/04_task1_fingerprint.ipynb",
+    "notebooks/05_task1_simple.ipynb",
+    "reports/v2_scene_crop/task1_fingerprint",
+    "reports/v2_scene_crop/task1_simple"
+  ],
+  "date": "2026-12-22"
+}

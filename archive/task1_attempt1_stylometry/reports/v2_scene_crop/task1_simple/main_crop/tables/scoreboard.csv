@@ -1,0 +1,11 @@
+measurement,Human,AI plain,AI styled,AI plain vs human,AI plain: clear?,AI plain: same on val?,AI styled vs human,AI styled: clear?,AI styled: same on val?
+TTR (paragraph),0.6769,0.7228,0.7097,+7%,YES,yes,+5%,YES,yes
+Adjectives per noun,0.4479,0.4287,0.4316,-4%,no,NO,-4%,no,yes
+Adjectives /100 words,8.082,10.668,10.882,+32%,YES,yes,+35%,YES,yes
+Nouns /100 words,18.81,25.144,25.49,+34%,YES,yes,+36%,YES,yes
+Parse-tree depth,6.527,7.658,8.34,+17%,YES,yes,+28%,YES,yes
+Sentence length (words),31.17,27.13,30.67,-13%,YES,yes,-2%,no,NO
+Flesch-Kincaid grade,11.96,12.99,14.47,+9%,YES,yes,+21%,YES,yes
+Semicolons /100 words,0.648,0.012,0.011,-98%,YES,yes,-98%,YES,yes
+Em-dashes /100 words,0.274,0.005,0.02,-98%,YES,yes,-93%,YES,yes
+Exclamation marks /100 words,0.035,0.0,0.0,-100%,YES,yes,-100%,YES,yes

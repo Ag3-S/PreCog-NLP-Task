@@ -1,0 +1,62 @@
+{
+  "run_id": "20261221T125814Z",
+  "notebook": "05_task1_simple",
+  "dataset": "v2_scene_crop",
+  "variant": "main_crop",
+  "settings": {
+    "seed": 42,
+    "sample_words": 5000,
+    "n_samples": 200,
+    "main_split": "train",
+    "check_split": "val"
+  },
+  "input_sha256": "e18d2dcf0b21cc05b5c403531e73df526b27066b3081107d26a0e123280fb4e1",
+  "env": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "spacy": "3.8.21",
+      "textstat": "0.7.13",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "n_scenes_train": 369,
+  "n_scenes_val": 100,
+  "tiny_model_val_accuracy": {
+    "3 classes (guess = 33%)": 0.73,
+    "Human vs AI (guess = 50%)": 0.935
+  },
+  "outputs": {
+    "reports/v2_scene_crop/task1_simple/main_crop/figures/figure1_ttr.png": "086b0efe1afe29c72d4db9335b43c09673932ee6b671abff5140b6b4437ca66b",
+    "reports/v2_scene_crop/task1_simple/main_crop/figures/figure2_hapax.png": "7b7c9669e68971474f129b8bce9d84850759c1ecebbdd8f6e45a9b46242c1831",
+    "reports/v2_scene_crop/task1_simple/main_crop/figures/figure3_adjectives_nouns.png": "542e480572622e300cdf34323cb7b8dc1cc9f3ccedd0cfddee7064db88e56b6d",
+    "reports/v2_scene_crop/task1_simple/main_crop/figures/figure4_tree_depth.png": "7a893369155ed3307f3dd21db9df2e9abcf66095010fa54bef631b9838f90d69",
+    "reports/v2_scene_crop/task1_simple/main_crop/figures/figure5_punctuation_heatmap.png": "6d4ce082361e33aaaea036a76e76ceff6fac703659d3ae51ea9c1390e423eb7b",
+    "reports/v2_scene_crop/task1_simple/main_crop/figures/figure6_readability.png": "e661941975a57972eea232008bce245ab27d8aa3cac2a298752f1eaa1930025d",
+    "reports/v2_scene_crop/task1_simple/main_crop/figures/figure7_all_differences.png": "28f022a8e1313dba1b41511445965578e9d3d226fbba8ae294e6e1d42d97beb0",
+    "reports/v2_scene_crop/task1_simple/main_crop/figures/figure8_tiny_model.png": "31dc23045ed76093d13a0f38c1d039652dd1f71c2a406b219b49d8863bfc0f52",
+    "reports/v2_scene_crop/task1_simple/main_crop/tables/differences_in_human_sd.csv": "f7b1ea09d8089966cca6d35d18903621afc9bfb7e0c11a6860cfcc79e856d926",
+    "reports/v2_scene_crop/task1_simple/main_crop/tables/hapax_5000_samples.csv": "833100c1230c7925ae2160948560f2d06e4b425e128f7b191424082fc6dfeea4",
+    "reports/v2_scene_crop/task1_simple/main_crop/tables/hapax_5000_summary.csv": "e05043cd2de5056cc982d903354d740508f0a6715d8ea78f8d05a29619c97222",
+    "reports/v2_scene_crop/task1_simple/main_crop/tables/punctuation_per100.csv": "0c5ecb32d4fc23ea732e3aa0fbbb878a8a3c6cbf1186ca6648fc159921860156",
+    "reports/v2_scene_crop/task1_simple/main_crop/tables/scoreboard.csv": "3f228562f6b9fa8a616709fe5bbeb2ffa0a7019a0968a1050688f11666e2b28d",
+    "reports/v2_scene_crop/task1_simple/main_crop/tables/simple_features.csv": "a5479a2c8a87c1ccd94e5d7131767a1e2ca27c4edcf6bec4bcfb3a8363c845a0",
+    "reports/v2_scene_crop/task1_simple/main_crop/tables/summary.md": "4084f7567f4a59f6c843b6b3f90caad69370976e12fe7fee2e4d6c33a13e7e11"
+  },
+  "decisions": [
+    {
+      "id": "D5-02",
+      "title": "Use only train for the main charts, val as a check, never test",
+      "why": "Keeps the exploration honest: test data stays unseen until the end."
+    },
+    {
+      "id": "D5-03",
+      "title": "Bars start at zero, with 95% error bars and the % difference under each AI bar",
+      "why": "Easy to read, and small differences are not exaggerated by a zoomed axis."
+    }
+  ]
+}

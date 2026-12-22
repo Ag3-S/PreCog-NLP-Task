@@ -1,0 +1,6 @@
+space,value
+PCA-2 (train),0.13086807674179232
+LDA-2 (train),0.3030970198442198
+"LDA-2 (val, projected)",0.29064659876672083
+LDA 3-class accuracy (train),0.8256549232158988
+LDA 3-class accuracy (val),0.8066666666666666

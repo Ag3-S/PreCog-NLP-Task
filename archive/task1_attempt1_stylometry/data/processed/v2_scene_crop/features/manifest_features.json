@@ -1,0 +1,12 @@
+{
+  "run_id": "20261221T124405Z",
+  "feature_version": "f1",
+  "spacy": "3.8.21",
+  "spacy_model": "3.8.0",
+  "textstat": "0.7.13",
+  "n_features": 51,
+  "input_sha256": {
+    "main_crop": "e18d2dcf0b21cc05b5c403531e73df526b27066b3081107d26a0e123280fb4e1",
+    "main_single": "14ac18aa3190dc8e9ef4acc7d8bea2b11808cb2378c458bd3f94ac42e3c80126"
+  }
+}

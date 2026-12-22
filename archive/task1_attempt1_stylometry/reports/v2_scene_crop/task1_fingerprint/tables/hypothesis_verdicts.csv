@@ -1,0 +1,11 @@
+id,hypothesis,feature,expected,train_verdict,train_delta,train_q,val_verdict,val_delta,val_q
+H1,AI-plain has a lower share of once-only words,hapax_ratio,lower,contradicted,0.794,2.4457606331981058e-55,contradicted,0.842,4.59406010626796e-16
+H2,AI over-describes: more adjectives per noun,adj_noun_ratio,higher,inconclusive,0.009,0.5198613682410634,inconclusive,0.074,0.3631531164217553
+H3,AI parse trees are shallower,tree_depth_mean,lower,contradicted,0.489,5.242803296355843e-25,contradicted,0.551,2.031096392968899e-08
+H4,AI uses fewer semicolons,p_semicolon,lower,supported,-0.441,1.5301722975938725e-27,supported,-0.344,8.198522657218528e-07
+H5,AI sentence lengths are more uniform,sent_len_cv,lower,supported,-0.792,5.539975531934919e-53,supported,-0.841,3.424581132826424e-15
+H6,AI reads at a lower grade level,fk_grade,lower,contradicted,0.313,2.8564830816749974e-09,contradicted,0.43,0.00013327717572405537
+H7,AI uses more stock 'AI-ism' words,aiism_rate,higher,supported,0.173,1.300044136131478e-11,supported,0.2,0.00037404941990791253
+H8,"Style prompt moves AI closer to human: |delta(styled,human)| < |delta(plain,human)| [hapax_ratio]",hapax_ratio,|δ_styled| < |δ_plain|,supported,0.727 vs 0.794,,supported,0.751 vs 0.842,
+H8,"Style prompt moves AI closer to human: |delta(styled,human)| < |delta(plain,human)| [tree_depth_mean]",tree_depth_mean,|δ_styled| < |δ_plain|,contradicted,0.672 vs 0.489,,contradicted,0.746 vs 0.551,
+H8,"Style prompt moves AI closer to human: |delta(styled,human)| < |delta(plain,human)| [p_semicolon]",p_semicolon,|δ_styled| < |δ_plain|,inconclusive,-0.442 vs -0.441,,inconclusive,-0.334 vs -0.344,

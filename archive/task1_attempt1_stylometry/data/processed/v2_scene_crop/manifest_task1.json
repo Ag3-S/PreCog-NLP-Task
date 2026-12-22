@@ -1,0 +1,229 @@
+{
+  "run_id": "20261221T124405Z",
+  "dataset": "v2_scene_crop",
+  "notebook": "04_task1_fingerprint",
+  "config": {
+    "seed": 42,
+    "spacy_model": "en_core_web_sm",
+    "mattr_window": 50,
+    "hapax_sample_words": 5000,
+    "hapax_n_samples": 300,
+    "n_boot": 500,
+    "alpha_fdr": 0.05,
+    "min_effect": 0.147,
+    "discovery_split": "train",
+    "replication_split": "val",
+    "feature_version": "f1"
+  },
+  "env": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "spacy": "3.8.21",
+      "textstat": "0.7.13",
+      "seaborn": "0.13.2",
+      "matplotlib": "3.11.2"
+    },
+    "git": {
+      "commit": "c4df824c6efc0f00db64a90d87d000f2652c4371",
+      "dirty": true
+    }
+  },
+  "input_sha256": {
+    "main_crop": "e18d2dcf0b21cc05b5c403531e73df526b27066b3081107d26a0e123280fb4e1",
+    "main_single": "14ac18aa3190dc8e9ef4acc7d8bea2b11808cb2378c458bd3f94ac42e3c80126"
+  },
+  "n_features": 51,
+  "effect_summary_train": [
+    {
+      "contrast": "ai_plain vs human",
+      "n_tests": 51,
+      "n_fdr_significant": 46,
+      "n_notable": 39,
+      "max_abs_delta": 0.9282173309537973
+    },
+    {
+      "contrast": "ai_styled vs ai_plain",
+      "n_tests": 51,
+      "n_fdr_significant": 24,
+      "n_notable": 18,
+      "max_abs_delta": 0.4840740006316052
+    },
+    {
+      "contrast": "ai_styled vs human",
+      "n_tests": 51,
+      "n_fdr_significant": 44,
+      "n_notable": 39,
+      "max_abs_delta": 0.893772813066884
+    }
+  ],
+  "replication": [
+    {
+      "contrast": "ai_plain vs human",
+      "spearman_rho": 0.9821695292979221,
+      "sign_agreement_notable": 0.9743589743589743,
+      "n_notable": 39
+    },
+    {
+      "contrast": "ai_styled vs human",
+      "spearman_rho": 0.9835961719376295,
+      "sign_agreement_notable": 1.0,
+      "n_notable": 39
+    }
+  ],
+  "separability": [
+    {
+      "space": "PCA-2 (train)",
+      "value": 0.13086807674179232
+    },
+    {
+      "space": "LDA-2 (train)",
+      "value": 0.3030970198442198
+    },
+    {
+      "space": "LDA-2 (val, projected)",
+      "value": 0.29064659876672083
+    },
+    {
+      "space": "LDA 3-class accuracy (train)",
+      "value": 0.8256549232158988
+    },
+    {
+      "space": "LDA 3-class accuracy (val)",
+      "value": 0.8066666666666666
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "feature": "hapax_ratio",
+      "train_verdict": "contradicted",
+      "val_verdict": "contradicted"
+    },
+    {
+      "id": "H2",
+      "feature": "adj_noun_ratio",
+      "train_verdict": "inconclusive",
+      "val_verdict": "inconclusive"
+    },
+    {
+      "id": "H3",
+      "feature": "tree_depth_mean",
+      "train_verdict": "contradicted",
+      "val_verdict": "contradicted"
+    },
+    {
+      "id": "H4",
+      "feature": "p_semicolon",
+      "train_verdict": "supported",
+      "val_verdict": "supported"
+    },
+    {
+      "id": "H5",
+      "feature": "sent_len_cv",
+      "train_verdict": "supported",
+      "val_verdict": "supported"
+    },
+    {
+      "id": "H6",
+      "feature": "fk_grade",
+      "train_verdict": "contradicted",
+      "val_verdict": "contradicted"
+    },
+    {
+      "id": "H7",
+      "feature": "aiism_rate",
+      "train_verdict": "supported",
+      "val_verdict": "supported"
+    },
+    {
+      "id": "H8",
+      "feature": "hapax_ratio",
+      "train_verdict": "supported",
+      "val_verdict": "supported"
+    },
+    {
+      "id": "H8",
+      "feature": "tree_depth_mean",
+      "train_verdict": "contradicted",
+      "val_verdict": "contradicted"
+    },
+    {
+      "id": "H8",
+      "feature": "p_semicolon",
+      "train_verdict": "inconclusive",
+      "val_verdict": "inconclusive"
+    }
+  ],
+  "outputs": {
+    "data/processed/v2_scene_crop/features/feature_dictionary.csv": "08dfba4fab10f2e4ef8bf7c680fa400e25595b44e5c373f90023234ad60235f3",
+    "data/processed/v2_scene_crop/features/features_crop.csv": "9e6bd1835c66b26a0ae66030c5bb0ead514e7cd018d79b26b21f1500694613ed",
+    "data/processed/v2_scene_crop/features/features_single.csv": "f19ea567a2eaa8163633f609784e7a5d652c7e79d72670248c9c56c2011372d6",
+    "data/processed/v2_scene_crop/features/manifest_features.json": "68825c084bc968657787b2dab5101d5a6858676ce6e33bc887c2f44ca998e015",
+    "reports/v2_scene_crop/task1_fingerprint/tables/author_separability_by_feature.csv": "a64028fea9a2311d0c0d042d59c83f6fd76900c96db7813808734e361fb732ed",
+    "reports/v2_scene_crop/task1_fingerprint/tables/crop_vs_single_effects.csv": "5b616955fb9d50d31dfca0485cc80e8730a08add63992d047243135a61910377",
+    "reports/v2_scene_crop/task1_fingerprint/tables/effects_train.csv": "c86f02dc76e5900b1e7370164cbda2f0816a185722f4469f1fbbc15e076b185e",
+    "reports/v2_scene_crop/task1_fingerprint/tables/effects_val.csv": "dd80110e8716f565536fd727abee0392167e2e0a7af1b8aec560a1384c95d499",
+    "reports/v2_scene_crop/task1_fingerprint/tables/hapax_5000word_samples.csv": "bd846f1494782a58750d9165e0b15cc921aafe6e9bc02c1cfb035ae284ee310a",
+    "reports/v2_scene_crop/task1_fingerprint/tables/high_correlations.csv": "83e277a35aeb31ae63e07a71b59d4db0a485f375114f3a15ce9ac06030dd7a81",
+    "reports/v2_scene_crop/task1_fingerprint/tables/hypothesis_verdicts.csv": "65284bde1d45535f8584595dce799d6190a4cb652f7948ecb0055d016304372a",
+    "reports/v2_scene_crop/task1_fingerprint/tables/key_findings.md": "453e62ff96ef75955c2ebe8e549de07004d8676ffc7438831bcccc288ea19ca0",
+    "reports/v2_scene_crop/task1_fingerprint/tables/punctuation_means.csv": "61d3b757f9859e100d5078aea9d139d64f7ff5d009f28b6a4b40f30d633d0001",
+    "reports/v2_scene_crop/task1_fingerprint/tables/replication_summary.csv": "3d644fe27edba61b40cca44aa3d67252a23e241c422f9469ecfbabe1dc55a6ee",
+    "reports/v2_scene_crop/task1_fingerprint/tables/separability.csv": "c08cb01608000f590b5e4eb1a214e2d601fe119f9645ff4b0de676a2aa04b5d3",
+    "reports/v2_scene_crop/task1_fingerprint/tables/style_fidelity.csv": "54c6758efef4dd0af223a58f6f6d959820db523f1acb32baa8532d62f7480061",
+    "reports/v2_scene_crop/task1_fingerprint/tables/style_fidelity_summary.csv": "c9019cc9151d499492677b461935d3af93ace31fc87e7823e99f61c60713402e",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F01_dataset_overview.png": "f5df83b1d8d356df58daf388c9469b9444f4a085db3b82d683f542386038db89",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F02_lexical_richness.png": "c290ee6181d1685556b3c5b4086b9d4fd1eac59f2764b39ca988800223510e07",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F03_hapax_5000word_samples.png": "a58883707ca41b934c4214f6961ae6a81c3cff528afeb1a943f8e83838769346",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F04_pos_profile.png": "ff4562d0336cb91071e9653e4dd3917f94e675e9e7b070b471cfe0b3f35889af",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F05_pos_violins.png": "0577f4a59087aa282c4c721ba3fba3e0aeb0681721b87faddc0c47ffc4eba17f",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F06_syntax_rhythm.png": "7d9f017f55220c077594830cc07cf8e91f99b47d7a6953ca78b57c966fdbf274",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F07_punctuation_heatmaps.png": "301f7cefec33412cc408c527f7b3ad3021e7f3a2426e3d1c9a375fac1d4b4e82",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F08_readability.png": "ba45ef2b2331e083f5f96a93256b3f46aaddc1195224597e8b652eff1e16fa32",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F09_forest_effect_sizes.png": "d8fd770cf913c5730d988d874b9c0ef2720f443fb84852571343224c49e03b63",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F10_per_book_consistency.png": "637c48bac6966cc7b635f46d57516e4be44198343f3b9223e958ba6c4af15d25",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F11_replication_train_val.png": "e2e4f9413267cd89a95d4d5f1387c8ac6872bc7efeaff5bf9fe8b2af9808b5b1",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F12_feature_correlation_clustermap.png": "6cf2ad69245634397e4f8ae4be98dd34ee821f1fd3fce9f50bf71e9c4c66762c",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F13_pca_lda.png": "532768c6cfe097d6bdb64bac5ceb40e794eff22265e185b988bbfe18d581bb1e",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F14_style_gap_closure.png": "0034a38f1cf7199d349ba3ea8871779f984c6c80a8ebd5509fe7a55e0a17b2fc",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F15_author_separability.png": "a95edb01e136db29777d2241f55d7cd36d570effb94cc92ef7de6f26805f299d",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F16_crop_vs_single.png": "d5e6b850ae65256b8c983ddb006dd3f97f208d915e3ad92b9cee4df256329ce6"
+  },
+  "decisions": [
+    {
+      "id": "D4-01",
+      "title": "Discover on train, replicate on val, test splits featurized but never analysed",
+      "why": "Avoids test-set leakage in the exploratory analysis."
+    },
+    {
+      "id": "D4-02",
+      "title": "Paired design: Cliff's delta + bootstrap CI over pairs + Wilcoxon + BH-FDR over all tests",
+      "why": "Matched slots; effect sizes over p-values because n is large."
+    },
+    {
+      "id": "D4-06",
+      "title": "Hypotheses H1-H8 registered before analysis; scored automatically at the end",
+      "why": "Prevents post-hoc storytelling; contradictions are reported as findings."
+    },
+    {
+      "id": "D4-04",
+      "title": "spaCy en_core_web_sm for POS/dependencies",
+      "why": "Fast, CPU-only; limitation: Victorian text is out-of-domain for it, equally for all classes."
+    },
+    {
+      "id": "D4-05",
+      "title": "Features grouped; CONFOUND group (length, names, fragment-start) kept out of style analyses",
+      "why": "Lets Task 2 ablate groups and separate style from shortcuts."
+    },
+    {
+      "id": "D4-08",
+      "title": "Feature cache keyed by text SHA-256 + feature_version; feature tables contain no text",
+      "why": "Fast, auditable reruns; small committable files."
+    }
+  ]
+}

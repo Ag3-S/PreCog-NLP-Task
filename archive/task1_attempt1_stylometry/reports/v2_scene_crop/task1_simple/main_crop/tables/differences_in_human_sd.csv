@@ -1,0 +1,21 @@
+measurement,class,effect
+TTR (paragraph),ai_plain,1.0080668173895662
+TTR (paragraph),ai_styled,0.7207116127029343
+Adjectives per noun,ai_plain,-0.08868050452619963
+Adjectives per noun,ai_styled,-0.07524786780182872
+Adjectives /100 words,ai_plain,0.7835141223594553
+Adjectives /100 words,ai_styled,0.8485995794495791
+Nouns /100 words,ai_plain,1.5062472836738225
+Nouns /100 words,ai_styled,1.5885599092189304
+Parse-tree depth,ai_plain,0.8246601071688057
+Parse-tree depth,ai_styled,1.3218457757724764
+Sentence length (words),ai_plain,-0.3283003195241576
+Sentence length (words),ai_styled,-0.04039609449758641
+Flesch-Kincaid grade,ai_plain,0.2464380041359886
+Flesch-Kincaid grade,ai_styled,0.5989241049482485
+Semicolons /100 words,ai_plain,-0.6933306097608555
+Semicolons /100 words,ai_styled,-0.6946176633567058
+Em-dashes /100 words,ai_plain,-0.4937766908431802
+Em-dashes /100 words,ai_styled,-0.46627909406108053
+Exclamation marks /100 words,ai_plain,-0.18369946968667192
+Exclamation marks /100 words,ai_styled,-0.18369946968667192

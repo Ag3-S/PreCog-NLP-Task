@@ -1,0 +1,87 @@
+2026-12-21 18:14:05 | 04_task1         | INFO     | === NEW RUN 20261221T124405Z | notebook 04 (Task 1) | root=C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-21 18:14:06 | 04_task1         | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "scikit-learn": "1.10.0", "spacy": "3.8.21", "textstat": "0.7.13", "seaborn": "0.13.2", "matplotlib": "3.11.2"}, "git": {"commit": "c4df824c6efc0f00db64a90d87d000f2652c4371", "dirty": true}}
+2026-12-21 18:14:06 | 04_task1         | INFO     | DECISION D4-01 | Discover on train, replicate on val, test splits featurized but never analysed | Avoids test-set leakage in the exploratory analysis.
+2026-12-21 18:14:06 | 04_task1         | INFO     | DECISION D4-02 | Paired design: Cliff's delta + bootstrap CI over pairs + Wilcoxon + BH-FDR over all tests | Matched slots; effect sizes over p-values because n is large.
+2026-12-21 18:14:06 | 04_task1         | INFO     | dataset=v2_scene_crop | config={'seed': 42, 'spacy_model': 'en_core_web_sm', 'mattr_window': 50, 'hapax_sample_words': 5000, 'hapax_n_samples': 300, 'n_boot': 500, 'alpha_fdr': 0.05, 'min_effect': 0.147, 'discovery_split': 'train', 'replication_split': 'val', 'feature_version': 'f1'}
+2026-12-21 18:14:06 | 04_task1         | INFO     | crop: 1923 rows, 641 triplets | {'test_id': {'ai_plain': 72, 'ai_styled': 72, 'human': 72}, 'test_ood': {'ai_plain': 100, 'ai_styled': 100, 'human': 100}, 'train': {'ai_plain': 369, 'ai_styled': 369, 'human': 369}, 'val': {'ai_plain': 100, 'ai_styled': 100, 'human': 100}}
+2026-12-21 18:14:06 | 04_task1         | INFO     | single: 1887 rows, 629 triplets | {'test_id': {'ai_plain': 71, 'ai_styled': 71, 'human': 71}, 'test_ood': {'ai_plain': 100, 'ai_styled': 100, 'human': 100}, 'train': {'ai_plain': 362, 'ai_styled': 362, 'human': 362}, 'val': {'ai_plain': 96, 'ai_styled': 96, 'human': 96}}
+2026-12-21 18:14:09 | 04_task1         | INFO     | figure saved: F01_dataset_overview
+2026-12-21 18:14:10 | 04_task1         | INFO     | DECISION D4-06 | Hypotheses H1-H8 registered before analysis; scored automatically at the end | Prevents post-hoc storytelling; contradictions are reported as findings.
+2026-12-21 18:14:10 | 04_task1         | INFO     | hypotheses registered: ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8']
+2026-12-21 18:14:23 | 04_task1         | INFO     | spaCy 3.8.21 | model en_core_web_sm 3.8.0 | textstat 0.7.13
+2026-12-21 18:14:23 | 04_task1         | INFO     | 51 features defined (48 stylometric)
+2026-12-21 18:14:23 | 04_task1         | INFO     | DECISION D4-04 | spaCy en_core_web_sm for POS/dependencies | Fast, CPU-only; limitation: Victorian text is out-of-domain for it, equally for all classes.
+2026-12-21 18:14:23 | 04_task1         | INFO     | DECISION D4-05 | Features grouped; CONFOUND group (length, names, fragment-start) kept out of style analyses | Lets Task 2 ablate groups and separate style from shortcuts.
+2026-12-21 18:14:23 | 04_task1         | INFO     | texts: 3181 unique | cached: 0 | to compute: 3181
+2026-12-21 18:15:56 | 04_task1         | INFO     | DECISION D4-08 | Feature cache keyed by text SHA-256 + feature_version; feature tables contain no text | Fast, auditable reruns; small committable files.
+2026-12-21 18:16:58 | 04_task1         | INFO     | effects on train:
+                       n_tests  n_fdr_significant  n_notable  max_abs_delta
+contrast                                                                   
+ai_plain vs human           51                 46         39       0.928217
+ai_styled vs ai_plain       51                 24         18       0.484074
+ai_styled vs human          51                 44         39       0.893773
+2026-12-21 18:17:03 | 04_task1         | INFO     | figure saved: F02_lexical_richness
+2026-12-21 18:17:08 | 04_task1         | INFO     | 5,000-word samples:
+                                  hapax_mean  hapax_lo  hapax_hi  ttr_mean  yule_k_mean
+level          name                                                                    
+class          ai_plain            1304.1100  1219.950  1386.100    0.3709     173.3203
+               ai_styled           1338.1933  1259.475  1406.725    0.3742     183.1884
+               human               1143.0633  1058.000  1225.525    0.3229     111.2137
+class x author ai_plain_dickens    1282.2833  1209.475  1355.525    0.3668     170.3907
+               ai_plain_doyle      1300.9867  1229.850  1376.100    0.3720     176.6417
+               ai_styled_dickens   1321.4133  1253.000  1388.525    0.3703     184.1840
+               ai_styled_doyle     1329.4000  1264.425  1397.575    0.3743     182.8750
+               human_dickens       1070.4500   996.850  1148.050    0.3081     107.3547
+               human_doyle         1150.8233  1068.425  1222.625    0.3272     117.2189
+2026-12-21 18:17:12 | 04_task1         | INFO     | figure saved: F03_hapax_5000word_samples
+2026-12-21 18:17:17 | 04_task1         | INFO     | figure saved: F04_pos_profile
+2026-12-21 18:17:22 | 04_task1         | INFO     | figure saved: F05_pos_violins
+2026-12-21 18:17:28 | 04_task1         | INFO     | figure saved: F06_syntax_rhythm
+2026-12-21 18:17:34 | 04_task1         | INFO     | figure saved: F07_punctuation_heatmaps
+2026-12-21 18:17:40 | 04_task1         | INFO     | figure saved: F08_readability
+2026-12-21 18:17:49 | 04_task1         | INFO     | figure saved: F09_forest_effect_sizes
+2026-12-21 18:18:02 | 04_task1         | INFO     | figure saved: F10_per_book_consistency
+2026-12-21 18:18:07 | 04_task1         | INFO     | figure saved: F11_replication_train_val
+2026-12-21 18:18:08 | 04_task1         | INFO     | replication:
+             contrast  spearman_rho  sign_agreement_notable  n_notable
+0   ai_plain vs human      0.982170                0.974359         39
+1  ai_styled vs human      0.983596                1.000000         39
+2026-12-21 18:18:08 | 04_task1         | INFO     | dropped constant features: ['p_ellipsis', 'p_endash']
+2026-12-21 18:18:08 | 04_task1         | INFO     | 3 feature pairs with |rho|>0.9
+2026-12-21 18:18:15 | 04_task1         | INFO     | figure saved: F12_feature_correlation_clustermap
+2026-12-21 18:18:21 | 04_task1         | INFO     | figure saved: F13_pca_lda
+2026-12-21 18:18:22 | 04_task1         | INFO     | separability:
+                          space     value
+0                 PCA-2 (train)  0.130868
+1                 LDA-2 (train)  0.303097
+2        LDA-2 (val, projected)  0.290647
+3  LDA 3-class accuracy (train)  0.825655
+4    LDA 3-class accuracy (val)  0.806667
+2026-12-21 18:18:25 | 04_task1         | INFO     | figure saved: F14_style_gap_closure
+2026-12-21 18:18:26 | 04_task1         | INFO     | style fidelity:
+    author  median_closure  share_in_0_1  share_overshoot  share_wrong_way
+0  dickens        0.044878        0.5625              0.0           0.4375
+1    doyle       -0.004634        0.4375              0.0           0.5625
+2026-12-21 18:18:30 | 04_task1         | INFO     | figure saved: F15_author_separability
+2026-12-21 18:18:31 | 04_task1         | INFO     | crop vs single: 362 shared train triplets
+2026-12-21 18:18:35 | 04_task1         | INFO     | figure saved: F16_crop_vs_single
+2026-12-21 18:18:37 | 04_task1         | INFO     | frag-start rates:
+       label      var  frag_start
+0   ai_plain     crop    0.301105
+1   ai_plain   single    0.088398
+2  ai_styled     crop    0.270718
+3  ai_styled   single    0.096685
+4      human  (human)    0.488950
+2026-12-21 18:18:37 | 04_task1         | INFO     | hypothesis verdicts:
+   id          feature train_verdict   val_verdict
+0  H1      hapax_ratio  contradicted  contradicted
+1  H2   adj_noun_ratio  inconclusive  inconclusive
+2  H3  tree_depth_mean  contradicted  contradicted
+3  H4      p_semicolon     supported     supported
+4  H5      sent_len_cv     supported     supported
+5  H6         fk_grade  contradicted  contradicted
+6  H7       aiism_rate     supported     supported
+7  H8      hapax_ratio     supported     supported
+8  H8  tree_depth_mean  contradicted  contradicted
+9  H8      p_semicolon  inconclusive  inconclusive
+2026-12-21 18:18:37 | 04_task1         | INFO     | manifest written: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\processed\v2_scene_crop\manifest_task1.json

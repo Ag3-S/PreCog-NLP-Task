@@ -1,0 +1,4 @@
+feature_a,feature_b,spearman
+fk_grade,gunning_fog,0.9632726443350424
+sent_len_sd,sent_len_cv,0.9528677728918911
+ttr,hapax_ratio,0.905585680060528

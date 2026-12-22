@@ -1,0 +1,30 @@
+2026-12-21 18:28:14 | 05_task1_simple  | INFO     | === NEW RUN 20261221T125814Z | notebook 05 (Task 1, simple) | root=C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task ===
+2026-12-21 18:28:14 | 05_task1_simple  | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "scikit-learn": "1.10.0", "spacy": "3.8.21", "textstat": "0.7.13", "matplotlib": "3.11.2"}}
+2026-12-21 18:28:14 | 05_task1_simple  | INFO     | DECISION D5-02 | Use only train for the main charts, val as a check, never test | Keeps the exploration honest: test data stays unseen until the end.
+2026-12-21 18:28:14 | 05_task1_simple  | INFO     | DECISION D5-03 | Bars start at zero, with 95% error bars and the % difference under each AI bar | Easy to read, and small differences are not exaggerated by a zoomed axis.
+2026-12-21 18:28:14 | 05_task1_simple  | INFO     | dataset=v2_scene_crop variant=main_crop | file=C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\data\processed\v2_scene_crop\main_crop\dataset.csv
+2026-12-21 18:28:14 | 05_task1_simple  | INFO     | loaded 1407 rows ({'train': {'ai_plain': 369, 'ai_styled': 369, 'human': 369}, 'val': {'ai_plain': 100, 'ai_styled': 100, 'human': 100}})
+2026-12-21 18:28:35 | 05_task1_simple  | INFO     | measured 1407 paragraphs -> simple_features.csv (spaCy 3.8.21, textstat 0.7.13)
+2026-12-21 18:28:35 | 05_task1_simple  | INFO     | 5,000-word samples: {'human': 5000, 'ai_plain': 5000, 'ai_styled': 5000}
+2026-12-21 18:28:35 | 05_task1_simple  | INFO     | figure saved: figure1_ttr
+2026-12-21 18:28:36 | 05_task1_simple  | INFO     | figure saved: figure2_hapax
+2026-12-21 18:28:36 | 05_task1_simple  | INFO     | figure saved: figure3_adjectives_nouns
+2026-12-21 18:28:37 | 05_task1_simple  | INFO     | figure saved: figure4_tree_depth
+2026-12-21 18:28:38 | 05_task1_simple  | INFO     | figure saved: figure5_punctuation_heatmap
+2026-12-21 18:28:38 | 05_task1_simple  | INFO     | figure saved: figure6_readability
+2026-12-21 18:28:38 | 05_task1_simple  | INFO     | scoreboard:
+                 measurement   Human  AI plain  AI styled AI plain vs human AI plain: clear? AI plain: same on val? AI styled vs human AI styled: clear? AI styled: same on val?
+             TTR (paragraph)  0.6769    0.7228     0.7097               +7%              YES                    yes                +5%               YES                     yes
+         Adjectives per noun  0.4479    0.4287     0.4316               -4%               no                     NO                -4%                no                     yes
+       Adjectives /100 words  8.0820   10.6680    10.8820              +32%              YES                    yes               +35%               YES                     yes
+            Nouns /100 words 18.8100   25.1440    25.4900              +34%              YES                    yes               +36%               YES                     yes
+            Parse-tree depth  6.5270    7.6580     8.3400              +17%              YES                    yes               +28%               YES                     yes
+     Sentence length (words) 31.1700   27.1300    30.6700              -13%              YES                    yes                -2%                no                      NO
+        Flesch-Kincaid grade 11.9600   12.9900    14.4700               +9%              YES                    yes               +21%               YES                     yes
+       Semicolons /100 words  0.6480    0.0120     0.0110              -98%              YES                    yes               -98%               YES                     yes
+        Em-dashes /100 words  0.2740    0.0050     0.0200              -98%              YES                    yes               -93%               YES                     yes
+Exclamation marks /100 words  0.0350    0.0000     0.0000             -100%              YES                    yes              -100%               YES                     yes
+2026-12-21 18:28:39 | 05_task1_simple  | INFO     | figure saved: figure7_all_differences
+2026-12-21 18:28:39 | 05_task1_simple  | INFO     | tiny model on val: {'3 classes (guess = 33%)': 0.73, 'Human vs AI (guess = 50%)': 0.935} | features: ['ttr', 'adj_noun_ratio', 'tree_depth', 'sent_len', 'fk_grade', 'semicolon', 'emdash', 'comma', 'colon']
+2026-12-21 18:28:39 | 05_task1_simple  | INFO     | figure saved: figure8_tiny_model
+2026-12-21 18:28:39 | 05_task1_simple  | INFO     | manifest written: C:\Users\agrim\Documents\AGRIMA 2026\PreCog_Task\reports\v2_scene_crop\task1_simple\main_crop\manifest_task1_simple.json

@@ -1,0 +1,52 @@
+feature,group,label,definition
+ttr,LEXICAL,TTR,unique words / total words
+mattr,LEXICAL,MATTR-50,"moving-average TTR, window 50 (length-robust)"
+hapax_ratio,LEXICAL,Hapax ratio,words occurring once / total words
+mean_word_len,LEXICAL,Mean word length,characters per word
+repeat_bigram_rate,LEXICAL,Repeated bigrams,share of word bigrams that repeat within the paragraph
+stopword_ratio,LEXICAL,Stopword share,spaCy stopwords / alphabetic tokens
+adj_noun_ratio,SYNTAX,Adjective/noun,ADJ count / NOUN count
+tree_depth_mean,SYNTAX,Parse depth (mean),mean over sentences of the deepest dependency path
+tree_depth_max,SYNTAX,Parse depth (max),deepest dependency path in the paragraph
+dep_dist_mean,SYNTAX,Dependency distance,mean |token index - head index| (Liu 2008)
+subord_per_sent,SYNTAX,Subordinate clauses/sent,"advcl, ccomp, acl, relcl, csubj per sentence"
+n_sentences,RHYTHM,Sentences,sentences in the paragraph
+sent_len_mean,RHYTHM,Sentence length (mean),words per sentence
+sent_len_sd,RHYTHM,Sentence length (SD),SD of words per sentence
+sent_len_cv,RHYTHM,Sentence length CV,SD / mean sentence length (burstiness)
+sent_len_max,RHYTHM,Longest sentence,words in the longest sentence
+sent_start_diversity,RHYTHM,Sentence-start diversity,unique first words / sentences
+p_comma,PUNCT,Commas /100w,
+p_semicolon,PUNCT,Semicolons /100w,
+p_colon,PUNCT,Colons /100w,
+p_emdash,PUNCT,Em-dashes /100w,
+p_endash,PUNCT,En-dashes /100w,
+p_hyphen,PUNCT,Hyphens /100w,word-internal hyphens
+p_exclam,PUNCT,Exclamations /100w,
+p_question,PUNCT,Question marks /100w,
+p_period,PUNCT,Periods /100w,excluding ellipses
+p_ellipsis,PUNCT,Ellipses /100w,
+p_paren,PUNCT,Brackets /100w,
+p_apostrophe,PUNCT,Apostrophes /100w,contractions and possessives
+p_total,PUNCT,All punctuation /100w,
+fk_grade,READ,Flesch-Kincaid grade,Kincaid et al. 1975
+flesch_ease,READ,Flesch reading ease,higher = easier
+gunning_fog,READ,Gunning fog,
+aiism_rate,AIISM,AI-ism words /1000w,hypothesised stock-word list (see AIISM_RE)
+n_words,CONFOUND,Length (words),
+names_per100,CONFOUND,Names /100w,capitalized mid-sentence tokens per 100 words (n_cap_mid)
+frag_start,CONFOUND,Fragment start,"1 if the first word is a pronoun/conjunction (He, But, Then...)"
+pos_ADJ,SYNTAX,ADJ share,ADJ tokens / alphabetic tokens
+pos_ADP,SYNTAX,ADP share,ADP tokens / alphabetic tokens
+pos_ADV,SYNTAX,ADV share,ADV tokens / alphabetic tokens
+pos_AUX,SYNTAX,AUX share,AUX tokens / alphabetic tokens
+pos_CCONJ,SYNTAX,CCONJ share,CCONJ tokens / alphabetic tokens
+pos_DET,SYNTAX,DET share,DET tokens / alphabetic tokens
+pos_INTJ,SYNTAX,INTJ share,INTJ tokens / alphabetic tokens
+pos_NOUN,SYNTAX,NOUN share,NOUN tokens / alphabetic tokens
+pos_NUM,SYNTAX,NUM share,NUM tokens / alphabetic tokens
+pos_PART,SYNTAX,PART share,PART tokens / alphabetic tokens
+pos_PRON,SYNTAX,PRON share,PRON tokens / alphabetic tokens
+pos_PROPN,SYNTAX,PROPN share,PROPN tokens / alphabetic tokens
+pos_SCONJ,SYNTAX,SCONJ share,SCONJ tokens / alphabetic tokens
+pos_VERB,SYNTAX,VERB share,VERB tokens / alphabetic tokens
