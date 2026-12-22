@@ -1,0 +1,31 @@
+feature,label,expected AI vs human,why,ai_plain train,ai_plain train δ,ai_plain val,ai_plain val δ,ai_styled train,ai_styled train δ,ai_styled val,ai_styled val δ
+ttr,TTR,-,Task + StyloAI: humans expected lexically richer,contradicted,0.59,contradicted,0.59,contradicted,0.43,contradicted,0.35
+mattr,MATTR-50,-,robust version of TTR,contradicted,0.17,inconclusive,0.1,inconclusive,-0.06,inconclusive,-0.14
+hapax_rate,Hapax rate,-,Task: hapax higher in humans,contradicted,0.79,contradicted,0.84,contradicted,0.73,contradicted,0.75
+avg_word_len,Avg word length,+,StyloAI: AI leans on 'sophisticated' words (hypothesis),supported,0.91,supported,0.93,supported,0.88,supported,0.9
+stopword_rate,Stop-word rate,-,StyloAI: humans use more stop words (hypothesis),supported,-0.92,supported,-0.94,supported,-0.88,supported,-0.91
+adj_noun_ratio,Adjective/noun,+,Task: does AI over-describe?,inconclusive,0.01,inconclusive,0.07,inconclusive,0.02,inconclusive,-0.02
+soph_adj_rate,Sophisticated adj /100w,+,StyloAI SophisticatedAdjectiveCount,supported,0.44,supported,0.35,supported,0.47,supported,0.44
+abstract_noun_rate,Abstract nouns /100w,+,StyloAI AbstractNounCount (suffix proxy),supported,0.48,supported,0.62,supported,0.61,supported,0.67
+tree_depth_mean,Parse depth (mean),-,Task: nested branches = complexity,contradicted,0.49,contradicted,0.55,contradicted,0.67,contradicted,0.75
+tree_depth_max,Parse depth (max),-,Task,contradicted,0.24,contradicted,0.34,contradicted,0.43,contradicted,0.49
+dep_dist_mean,Dependency distance,-,longer links = harder syntax,supported,-0.8,supported,-0.8,supported,-0.72,supported,-0.77
+subord_per_sent,Subordinate clauses/sentence,-,StyloAI ComplexSentenceCount idea,contradicted,0.33,inconclusive,0.25,contradicted,0.35,contradicted,0.35
+avg_sent_len,Avg sentence length,-,Victorian sentences are long; AI shorter (pilot impression),supported,-0.18,inconclusive,0.02,inconclusive,0.1,inconclusive,0.24
+sent_len_sd,Sentence length SD,-,burstiness,supported,-0.81,supported,-0.79,supported,-0.77,supported,-0.76
+sent_len_cv,Sentence length CV,-,AI rhythm more uniform,supported,-0.79,supported,-0.84,supported,-0.8,supported,-0.86
+sent_len_max,Longest sentence,-,long periodic sentences are human/Victorian,supported,-0.64,supported,-0.5,supported,-0.46,supported,-0.32
+sent_start_diversity,Sentence-start diversity,-,AI repeats openings (Task 3 'repetitive?'),supported,-0.22,supported,-0.38,inconclusive,-0.06,supported,-0.21
+p_semicolon,Semicolons /100w,-,Task + pilot: humans use many more,supported,-0.44,supported,-0.34,supported,-0.44,supported,-0.33
+p_emdash,Em-dashes /100w,-,Task + pilot,supported,-0.24,supported,-0.28,supported,-0.23,supported,-0.25
+p_exclam,Exclamations /100w,-,"Task (quotes removed, so few remain)",inconclusive,-0.04,inconclusive,-0.08,inconclusive,-0.04,inconclusive,-0.08
+fk_grade,Flesch-Kincaid grade,-,Task,contradicted,0.31,contradicted,0.43,contradicted,0.53,contradicted,0.58
+flesch_ease,Flesch reading ease,+,StyloAI,contradicted,-0.57,contradicted,-0.63,contradicted,-0.72,contradicted,-0.72
+gunning_fog,Gunning fog,-,StyloAI,contradicted,0.3,contradicted,0.43,contradicted,0.53,contradicted,0.58
+person_entity_rate,PERSON entities /100w,-,"DESIGN ARTIFACT: human names capped at 3, AI told to avoid names",supported,-0.54,supported,-0.59,supported,-0.55,supported,-0.61
+aiism_rate,AI-ism words /1000w,+,Task 3 preview; list is a guess to be replaced by SHAP evidence,supported,0.17,supported,0.2,supported,0.23,supported,0.23
+lm_ppl,GPT-2 perplexity,-,AI text is usually less surprising (Gehrmann 2019; Mitchell 2023),inconclusive,-0.1,supported,-0.28,inconclusive,-0.02,supported,-0.27
+lm_surprisal_sd,GPT-2 burstiness,-,AI text is usually less bursty,inconclusive,0.07,inconclusive,0.02,contradicted,0.15,inconclusive,0.13
+lm_top1,GPT-2 top-1 share,+,GLTR: AI picks highly predictable words,supported,0.41,supported,0.57,supported,0.37,supported,0.56
+lm_top10,GPT-2 top-10 share,+,GLTR,inconclusive,-0.12,inconclusive,0.08,inconclusive,-0.13,inconclusive,0.09
+lm_tail100,GPT-2 tail share,-,GLTR: humans use more unexpected words,contradicted,0.38,contradicted,0.22,contradicted,0.49,contradicted,0.3

@@ -1,0 +1,163 @@
+{
+  "run_id": "20261222T160428Z",
+  "dataset": "v2_scene_crop",
+  "notebook": "04b_fingerprint_analysis",
+  "config": {
+    "seed": 42,
+    "n_boot": 300,
+    "alpha_fdr": 0.05,
+    "min_effect": 0.147,
+    "corr_threshold": 0.9,
+    "hapax_sample_words": 5000,
+    "hapax_n_samples": 50
+  },
+  "features_file": "features_crop_plus_bonus.csv",
+  "n_selected": 60,
+  "selected": [
+    "ttr",
+    "mattr",
+    "avg_word_len",
+    "stopword_rate",
+    "bigram_uniqueness",
+    "trigram_uniqueness",
+    "adj_noun_ratio",
+    "adverb_rate",
+    "soph_adj_rate",
+    "abstract_noun_rate",
+    "pos_entropy",
+    "tree_depth_mean",
+    "tree_depth_max",
+    "dep_dist_mean",
+    "subord_per_sent",
+    "avg_sent_len",
+    "sent_len_sd",
+    "sent_len_max",
+    "sent_start_diversity",
+    "p_comma",
+    "p_semicolon",
+    "p_colon",
+    "p_emdash",
+    "p_hyphen",
+    "p_exclam",
+    "p_question",
+    "p_period",
+    "p_paren",
+    "p_apostrophe",
+    "p_total",
+    "contraction_rate",
+    "flesch_ease",
+    "gunning_fog",
+    "first_person_rate",
+    "second_person_rate",
+    "third_person_rate",
+    "person_entity_rate",
+    "aiism_rate",
+    "unique_word_count",
+    "sentence_count",
+    "stopword_count",
+    "punctuation_count",
+    "pos_ADJ",
+    "pos_ADP",
+    "pos_AUX",
+    "pos_CCONJ",
+    "pos_DET",
+    "pos_INTJ",
+    "pos_NOUN",
+    "pos_NUM",
+    "pos_PART",
+    "pos_PRON",
+    "pos_PROPN",
+    "pos_SCONJ",
+    "pos_VERB",
+    "lm_ppl",
+    "lm_surprisal_sd",
+    "lm_top1",
+    "lm_top10",
+    "lm_tail100"
+  ],
+  "n_dropped_redundant": 5,
+  "replication": [
+    {
+      "contrast": "ai_plain vs human",
+      "spearman_rho": 0.972,
+      "sign_agreement_notable": 0.977,
+      "n_notable": 43
+    },
+    {
+      "contrast": "ai_styled vs human",
+      "spearman_rho": 0.975,
+      "sign_agreement_notable": 1.0,
+      "n_notable": 45
+    }
+  ],
+  "separability": [
+    {
+      "measure": "silhouette, PCA-2 (train)",
+      "value": 0.126
+    },
+    {
+      "measure": "silhouette, LDA-2 (train)",
+      "value": 0.319
+    },
+    {
+      "measure": "silhouette, LDA-2 (val, projected)",
+      "value": 0.29
+    },
+    {
+      "measure": "LDA 3-class accuracy (train)",
+      "value": 0.829
+    },
+    {
+      "measure": "LDA 3-class accuracy (val)",
+      "value": 0.79
+    }
+  ],
+  "verdict_counts_plain_train": {
+    "supported": 15,
+    "contradicted": 10,
+    "inconclusive": 5
+  },
+  "outputs": {
+    "reports/v2_scene_crop/task1_fingerprint/tables/counts_vs_rates_justification.csv": "cc71be1178fa4f22f547413593819d733dd27dda9a7de7e3776c2fe3441d5311",
+    "reports/v2_scene_crop/task1_fingerprint/tables/crop_vs_single_effects.csv": "a664602097a4c04b7e3ef6be6de4604a8faa23cd0346e242c5bdd3d1b1b0aaaa",
+    "reports/v2_scene_crop/task1_fingerprint/tables/effects_function_words_train.csv": "5f16ba5417059e8a4f2571ecf95ad14b21dc74c3fc9d1a2d65b9970a256bbbac",
+    "reports/v2_scene_crop/task1_fingerprint/tables/effects_train.csv": "47c88c38a7c7f0b4971fea6ad18081838b78208f1779c28b5a08c251efd3b0f3",
+    "reports/v2_scene_crop/task1_fingerprint/tables/effects_val.csv": "92470cd243f6db6cbdd7b309ed34ef8dc0bcb8ad1183fa4fcbb684556fb07804",
+    "reports/v2_scene_crop/task1_fingerprint/tables/feature_pruning_log.csv": "20a267581ce871dcd8c47e1729076370cb06f2e057fbe0043a3431795db24f60",
+    "reports/v2_scene_crop/task1_fingerprint/tables/hapax_5000word_samples.csv": "78e7f3ebbd0b365fccc66375df32306632b09edc1762f81afa9b47e4d6c92b88",
+    "reports/v2_scene_crop/task1_fingerprint/tables/hypothesis_verdicts.csv": "841b153511d02ac367b6c23dde7d6c96f29e1c0df1df697f69ec2c57ae47af0b",
+    "reports/v2_scene_crop/task1_fingerprint/tables/key_findings.md": "8959aeed5a6daade8838a8cd4822b39524e2ef60c4c8575403608d1b3d0d7894",
+    "reports/v2_scene_crop/task1_fingerprint/tables/punctuation_means.csv": "203ec234786ace2438a6644c867e97fc2406c1d4812a564d84e85906f2dd1e52",
+    "reports/v2_scene_crop/task1_fingerprint/tables/replication_summary.csv": "250ccd5973327e38e441dc767ceb7baf307cd77ced8e906a6f3ee54e3c16d25a",
+    "reports/v2_scene_crop/task1_fingerprint/tables/separability.csv": "d77f8010ad689aa87ed742535b1acedb2a8db625448e8a3217dd21e6c4a19d10",
+    "reports/v2_scene_crop/task1_fingerprint/tables/style_fidelity.csv": "2db53df27d485e7aef5f8fa702e248587bf557066c02c9504660d92a46156b17",
+    "reports/v2_scene_crop/task1_fingerprint/tables/style_fidelity_summary.csv": "d100b1e01c0d1ad098a2ef417fccbf83a8b7df71b6f40f96a35f2f4314232ebb",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F01_feature_correlation_clustermap.png": "6e42fc624f0a74fc86414ed103f70270974bb1046ccccbbb5bb76ae2792db2aa",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F02_forest_effect_sizes.png": "a2c84278cf5d3ed156f15af3cb70ae2326d43ca53234ba817a6cb5f794941dd6",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F02b_forest_confounds.png": "fa42cfe89ca58ff3ea08e31e200df224b054722587b7561242be7f9d7b84b36f",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F03_expectation_scoreboard.png": "742c86766420a40381017a44fac0ec7e0256a923288412fa332e2bc9f3f63080",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F04_lexical_richness.png": "456cbeb2529b37c5d963fa6d9800d96810888f0c662a60f9110e566587a251fe",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F05_hapax_5000word_samples.png": "97e7fbf44e37e4f91b78fcbc5197c87631c49a2c26c276b167475f4f085bddb6",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F06_pos_distribution.png": "7ef8e5d8a37c13d9923ecee0b26d50c1381863c0680a7627729f82b9685c79db",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F07_description_density.png": "7eefe5422f98788064aeeb73d9911e20c00f1487fd0969a7d6268139246e24af",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F08_parse_depth_and_rhythm.png": "bf728884c3db01f3efdeea3102afdcd9390ded471398912b9a15fc1b65a3128a",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F09_punctuation_heatmaps.png": "860116cfb34f8c006e583a3499d9a2e3196057d30b2951ccce7acfd84a8bc219",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F10_readability.png": "ea9b0ed4b99e4c29a84da38f2e63a6201bbf1ead157f49985cd6af4651e64f37",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F10b_person_and_aiisms.png": "c65842cef8873fc96e22277757f23ef8bc09bb1b6183781abcff133fe6736465",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F11_style_gap_closure.png": "8d3bf165146fbc0f14e5b2b230348ffc5a6f634e302e2c0d3dbd9da3e9c84538",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F12_replication_train_val.png": "3eb1c2a1ed6519e735c9578a67100c41d26754c104c3a62782ec3f6277856d74",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F13_crop_vs_single.png": "1d0e16b8079bf61f1f264bdedbf4b8b2a0682cf59fbe6af6f87200e7733a8a25",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F14_pca_lda.png": "73583e500aee87ededc7672d2e57ee9905a0be7106df8d70908ff971777320e4",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F15_function_words.png": "569cbd2952b99d941e73e5aa8434340ba78e2be002d633c9ea3987fcc23d4032",
+    "reports/v2_scene_crop/task1_fingerprint/figures/F16_gpt2_statistics.png": "c56a8a9dc7cfd8b7cc23aa54ea4f87557561f1b244395274cd4065d49e8e4882"
+  },
+  "input_sha256": "b1880799f449c48dc6d3d7d1d759a70411cfd8f314184f95f8fb1cd0becb45a2",
+  "env": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "seaborn": "0.13.2",
+    "matplotlib": "3.11.2"
+  }
+}

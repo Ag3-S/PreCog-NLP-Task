@@ -1,0 +1,47 @@
+{
+  "run_id": "20261222T154201Z",
+  "dataset": "v2_scene_crop",
+  "notebook": "04a_feature_extraction",
+  "config": {
+    "spacy_model": "en_core_web_sm",
+    "mattr_window": 50,
+    "feature_version": "f2",
+    "gpt2_model": "gpt2"
+  },
+  "env": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "spacy": "3.8.21",
+      "textstat": "0.7.13",
+      "transformers": "5.27.1",
+      "torch": "2.14.1+cu126"
+    }
+  },
+  "git": {
+    "commit": "67a07357ddcb1a3c69b23c67793890d786cd13e8"
+  },
+  "n_core_features": 64,
+  "n_bonus_features": 75,
+  "bonus_switches": {
+    "function_words": true,
+    "gpt2": true
+  },
+  "inputs": {
+    "crop": "e18d2dcf0b21cc05b5c403531e73df526b27066b3081107d26a0e123280fb4e1",
+    "single": "14ac18aa3190dc8e9ef4acc7d8bea2b11808cb2378c458bd3f94ac42e3c80126"
+  },
+  "rows": {
+    "crop": 1923,
+    "single": 1887
+  },
+  "outputs": {
+    "feature_dictionary.csv": "34ee9f95460b8b4249a65dba29b365e37e44a1139c2b815e17a5a6e382eac926",
+    "features_crop.csv": "0685f5918dcfbf40bc102a6afbf57e2af0efb81c984daa81582f3eaeb084f608",
+    "features_crop_plus_bonus.csv": "b1880799f449c48dc6d3d7d1d759a70411cfd8f314184f95f8fb1cd0becb45a2",
+    "features_single.csv": "c023dc03b6b90ebdaf54a45a737a3aebf2c63b9acd8b5d9a26d876f78aaf6c9f",
+    "features_single_plus_bonus.csv": "25b2d680fbc2266a410fea9193ccdfcb1c550d0520442f611fc06316ee973777"
+  }
+}

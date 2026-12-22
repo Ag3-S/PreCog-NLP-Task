@@ -1,0 +1,6 @@
+count feature (StyloAI-style),rate we keep,spearman ρ,ρ of the count with raw length
+Sentences,Avg sentence length,-0.743,0.462
+Unique words,TTR,-0.11,0.909
+Stop words,Stop-word rate,0.73,0.764
+Punctuation marks,Punctuation density,0.847,0.556
+Characters,Avg word length,0.166,0.914

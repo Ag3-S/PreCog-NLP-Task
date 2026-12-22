@@ -1,0 +1,6 @@
+dropped,kept_instead,spearman_rho,reason,dropped_label,kept_label
+pos_ADV,adverb_rate,1.0,more redundant overall,ADV share,Adverbs /100w
+fk_grade,gunning_fog,0.963,more redundant overall,Flesch-Kincaid grade,Gunning fog
+sent_len_cv,sent_len_sd,0.953,more redundant overall,Sentence length CV,Sentence length SD
+char_count,unique_word_count,0.925,more redundant overall,Characters,Unique words
+hapax_rate,ttr,0.906,more redundant overall,Hapax rate,TTR

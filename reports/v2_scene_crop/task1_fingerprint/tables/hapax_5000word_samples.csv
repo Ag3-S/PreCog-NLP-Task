@@ -1,0 +1,10 @@
+level,name,hapax_mean,hapax_lo,hapax_hi,ttr_mean,yule_k_mean
+class,ai_plain,1304.5,1216.45,1391.325,0.371,172.696
+class,ai_styled,1339.4,1271.225,1401.1,0.375,184.444
+class,human,1148.78,1084.125,1219.65,0.324,110.934
+class × author,ai_plain_dickens,1280.18,1206.475,1340.325,0.367,170.848
+class × author,ai_plain_doyle,1289.54,1216.125,1364.5,0.37,176.332
+class × author,ai_styled_dickens,1315.14,1252.225,1381.525,0.369,183.737
+class × author,ai_styled_doyle,1325.7,1258.925,1376.775,0.374,182.403
+class × author,human_dickens,1063.36,1005.375,1120.775,0.307,106.958
+class × author,human_doyle,1151.68,1063.075,1214.1,0.327,116.965

@@ -1,0 +1,3 @@
+contrast,spearman_rho,sign_agreement_notable,n_notable
+ai_plain vs human,0.972,0.977,43
+ai_styled vs human,0.975,1.0,45

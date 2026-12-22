@@ -1,0 +1,140 @@
+feature,group,label,definition,priority,expected,why
+ttr,LEXICAL,TTR,unique words / total words,2,-,Task + StyloAI: humans expected lexically richer
+mattr,LEXICAL,MATTR-50,TTR averaged over sliding 50-word windows (length-robust),1,-,robust version of TTR
+hapax_rate,LEXICAL,Hapax rate,words occurring once / total words,2,-,Task: hapax higher in humans
+avg_word_len,LEXICAL,Avg word length,characters per word,2,+,StyloAI: AI leans on 'sophisticated' words (hypothesis)
+stopword_rate,LEXICAL,Stop-word rate,stop words / total words,2,-,StyloAI: humans use more stop words (hypothesis)
+bigram_uniqueness,UNIQUENESS,Bigram uniqueness,distinct word bigrams / all bigrams,2,?,StyloAI; close to 1 in short paragraphs
+trigram_uniqueness,UNIQUENESS,Trigram uniqueness,distinct word trigrams / all trigrams,2,?,StyloAI; close to 1 in short paragraphs
+adj_noun_ratio,SYNTAX,Adjective/noun,adjectives / nouns,2,+,Task: does AI over-describe?
+adverb_rate,SYNTAX,Adverbs /100w,adverbs per 100 words,1,?,StyloAI AdverbCount
+soph_adj_rate,SYNTAX,Sophisticated adj /100w,adjectives ending -ive/-ous/-ic/-ical per 100 words,1,+,StyloAI SophisticatedAdjectiveCount
+abstract_noun_rate,SYNTAX,Abstract nouns /100w,nouns ending -ness/-ity/-tion/-sion/-ment/-ance/-ence/-ship/-hood/-ism/-dom per 100 words (proxy),2,+,StyloAI AbstractNounCount (suffix proxy)
+pos_entropy,SYNTAX,Syntax variety (POS entropy),Shannon entropy of the part-of-speech distribution,2,?,"StyloAI SyntaxVariety, entropy version"
+tree_depth_mean,SYNTAX,Parse depth (mean),mean over sentences of the deepest dependency path,2,-,Task: nested branches = complexity
+tree_depth_max,SYNTAX,Parse depth (max),deepest dependency path in the paragraph,1,-,Task
+dep_dist_mean,SYNTAX,Dependency distance,mean |token index - head index| (Liu 2008),1,-,longer links = harder syntax
+subord_per_sent,SYNTAX,Subordinate clauses/sentence,"advcl, ccomp, acl, relcl, csubj per sentence",1,-,StyloAI ComplexSentenceCount idea
+avg_sent_len,RHYTHM,Avg sentence length,words per sentence,2,-,Victorian sentences are long; AI shorter (pilot impression)
+sent_len_sd,RHYTHM,Sentence length SD,SD of words per sentence,1,-,burstiness
+sent_len_cv,RHYTHM,Sentence length CV,SD / mean sentence length (burstiness),1,-,AI rhythm more uniform
+sent_len_max,RHYTHM,Longest sentence,words in the longest sentence,1,-,long periodic sentences are human/Victorian
+sent_start_diversity,RHYTHM,Sentence-start diversity,distinct first words / sentences,1,-,AI repeats openings (Task 3 'repetitive?')
+p_comma,PUNCT,Commas /100w,per 100 words,1,?,
+p_semicolon,PUNCT,Semicolons /100w,per 100 words,2,-,Task + pilot: humans use many more
+p_colon,PUNCT,Colons /100w,per 100 words,1,?,
+p_emdash,PUNCT,Em-dashes /100w,per 100 words,2,-,Task + pilot
+p_hyphen,PUNCT,Hyphens /100w,word-internal hyphens per 100 words,1,?,
+p_exclam,PUNCT,Exclamations /100w,per 100 words,2,-,"Task (quotes removed, so few remain)"
+p_question,PUNCT,Questions /100w,question marks per 100 words (StyloAI QuestionCount as a rate),2,?,mostly absent after quote removal
+p_period,PUNCT,Periods /100w,excluding ellipses,1,?,
+p_ellipsis,PUNCT,Ellipses /100w,per 100 words,1,?,
+p_paren,PUNCT,Brackets /100w,per 100 words,1,?,
+p_apostrophe,PUNCT,Apostrophes /100w,per 100 words,1,?,
+p_total,PUNCT,Punctuation density,all punctuation marks per 100 words,2,?,StyloAI PunctuationCount as a rate
+contraction_rate,PUNCT,Contractions /100w,"n't, 'll, 're, 've, 'd, 'm per 100 words",2,?,StyloAI ContractionCount; near zero without dialogue
+fk_grade,READ,Flesch-Kincaid grade,Kincaid et al. 1975,2,-,Task
+flesch_ease,READ,Flesch reading ease,higher = easier,2,+,StyloAI
+gunning_fog,READ,Gunning fog,years of schooling needed,2,-,StyloAI
+first_person_rate,PERSON,First-person /100w,"I, me, my, we, our... per 100 words",2,?,StyloAI; narrator-dependent (Watson says 'I') so no prediction
+second_person_rate,PERSON,Second-person /100w,"you, your, thou... per 100 words (direct address)",1,?,StyloAI DirectAddress idea
+third_person_rate,PERSON,Third-person /100w,"he, she, it, they... per 100 words",1,?,
+person_entity_rate,PERSON,PERSON entities /100w,spaCy PERSON entities per 100 words,2,-,"DESIGN ARTIFACT: human names capped at 3, AI told to avoid names"
+aiism_rate,AIISM,AI-ism words /1000w,"hypothesised stock-word list (tapestry, delve, testament...)",1,+,Task 3 preview; list is a guess to be replaced by SHAP evidence
+word_count,CONFOUND,Length (words),words in the paragraph,0,?,length is matched by design
+names_per100,CONFOUND,Names /100w,capitalized mid-sentence tokens per 100 words (n_cap_mid from notebook 02),0,?,name shortcut check
+frag_start,CONFOUND,Fragment start,"1 if the first word is a pronoun/conjunction (He, But, Then...)",0,?,mid-story-fragment shortcut check
+char_count,RAWCOUNT,Characters,raw count (paper-style),0,?,expected redundant with length
+unique_word_count,RAWCOUNT,Unique words,raw count (paper-style UniqueWordCount),0,?,expected redundant with TTR x length
+sentence_count,RAWCOUNT,Sentences,raw count (paper-style SentenceCount),0,?,expected redundant with avg sentence length
+stopword_count,RAWCOUNT,Stop words,raw count (paper-style StopWordCount),0,?,expected redundant with stop-word rate
+punctuation_count,RAWCOUNT,Punctuation marks,raw count (paper-style PunctuationCount),0,?,expected redundant with punctuation density
+pos_ADJ,POS,ADJ share,ADJ tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_ADP,POS,ADP share,ADP tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_ADV,POS,ADV share,ADV tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_AUX,POS,AUX share,AUX tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_CCONJ,POS,CCONJ share,CCONJ tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_DET,POS,DET share,DET tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_INTJ,POS,INTJ share,INTJ tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_NOUN,POS,NOUN share,NOUN tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_NUM,POS,NUM share,NUM tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_PART,POS,PART share,PART tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_PRON,POS,PRON share,PRON tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_PROPN,POS,PROPN share,PROPN tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_SCONJ,POS,SCONJ share,SCONJ tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+pos_VERB,POS,VERB share,VERB tokens / alphabetic tokens,1,?,POS distribution (shares sum to 1)
+fw_the,BONUS_FW,'the' /100w,frequency of the function word 'the' per 100 words,1,?,classic stylometry
+fw_of,BONUS_FW,'of' /100w,frequency of the function word 'of' per 100 words,1,?,classic stylometry
+fw_and,BONUS_FW,'and' /100w,frequency of the function word 'and' per 100 words,1,?,classic stylometry
+fw_to,BONUS_FW,'to' /100w,frequency of the function word 'to' per 100 words,1,?,classic stylometry
+fw_a,BONUS_FW,'a' /100w,frequency of the function word 'a' per 100 words,1,?,classic stylometry
+fw_in,BONUS_FW,'in' /100w,frequency of the function word 'in' per 100 words,1,?,classic stylometry
+fw_that,BONUS_FW,'that' /100w,frequency of the function word 'that' per 100 words,1,?,classic stylometry
+fw_it,BONUS_FW,'it' /100w,frequency of the function word 'it' per 100 words,1,?,classic stylometry
+fw_was,BONUS_FW,'was' /100w,frequency of the function word 'was' per 100 words,1,?,classic stylometry
+fw_he,BONUS_FW,'he' /100w,frequency of the function word 'he' per 100 words,1,?,classic stylometry
+fw_for,BONUS_FW,'for' /100w,frequency of the function word 'for' per 100 words,1,?,classic stylometry
+fw_his,BONUS_FW,'his' /100w,frequency of the function word 'his' per 100 words,1,?,classic stylometry
+fw_with,BONUS_FW,'with' /100w,frequency of the function word 'with' per 100 words,1,?,classic stylometry
+fw_as,BONUS_FW,'as' /100w,frequency of the function word 'as' per 100 words,1,?,classic stylometry
+fw_i,BONUS_FW,'i' /100w,frequency of the function word 'i' per 100 words,1,?,classic stylometry
+fw_you,BONUS_FW,'you' /100w,frequency of the function word 'you' per 100 words,1,?,classic stylometry
+fw_on,BONUS_FW,'on' /100w,frequency of the function word 'on' per 100 words,1,?,classic stylometry
+fw_at,BONUS_FW,'at' /100w,frequency of the function word 'at' per 100 words,1,?,classic stylometry
+fw_by,BONUS_FW,'by' /100w,frequency of the function word 'by' per 100 words,1,?,classic stylometry
+fw_had,BONUS_FW,'had' /100w,frequency of the function word 'had' per 100 words,1,?,classic stylometry
+fw_but,BONUS_FW,'but' /100w,frequency of the function word 'but' per 100 words,1,?,classic stylometry
+fw_not,BONUS_FW,'not' /100w,frequency of the function word 'not' per 100 words,1,?,classic stylometry
+fw_be,BONUS_FW,'be' /100w,frequency of the function word 'be' per 100 words,1,?,classic stylometry
+fw_this,BONUS_FW,'this' /100w,frequency of the function word 'this' per 100 words,1,?,classic stylometry
+fw_from,BONUS_FW,'from' /100w,frequency of the function word 'from' per 100 words,1,?,classic stylometry
+fw_or,BONUS_FW,'or' /100w,frequency of the function word 'or' per 100 words,1,?,classic stylometry
+fw_which,BONUS_FW,'which' /100w,frequency of the function word 'which' per 100 words,1,?,classic stylometry
+fw_an,BONUS_FW,'an' /100w,frequency of the function word 'an' per 100 words,1,?,classic stylometry
+fw_her,BONUS_FW,'her' /100w,frequency of the function word 'her' per 100 words,1,?,classic stylometry
+fw_she,BONUS_FW,'she' /100w,frequency of the function word 'she' per 100 words,1,?,classic stylometry
+fw_they,BONUS_FW,'they' /100w,frequency of the function word 'they' per 100 words,1,?,classic stylometry
+fw_we,BONUS_FW,'we' /100w,frequency of the function word 'we' per 100 words,1,?,classic stylometry
+fw_were,BONUS_FW,'were' /100w,frequency of the function word 'were' per 100 words,1,?,classic stylometry
+fw_are,BONUS_FW,'are' /100w,frequency of the function word 'are' per 100 words,1,?,classic stylometry
+fw_been,BONUS_FW,'been' /100w,frequency of the function word 'been' per 100 words,1,?,classic stylometry
+fw_have,BONUS_FW,'have' /100w,frequency of the function word 'have' per 100 words,1,?,classic stylometry
+fw_has,BONUS_FW,'has' /100w,frequency of the function word 'has' per 100 words,1,?,classic stylometry
+fw_would,BONUS_FW,'would' /100w,frequency of the function word 'would' per 100 words,1,?,classic stylometry
+fw_could,BONUS_FW,'could' /100w,frequency of the function word 'could' per 100 words,1,?,classic stylometry
+fw_their,BONUS_FW,'their' /100w,frequency of the function word 'their' per 100 words,1,?,classic stylometry
+fw_there,BONUS_FW,'there' /100w,frequency of the function word 'there' per 100 words,1,?,classic stylometry
+fw_what,BONUS_FW,'what' /100w,frequency of the function word 'what' per 100 words,1,?,classic stylometry
+fw_all,BONUS_FW,'all' /100w,frequency of the function word 'all' per 100 words,1,?,classic stylometry
+fw_if,BONUS_FW,'if' /100w,frequency of the function word 'if' per 100 words,1,?,classic stylometry
+fw_one,BONUS_FW,'one' /100w,frequency of the function word 'one' per 100 words,1,?,classic stylometry
+fw_so,BONUS_FW,'so' /100w,frequency of the function word 'so' per 100 words,1,?,classic stylometry
+fw_when,BONUS_FW,'when' /100w,frequency of the function word 'when' per 100 words,1,?,classic stylometry
+fw_who,BONUS_FW,'who' /100w,frequency of the function word 'who' per 100 words,1,?,classic stylometry
+fw_will,BONUS_FW,'will' /100w,frequency of the function word 'will' per 100 words,1,?,classic stylometry
+fw_more,BONUS_FW,'more' /100w,frequency of the function word 'more' per 100 words,1,?,classic stylometry
+fw_no,BONUS_FW,'no' /100w,frequency of the function word 'no' per 100 words,1,?,classic stylometry
+fw_out,BONUS_FW,'out' /100w,frequency of the function word 'out' per 100 words,1,?,classic stylometry
+fw_up,BONUS_FW,'up' /100w,frequency of the function word 'up' per 100 words,1,?,classic stylometry
+fw_then,BONUS_FW,'then' /100w,frequency of the function word 'then' per 100 words,1,?,classic stylometry
+fw_them,BONUS_FW,'them' /100w,frequency of the function word 'them' per 100 words,1,?,classic stylometry
+fw_than,BONUS_FW,'than' /100w,frequency of the function word 'than' per 100 words,1,?,classic stylometry
+fw_into,BONUS_FW,'into' /100w,frequency of the function word 'into' per 100 words,1,?,classic stylometry
+fw_its,BONUS_FW,'its' /100w,frequency of the function word 'its' per 100 words,1,?,classic stylometry
+fw_only,BONUS_FW,'only' /100w,frequency of the function word 'only' per 100 words,1,?,classic stylometry
+fw_now,BONUS_FW,'now' /100w,frequency of the function word 'now' per 100 words,1,?,classic stylometry
+fw_very,BONUS_FW,'very' /100w,frequency of the function word 'very' per 100 words,1,?,classic stylometry
+fw_over,BONUS_FW,'over' /100w,frequency of the function word 'over' per 100 words,1,?,classic stylometry
+fw_my,BONUS_FW,'my' /100w,frequency of the function word 'my' per 100 words,1,?,classic stylometry
+fw_me,BONUS_FW,'me' /100w,frequency of the function word 'me' per 100 words,1,?,classic stylometry
+fw_upon,BONUS_FW,'upon' /100w,frequency of the function word 'upon' per 100 words,1,?,classic stylometry
+fw_though,BONUS_FW,'though' /100w,frequency of the function word 'though' per 100 words,1,?,classic stylometry
+fw_yet,BONUS_FW,'yet' /100w,frequency of the function word 'yet' per 100 words,1,?,classic stylometry
+fw_while,BONUS_FW,'while' /100w,frequency of the function word 'while' per 100 words,1,?,classic stylometry
+fw_thus,BONUS_FW,'thus' /100w,frequency of the function word 'thus' per 100 words,1,?,classic stylometry
+fw_whom,BONUS_FW,'whom' /100w,frequency of the function word 'whom' per 100 words,1,?,classic stylometry
+lm_ppl,BONUS_LM,GPT-2 perplexity,exp(mean surprisal): how surprised GPT-2 is,1,-,AI text is usually less surprising (Gehrmann 2019; Mitchell 2023)
+lm_surprisal_sd,BONUS_LM,GPT-2 burstiness,SD of per-word surprisal,1,-,AI text is usually less bursty
+lm_top1,BONUS_LM,GPT-2 top-1 share,share of words that were GPT-2's #1 guess,1,+,GLTR: AI picks highly predictable words
+lm_top10,BONUS_LM,GPT-2 top-10 share,share of words within GPT-2's top 10 guesses,1,+,GLTR
+lm_tail100,BONUS_LM,GPT-2 tail share,share of words outside GPT-2's top 100,1,-,GLTR: humans use more unexpected words

@@ -1,0 +1,6 @@
+measure,value
+"silhouette, PCA-2 (train)",0.126
+"silhouette, LDA-2 (train)",0.319
+"silhouette, LDA-2 (val, projected)",0.29
+LDA 3-class accuracy (train),0.829
+LDA 3-class accuracy (val),0.79
