@@ -1,0 +1,7 @@
+target,source,val_accuracy,val_balanced_accuracy,val_macro_f1,val_roc_auc,val_ba_lo,val_ba_hi,recall_human,recall_plain,recall_styled,recall_AI,tier
+three_class,three-class model,0.8133333333333334,0.8133333333333334,0.8133333333333334,0.9311166666666667,0.7749166666666667,0.8533333333333334,1.0,0.72,0.72,,A: statistician
+binary,three-class model,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,1.0,A: statistician
+styled_vs_plain,three-class model,0.72,0.72,0.72,0.7933000000000001,0.662375,0.78,,0.72,0.72,,A: statistician
+three_class,three-class model,0.86,0.86,0.8597756410256411,0.9562333333333335,0.8300000000000001,0.8917499999999998,1.0,0.75,0.83,,B: DAN
+binary,three-class model,0.9966666666666667,0.9975,0.9962593049788651,1.0,0.9924999999999999,1.0,1.0,,,0.995,B: DAN
+styled_vs_plain,three-class model,0.79,0.79,0.7896634615384616,0.8714000000000001,0.745,0.8376249999999998,,0.75,0.83,,B: DAN
