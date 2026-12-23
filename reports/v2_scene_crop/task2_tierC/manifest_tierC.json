@@ -1,0 +1,147 @@
+{
+  "run_id": "20261223T123723Z",
+  "dataset": "v2_scene_crop",
+  "notebook": "07_tierC_transformer",
+  "git_commit": "9389533c79d93450ec2066ce0ad248dff51d69cd",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.0",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    }
+  },
+  "seed": 42,
+  "cv": "GroupKFold(5) by slot_book",
+  "inputs_sha256": {
+    "main_crop/train.csv": "686fba44e61d93accdf8a240f7797b3c096d89886f2668bc22fdfc8ec58b34a1",
+    "main_crop/val.csv": "b02111c62650e4d279b5fa1ed83e5c0d9bb410719bd8002c943b8502a3f40e9a",
+    "main_single/val.csv": "57973ccae3e6897030c6856ff7d97674b553b1521cc3cd565187dc24ba564503"
+  },
+  "config": {
+    "r": 8,
+    "alpha": 8,
+    "lora_dropout": 0.0,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "batch": 16,
+    "max_len": 512,
+    "lrs": [
+      0.0004,
+      0.0005
+    ],
+    "max_epochs": 20,
+    "patience": 4,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "models": [
+    "roberta-base",
+    "distilbert-base-uncased"
+  ],
+  "primary": "roberta-base",
+  "learning_rates": {
+    "roberta": 0.0004,
+    "distilbert": 0.0004
+  },
+  "device": "Tesla T4",
+  "best": {
+    "roberta": {
+      "tuned_cv": 0.8959222542658015,
+      "val_balanced_accuracy": 0.87,
+      "val_ba_lo": 0.84,
+      "val_ba_hi": 0.9017499999999999,
+      "val_roc_auc": 0.97045
+    },
+    "distilbert": {
+      "tuned_cv": 0.8900861171192822,
+      "val_balanced_accuracy": 0.8733333333333334,
+      "val_ba_lo": 0.8433333333333334,
+      "val_ba_hi": 0.9066666666666666,
+      "val_roc_auc": 0.9789166666666667
+    }
+  },
+  "outputs": {
+    "reports/v2_scene_crop/task2_tierC/tables/errors_val_three_class.csv": "46232ef11a05077f063f69fa120a48c18705142ad6470a01af7b31dde2e9a92c",
+    "reports/v2_scene_crop/task2_tierC/tables/model_comparison_three_class.csv": "c2f243d741c4481d976d0a746d01f3b60024913a158a5251c2b32aeb9dc27cff",
+    "reports/v2_scene_crop/task2_tierC/tables/oof_predictions_train_three_class.csv": "fcb5e676ecffbd367b013e396799d60879f1a268b8cbd9419f39590c75df6e4d",
+    "reports/v2_scene_crop/task2_tierC/tables/oof_predictions_train_three_class_distilbert.csv": "8f1a444c97c0cec537ce6c964240af9bc1070c8fad9fca533063303d9b6bede3",
+    "reports/v2_scene_crop/task2_tierC/tables/oof_predictions_train_three_class_roberta.csv": "fcb5e676ecffbd367b013e396799d60879f1a268b8cbd9419f39590c75df6e4d",
+    "reports/v2_scene_crop/task2_tierC/tables/tier_comparison_val.csv": "ffd1cdab35d86669ff668c81ef4cf1102c371c66bc275561cbd64f0b54c01f7b",
+    "reports/v2_scene_crop/task2_tierC/tables/transfer_crop_single_three_class.csv": "84f9d901add558f5fcf310c11f20a89fa2ea12bfaefd8392983840295a9a95b1",
+    "reports/v2_scene_crop/task2_tierC/tables/val_correct_by_author_three_class.csv": "c7e7a1356e7a8b9a5a4b48b99f67d6964c8ec8428e7d0cbaca80735faff1b5ea",
+    "reports/v2_scene_crop/task2_tierC/tables/val_correct_by_book_three_class.csv": "a56a110d18ec25f1759c06c27b7591f215994abe6a907e76a18f0331ebb6cd94",
+    "reports/v2_scene_crop/task2_tierC/tables/val_correct_by_class_three_class.csv": "462f306e6c827cf108525597dcd36b4c3036d2008c681b1cef95aaf272c9f46b",
+    "reports/v2_scene_crop/task2_tierC/tables/val_predictions_three_class.csv": "2f65012be8906de112161f89cf9c032a979808fa47e5a9c8bc6d01e1213d39b9",
+    "reports/v2_scene_crop/task2_tierC/tables/val_predictions_three_class_distilbert.csv": "5c8d515ae174c71439f363c5eaf46d6bcf448495353839fef828572c2ccd3ebf",
+    "reports/v2_scene_crop/task2_tierC/tables/val_predictions_three_class_roberta.csv": "2f65012be8906de112161f89cf9c032a979808fa47e5a9c8bc6d01e1213d39b9",
+    "reports/v2_scene_crop/task2_tierC/tables/views_val.csv": "f68452702d0ff23db7b3f6e9fb45102a9477732bf0b71898b94a66826af81d11",
+    "reports/v2_scene_crop/task2_tierC/figures/F01_model_comparison_three_class.pdf": "12cc49b4369b050247f9c3f829d8ff6723e3d8471ab871c6ccd17fbc5bc3e6c2",
+    "reports/v2_scene_crop/task2_tierC/figures/F01_model_comparison_three_class.png": "20fd0461e46202d71cd338eb867d3c7409c280fcaf9c24f5c78fc33abeb8e811",
+    "reports/v2_scene_crop/task2_tierC/figures/F02_confusion_three_class.pdf": "eace8d2b67754773858bbe873d5b21c25601f0cad8b1d5e131c8541d0c6904a3",
+    "reports/v2_scene_crop/task2_tierC/figures/F02_confusion_three_class.png": "0f9c9836117e590b587ed9c82f2da108bd29ccea86a79c983bd32d2f7f4118c9",
+    "reports/v2_scene_crop/task2_tierC/figures/F03_roc_three_class.pdf": "02e9613e77082649383fffd2255455c864a206f97b4ce5825ff2ccb468e2d05c",
+    "reports/v2_scene_crop/task2_tierC/figures/F03_roc_three_class.png": "3c52e793c23485c518dc77622cd34e0ddaa885ce57f7b04d8ad921b41f28335a",
+    "reports/v2_scene_crop/task2_tierC/figures/F04_tier_comparison.pdf": "999d8a479c4009fad8bb7720ef67643c69864041f1758306ec0d7fa9269521e4",
+    "reports/v2_scene_crop/task2_tierC/figures/F04_tier_comparison.png": "fb9e66897788d639a6b30fac2070d26c518b86e0284eac105c599253af4b4c1c",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed42/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed42/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed42/adapter_model.safetensors": "a8834e4d8edfb5b2f1283456fac9f5a9ea64c4eb9ef6325aebb5c12f7aaa4caf",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed43/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed43/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed43/adapter_model.safetensors": "866662caf6560344eb6b6bf1e5f583b4ad980ac468295bb05cfa3c6e8ec37857",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed44/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed44/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed44/adapter_model.safetensors": "7630f84060a75c7aa3cc891414dd40bce27c8a1fc36a82d13529ca2883cc83d1",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed45/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed45/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed45/adapter_model.safetensors": "c161fe31f8971f72f151dd857aae688d57faa3210e3d0e4354bc4315d4e1d95d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed46/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed46/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed46/adapter_model.safetensors": "44ff40591802abab4de01fa6c4d40f6fa7f7ea8536655a1240533c0ed29ac6d9",
+    "models/tierC/v2_scene_crop/model_card_three_class_distilbert.json": "fb96a5248d9cfb8d5f02dfd6ef39995df38a39ad144743de2a9b467eebbfcd5d",
+    "models/tierC/v2_scene_crop/model_card_three_class_roberta.json": "10f071cb6a7741281b33b8693b91f40a07c882fafcfd8feff2ac693f1b0d8926",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed42/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed42/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed42/adapter_model.safetensors": "5200a8ccd82e6a68dadd409937360d441322d3bccce7f1ff15ca828a93c39826",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed43/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed43/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed43/adapter_model.safetensors": "d2d210fb25e12b198add663b99980f90a23ff2ee753d33d6f49a8af602fc0270",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed44/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed44/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed44/adapter_model.safetensors": "916e4532e980b858c9e452aba59c611cc68353dabf0484641090e1d03b77516f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed45/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed45/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed45/adapter_model.safetensors": "2e49f767a3b5dbdc86ce09cc67d5e30a8fa6dc53ca0fa4182ff4ee0378479ca9",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed46/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed46/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed46/adapter_model.safetensors": "d49c5b62fca26cc0bd14d6dcf564ad75a4855437b6783c8f0843048347ce66bc"
+  },
+  "decisions": [
+    {
+      "id": "D7-01",
+      "title": "LoRA r=8 alpha=8 on query and value, AdamW, linear decay, warm-up 0.06, batch 16, max length 512",
+      "why": "LoRA paper settings for RoBERTa-base."
+    },
+    {
+      "id": "D7-02",
+      "title": "Main target is three_class; LR from {4e-4, 5e-4} by grouped CV on it; binary and styled-vs-plain are derived",
+      "why": "Three-class is the project's main experiment."
+    },
+    {
+      "id": "D7-03",
+      "title": "roberta-base is primary, fixed in advance; distilbert is secondary",
+      "why": "The LoRA paper evaluated RoBERTa."
+    }
+  ]
+}

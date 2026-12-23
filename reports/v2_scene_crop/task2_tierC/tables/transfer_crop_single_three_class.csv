@@ -1,0 +1,3 @@
+setting,accuracy,balanced_accuracy,macro_f1,roc_auc
+train crop -> val crop,0.87,0.87,0.8679920461981209,0.97045
+train crop -> val single,0.9756944444444444,0.9756944444444445,0.9757721697882934,0.9971245659722223
