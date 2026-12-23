@@ -1,0 +1,10 @@
+2026-12-22 21:12:01 | 04a_features     | INFO     | === NEW RUN 20261222T154201Z | notebook 04a (features) ===
+2026-12-22 21:12:01 | 04a_features     | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "spacy": "3.8.21", "textstat": "0.7.13", "transformers": "5.27.1", "torch": "2.14.1+cu126"}} | config={'spacy_model': 'en_core_web_sm', 'mattr_window': 50, 'feature_version': 'f2', 'gpt2_model': 'gpt2'}
+2026-12-22 21:12:15 | 04a_features     | INFO     | spaCy 3.8.21 | model 3.8.0 | textstat 0.7.13
+2026-12-22 21:12:16 | 04a_features     | INFO     | unique texts: 3181 | already cached: 0 | to compute: 3181
+2026-12-22 21:13:18 | 04a_features     | INFO     | crop: 1923 rows x 64 features | constant columns: ['p_ellipsis']
+2026-12-22 21:13:18 | 04a_features     | INFO     | single: 1887 rows x 64 features | constant columns: ['p_ellipsis']
+2026-12-22 21:13:19 | 04a_features     | INFO     | function-word features ready for 3181 texts
+2026-12-22 21:16:37 | 04a_features     | INFO     | GPT-2 loaded on cuda
+2026-12-22 21:20:14 | 04a_features     | INFO     | bonus tables written (75 bonus columns)
+2026-12-22 21:20:14 | 04a_features     | INFO     | manifest written; done.

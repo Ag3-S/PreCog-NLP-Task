@@ -1,3 +1,71 @@
 2026-12-23 07:36:42 | 05_tierA         | INFO     | === NEW RUN 20261223T020642Z | notebook 05 (Tier A) ===
 2026-12-23 07:36:43 | 05_tierA         | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "xgboost": null, "shap": null, "joblib": "1.6.0"}}
 2026-12-23 07:36:43 | 05_tierA         | INFO     | features file features_crop_plus_bonus.csv | main features: 60 | confounds: 3 | function words: 70
+2026-12-23 07:37:26 | 05_tierA         | INFO     | === NEW RUN 20261223T020726Z | notebook 05 (Tier A) ===
+2026-12-23 07:37:26 | 05_tierA         | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "xgboost": "3.5.0", "shap": "0.54.1", "joblib": "1.6.0"}}
+2026-12-23 07:37:26 | 05_tierA         | INFO     | features file features_crop_plus_bonus.csv | main features: 60 | confounds: 3 | function words: 70
+2026-12-23 07:37:51 | 05_tierA         | INFO     | DECISION D5-01 | GroupKFold by novel for all tuning (not random folds) | Paragraphs of one book and the 3 texts of a triplet share content; random folds leak.
+2026-12-23 07:37:51 | 05_tierA         | INFO     | DECISION D5-02 | Small identical-effort grids; defaults vs tuned reported | ~1,100 rows x ~45 features: wide searches fit noise; report how much tuning helps.
+2026-12-23 07:37:51 | 05_tierA         | INFO     | DECISION D5-03 | Select best model by grouped-CV balanced accuracy; val is the clean confirmation | Val has only 2 novels; CV of the winner is slightly optimistic (selected on those folds).
+2026-12-23 07:37:58 | 05_tierA         | INFO     | binary | LogisticRegression default CV 0.994 | tuned CV 0.995 | val BA 1.000
+2026-12-23 07:38:00 | 05_tierA         | INFO     | binary | SVM (RBF)          default CV 0.994 | tuned CV 0.994 | val BA 0.998
+2026-12-23 07:38:01 | 05_tierA         | INFO     | binary | DecisionTree       default CV 0.936 | tuned CV 0.958 | val BA 0.962
+2026-12-23 07:38:02 | 05_tierA         | INFO     | binary | KNN                default CV 0.947 | tuned CV 0.947 | val BA 0.990
+2026-12-23 07:38:16 | 05_tierA         | INFO     | binary | RandomForest       default CV 0.985 | tuned CV 0.985 | val BA 0.990
+2026-12-23 07:38:31 | 05_tierA         | INFO     | binary | GradientBoosting   default CV 0.976 | tuned CV 0.980 | val BA 0.992
+2026-12-23 07:38:36 | 05_tierA         | INFO     | binary | XGBoost            default CV 0.980 | tuned CV 0.983 | val BA 0.988
+2026-12-23 07:38:36 | 05_tierA         | INFO     |  | ============================================================================== | BEST MODEL — binary (AI (1) vs human (0)) |   LogisticRegression  |  grouped-CV balanced acc 0.995 ± 0.007  |  VAL balanced acc 1.000 [1.000, 1.000]  |  VAL ROC-AUC 1.000 |   params: {"C": 10} | ==============================================================================
+2026-12-23 07:38:37 | 05_tierA         | INFO     | three_class | LogisticRegression default CV 0.820 | tuned CV 0.821 | val BA 0.813
+2026-12-23 07:38:40 | 05_tierA         | INFO     | three_class | SVM (RBF)          default CV 0.804 | tuned CV 0.807 | val BA 0.807
+2026-12-23 07:38:41 | 05_tierA         | INFO     | three_class | DecisionTree       default CV 0.692 | tuned CV 0.725 | val BA 0.740
+2026-12-23 07:38:41 | 05_tierA         | INFO     | three_class | KNN                default CV 0.720 | tuned CV 0.748 | val BA 0.797
+2026-12-23 07:38:57 | 05_tierA         | INFO     | three_class | RandomForest       default CV 0.798 | tuned CV 0.798 | val BA 0.787
+2026-12-23 07:39:25 | 05_tierA         | INFO     | three_class | GradientBoosting   default CV 0.785 | tuned CV 0.794 | val BA 0.797
+2026-12-23 07:39:39 | 05_tierA         | INFO     | three_class | XGBoost            default CV 0.787 | tuned CV 0.787 | val BA 0.787
+2026-12-23 07:39:39 | 05_tierA         | INFO     |  | ============================================================================== | BEST MODEL — three_class (human / AI-plain / AI-styled) |   LogisticRegression  |  grouped-CV balanced acc 0.821 ± 0.029  |  VAL balanced acc 0.813 [0.775, 0.853]  |  VAL ROC-AUC 0.931 |   params: {"C": 100} | ==============================================================================
+2026-12-23 07:39:40 | 05_tierA         | INFO     | styled_vs_plain | LogisticRegression default CV 0.735 | tuned CV 0.740 | val BA 0.725
+2026-12-23 07:39:43 | 05_tierA         | INFO     | styled_vs_plain | SVM (RBF)          default CV 0.721 | tuned CV 0.723 | val BA 0.740
+2026-12-23 07:39:43 | 05_tierA         | INFO     | styled_vs_plain | DecisionTree       default CV 0.600 | tuned CV 0.658 | val BA 0.625
+2026-12-23 07:39:44 | 05_tierA         | INFO     | styled_vs_plain | KNN                default CV 0.681 | tuned CV 0.697 | val BA 0.725
+2026-12-23 07:39:59 | 05_tierA         | INFO     | styled_vs_plain | RandomForest       default CV 0.710 | tuned CV 0.710 | val BA 0.715
+2026-12-23 07:40:07 | 05_tierA         | INFO     | styled_vs_plain | GradientBoosting   default CV 0.689 | tuned CV 0.689 | val BA 0.705
+2026-12-23 07:40:12 | 05_tierA         | INFO     | styled_vs_plain | XGBoost            default CV 0.682 | tuned CV 0.698 | val BA 0.680
+2026-12-23 07:40:12 | 05_tierA         | INFO     |  | ============================================================================== | BEST MODEL — styled_vs_plain (AI-styled (1) vs AI-plain (0)) |   LogisticRegression  |  grouped-CV balanced acc 0.740 ± 0.043  |  VAL balanced acc 0.725 [0.667, 0.775]  |  VAL ROC-AUC 0.800 |   params: {"C": 0.1} | ==============================================================================
+2026-12-23 07:40:14 | 05_tierA         | INFO     | figure saved: F01_model_comparison_binary
+2026-12-23 07:40:15 | 05_tierA         | INFO     | figure saved: F01b_model_comparison_three_class
+2026-12-23 07:40:16 | 05_tierA         | INFO     | figure saved: F01c_model_comparison_styled_vs_plain
+2026-12-23 07:40:17 | 05_tierA         | INFO     | figure saved: F02_confusion_matrices
+2026-12-23 07:40:19 | 05_tierA         | INFO     | figure saved: F03_roc_binary
+2026-12-23 07:40:47 | 05_tierA         | INFO     | figure saved: F04_ablation
+2026-12-23 07:40:51 | 05_tierA         | INFO     | figure saved: F05_permutation_importance
+2026-12-23 07:40:58 | 05_tierA         | INFO     | figure saved: F06_shap_summary
+2026-12-23 07:40:59 | 05_tierA         | INFO     | figure saved: F07_generalization
+2026-12-23 07:41:00 | 05_tierA         | INFO     | manifest written
+2026-12-23 13:27:54 | 05_tierA         | INFO     | figure saved: F05_function_word_ablation
+2026-12-23 13:36:11 | 05_tierA         | INFO     | figure saved: F04b_function_word_ablation
+2026-12-23 13:36:22 | 05_tierA         | INFO     | figure saved: F05_permutation_importance_three_class
+2026-12-23 13:36:23 | 05_tierA         | INFO     | removed superseded binary output: permutation_importance_by_group.csv
+2026-12-23 13:36:23 | 05_tierA         | INFO     | removed superseded binary output: permutation_importance_by_feature.csv
+2026-12-23 13:36:23 | 05_tierA         | INFO     | removed superseded binary output: F05_permutation_importance.png
+2026-12-23 13:36:23 | 05_tierA         | INFO     | removed superseded binary output: F05_permutation_importance.pdf
+2026-12-23 13:36:23 | 05_tierA         | INFO     | SHAP (three_class) explains RandomForest; best three_class model is LogisticRegression
+2026-12-23 13:36:48 | 05_tierA         | INFO     | figure saved: F06_shap_summary_three_class_human
+2026-12-23 13:36:53 | 05_tierA         | INFO     | figure saved: F06_shap_summary_three_class_plain
+2026-12-23 13:36:54 | 05_tierA         | INFO     | figure saved: F06_shap_summary_three_class_styled
+2026-12-23 13:36:54 | 05_tierA         | INFO     | removed superseded binary output: shap_importance.csv
+2026-12-23 13:36:54 | 05_tierA         | INFO     | removed superseded binary output: F06_shap_summary.png
+2026-12-23 13:36:54 | 05_tierA         | INFO     | removed superseded binary output: F06_shap_summary.pdf
+2026-12-23 13:36:55 | 05_tierA         | INFO     | figure saved: F07_generalization_three_class
+2026-12-23 13:36:55 | 05_tierA         | INFO     | removed superseded binary output: transfer_crop_single.csv
+2026-12-23 13:36:55 | 05_tierA         | INFO     | removed superseded binary output: val_correct_by_class.csv
+2026-12-23 13:36:55 | 05_tierA         | INFO     | removed superseded binary output: val_correct_by_author.csv
+2026-12-23 13:36:55 | 05_tierA         | INFO     | removed superseded binary output: val_correct_by_book.csv
+2026-12-23 13:36:55 | 05_tierA         | INFO     | removed superseded binary output: F07_generalization.png
+2026-12-23 13:36:55 | 05_tierA         | INFO     | removed superseded binary output: F07_generalization.pdf
+2026-12-23 13:36:55 | 05_tierA         | INFO     | removed superseded binary output: errors_val_binary.csv
+2026-12-23 13:38:15 | 05_tierA         | INFO     | === NEW RUN 20261223T080815Z | notebook 05 (Tier A) ===
+2026-12-23 13:38:15 | 05_tierA         | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "xgboost": "3.5.0", "shap": "0.54.1", "joblib": "1.6.0"}}
+2026-12-23 13:42:19 | 05_tierA         | INFO     | TEST evaluated once: {"three_class/test_id": {"accuracy": 0.8379629629629629, "balanced_accuracy": 0.8379629629629629, "macro_f1": 0.8368805156900625, "roc_auc": 0.9391075102880659, "ba_ci": [0.7962962962962963, 0.875], "n": 216, "recall_per_class": {"human": 0.9861111111111112, "plain": 0.6666666666666666, "styled": 0.8611111111111112}}, "three_class/test_ood": {"accuracy": 0.8533333333333334, "balanced_accuracy": 0.8533333333333334, "macro_f1": 0.8533174886116063, "roc_auc": 0.94985, "ba_ci": [0.8133333333333334, 0.8884166666666666], "n": 300, "recall_per_class": {"human": 0.98, "plain": 0.72, "styled": 0.86}}}
+2026-12-23 13:42:38 | 05_tierA         | INFO     | figure saved: F08_test_performance
+2026-12-23 13:42:39 | 05_tierA         | INFO     | figure saved: F08b_test_confusion
+2026-12-23 13:42:39 | 05_tierA         | INFO     | figure saved: F08c_test_roc
