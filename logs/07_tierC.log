@@ -28,3 +28,21 @@
 2026-12-23 14:19:03 | 07_tierC         | INFO     | STYLED vs PLAIN (from the three-class model): val balanced accuracy 0.810 [0.765, 0.855] -> above chance: the style prompt leaves a detectable trace.
 2026-12-23 14:19:40 | 07_tierC         | INFO     | figure saved: F04_tier_comparison
 2026-12-23 14:19:40 | 07_tierC         | INFO     | manifest written: manifest_tierC.json
+2026-12-23 14:40:27 | 07_tierC         | INFO     | === NEW RUN 20261223T144027Z | notebook 07_tierC_transformer ===
+2026-12-23 14:40:27 | 07_tierC         | INFO     | torch 2.14.1+cu130 | transformers 5.24.1 | peft 0.22.0 | GPU Tesla T4
+2026-12-23 14:40:27 | 07_tierC         | INFO     | DECISION D7-01 | LoRA r=8 alpha=8 on query and value, AdamW, linear decay, warm-up 0.06, batch 16, max length 512 | LoRA paper settings for RoBERTa-base.
+2026-12-23 14:40:27 | 07_tierC         | INFO     | DECISION D7-02 | Main target is three_class; LR from {4e-4, 5e-4} by grouped CV on it; binary and styled-vs-plain are derived | Three-class is the project's main experiment.
+2026-12-23 14:40:27 | 07_tierC         | INFO     | DECISION D7-03 | roberta-base is primary, fixed in advance; distilbert is secondary | The LoRA paper evaluated RoBERTa.
+2026-12-23 14:40:31 | 07_tierC         | INFO     | roberta learning-rate CV: {0.0004: np.float64(0.899), 0.0005: np.float64(0.888)} -> 0.0004
+2026-12-23 14:40:33 | 07_tierC         | INFO     | roberta | CV 0.896 | val BA 0.870 (median seed 0.870)
+2026-12-23 14:40:34 | 07_tierC         | INFO     | distilbert learning-rate CV: {0.0004: np.float64(0.892), 0.0005: np.float64(0.89)} -> 0.0004
+2026-12-23 14:40:36 | 07_tierC         | INFO     | distilbert | CV 0.890 | val BA 0.873 (median seed 0.880)
+2026-12-23 14:40:37 | 07_tierC         | INFO     | figure saved: F01_model_comparison_three_class
+2026-12-23 14:40:39 | 07_tierC         | INFO     | figure saved: F02_confusion_three_class
+2026-12-23 14:40:41 | 07_tierC         | INFO     | figure saved: F03_roc_three_class
+2026-12-23 14:40:43 | 07_tierC         | INFO     | STYLED vs PLAIN (from the three-class model): val balanced accuracy 0.810 [0.765, 0.855] -> above chance: the style prompt leaves a detectable trace.
+2026-12-23 14:41:15 | 07_tierC         | INFO     | figure saved: F04_tier_comparison
+2026-12-23 14:41:58 | 07_tierC         | INFO     | TEST evaluated once: {"three_class/test_id": {"accuracy": 0.8703703703703703, "balanced_accuracy": 0.8703703703703703, "macro_f1": 0.8704334984208293, "roc_auc": 0.9718685699588478, "ba_lo": 0.8333333333333334, "ba_hi": 0.9120370370370371, "recall_human": 0.9861111111111112, "recall_plain": 0.8611111111111112, "recall_styled": 0.7638888888888888}, "binary/test_id": {"accuracy": 0.9953703703703703, "balanced_accuracy": 0.9930555555555556, "macro_f1": 0.9947733926972682, "roc_auc": 0.9999035493827161, "ba_lo": 0.9791666666666667, "ba_hi": 1.0, "recall_human": 0.9861111111111112, "recall_AI": 1.0}, "styled_vs_plain/test_id": {"accuracy": 0.8125, "balanced_accuracy": 0.8125, "macro_f1": 0.8120558805046647, "roc_auc": 0.91820987654321, "ba_lo": 0.7569444444444444, "ba_hi": 0.875, "recall_plain": 0.8611111111111112, "recall_styled": 0.7638888888888888}, "three_class/test_ood": {"accuracy": 0.8866666666666667, "balanced_accuracy": 0.8866666666666667, "macro_f1": 0.8857411701448399, "roc_auc": 0.9798666666666667, "ba_lo": 0.8533333333333334, "ba_hi": 0.9166666666666666, "recall_human": 1.0, "recall_plain": 0.74, "recall_styled": 0.92}, "binary/test_ood": {"accuracy": 1.0, "balanced_accuracy": 1.0, "macro_f1": 1.0, "roc_auc": 1.0, "ba_lo": 1.0, "ba_hi": 1.0, "recall_human": 1.0, "recall_AI": 1.0}, "styled_vs_plain/test_ood": {"accuracy": 0.83, "balanced_accuracy": 0.8300000000000001, "macro_f1": 0.8286117552172598, "roc_auc": 0.94, "ba_lo": 0.78, "ba_hi": 0.875, "recall_plain": 0.74, "recall_styled": 0.92}}
+2026-12-23 14:41:59 | 07_tierC         | INFO     | figure saved: F05_test_confusion
+2026-12-23 14:42:00 | 07_tierC         | INFO     | figure saved: F06_test_roc
+2026-12-23 14:42:00 | 07_tierC         | INFO     | manifest written: manifest_tierC.json

@@ -54,8 +54,8 @@
   "training_data": "train split only",
   "cv": "GroupKFold(5) by slot_book",
   "seed": 42,
-  "run_id": "20261223T141839Z",
-  "git_commit": "9188cdb21318a9cddd9c9abb27d69ec3d0a24a5c",
+  "run_id": "20261223T144027Z",
+  "git_commit": "964dca1fec7f00e5fc5e88538f28ddedd6b517b2",
   "input_sha256": {
     "main_crop/train.csv": "686fba44e61d93accdf8a240f7797b3c096d89886f2668bc22fdfc8ec58b34a1",
     "main_crop/val.csv": "b02111c62650e4d279b5fa1ed83e5c0d9bb410719bd8002c943b8502a3f40e9a"
