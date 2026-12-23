@@ -1,0 +1,103 @@
+{
+  "run_id": "20261223T163427Z",
+  "dataset": "v2_scene_crop",
+  "notebook": "08_task3_smoking_gun",
+  "git_commit": "d1e1329530553140a96f9c0bacc2c99444510c78",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.0",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    }
+  },
+  "seed": 42,
+  "cv": "GroupKFold(5) by slot_book",
+  "inputs_sha256": {
+    "main_crop/val.csv": "b02111c62650e4d279b5fa1ed83e5c0d9bb410719bd8002c943b8502a3f40e9a",
+    "main_crop/train.csv": "686fba44e61d93accdf8a240f7797b3c096d89886f2668bc22fdfc8ec58b34a1"
+  },
+  "model": "roberta-base",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "max_evals": 500,
+  "n_per_class_global": 40,
+  "ai_isms": [
+    "tapestry",
+    "delve",
+    "testament",
+    "myriad",
+    "palpable",
+    "profound",
+    "intricate",
+    "beacon",
+    "resonate",
+    "symphony",
+    "weight",
+    "stark"
+  ],
+  "outputs": {
+    "reports/v2_scene_crop/task3_smoking_gun/tables/ai_isms.csv": "0801078ac64c484bd3160acfb4ea7e17f25827aef694b41bfad8b22b0d03437c",
+    "reports/v2_scene_crop/task3_smoking_gun/tables/error_cases.csv": "1d96495602a48108a4f04874c92598a75c993053500148677c79bb1ba88c09db",
+    "reports/v2_scene_crop/task3_smoking_gun/tables/perturbation_test.csv": "da622601be08d6a1df43d2f43da79b2e5f1c24ded9a7aee6686bc172395dcbde",
+    "reports/v2_scene_crop/task3_smoking_gun/tables/word_attributions.csv": "8605980a8e89326bfcea078187a80e2b03a1d8bd1d7744ec0770a21813fdcb37",
+    "reports/v2_scene_crop/task3_smoking_gun/figures/F02_top_words.pdf": "343f7462a4c72a4d47c5c1bb3431e2c0877abfea0adb2e743ac12658d050ac9a",
+    "reports/v2_scene_crop/task3_smoking_gun/figures/F02_top_words.png": "fd7ff110c15de55bf2a8dbd991db3945eb48139b807ae4928858af03a83f5b1d",
+    "reports/v2_scene_crop/task3_smoking_gun/figures/F03_perturbations.pdf": "1d1f30851c2fee93832f2426bb9065b4aa7ea11ac2a6d9be6df1a3558abf85d8",
+    "reports/v2_scene_crop/task3_smoking_gun/figures/F03_perturbations.png": "a5001fe86700592e85997300918ed616b336bffe3ac5570bbe56a9910c7ea263",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed42/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed42/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed42/adapter_model.safetensors": "a8834e4d8edfb5b2f1283456fac9f5a9ea64c4eb9ef6325aebb5c12f7aaa4caf",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed43/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed43/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed43/adapter_model.safetensors": "866662caf6560344eb6b6bf1e5f583b4ad980ac468295bb05cfa3c6e8ec37857",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed44/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed44/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed44/adapter_model.safetensors": "7630f84060a75c7aa3cc891414dd40bce27c8a1fc36a82d13529ca2883cc83d1",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed45/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed45/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed45/adapter_model.safetensors": "c161fe31f8971f72f151dd857aae688d57faa3210e3d0e4354bc4315d4e1d95d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed46/README.md": "5a6b718d3fd022be8315915318f3b938b03a35f40fa048df8d0cd008c20e847d",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed46/adapter_config.json": "5914bfeb75e14ee4c9969034282a647b6b79acd2ad883520843b98408f9d121f",
+    "models/tierC/v2_scene_crop/distilbert/three_class/seed46/adapter_model.safetensors": "44ff40591802abab4de01fa6c4d40f6fa7f7ea8536655a1240533c0ed29ac6d9",
+    "models/tierC/v2_scene_crop/model_card_three_class_distilbert.json": "863eb1ce5a2fce87edeb477407b00d1a893fd636655099201b686986f1062ede",
+    "models/tierC/v2_scene_crop/model_card_three_class_roberta.json": "2eaed4c549cf50b784d04906f46ccc7a530189db80a944a402e795f21f83ca65",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed42/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed42/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed42/adapter_model.safetensors": "5200a8ccd82e6a68dadd409937360d441322d3bccce7f1ff15ca828a93c39826",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed43/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed43/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed43/adapter_model.safetensors": "d2d210fb25e12b198add663b99980f90a23ff2ee753d33d6f49a8af602fc0270",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed44/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed44/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed44/adapter_model.safetensors": "916e4532e980b858c9e452aba59c611cc68353dabf0484641090e1d03b77516f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed45/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed45/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed45/adapter_model.safetensors": "2e49f767a3b5dbdc86ce09cc67d5e30a8fa6dc53ca0fa4182ff4ee0378479ca9",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed46/README.md": "46d32c018b2697f04e4b3453e10b64a4e0844609cdadde6f9600ce0a00d9a5db",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed46/adapter_config.json": "be13fbeca84005b5180589bf47a31256a685031925a50f50c2ae26e390a46d1f",
+    "models/tierC/v2_scene_crop/roberta/three_class/seed46/adapter_model.safetensors": "d49c5b62fca26cc0bd14d6dcf564ad75a4855437b6783c8f0843048347ce66bc"
+  },
+  "decisions": [
+    {
+      "id": "D8-01",
+      "title": "Explain the Tier C primary detector (average of 5 seeds) with word-level SHAP on val",
+      "why": "It is the model that is reported; test stays locked."
+    },
+    {
+      "id": "D8-02",
+      "title": "AI-ism list fixed before looking at attributions",
+      "why": "Avoid choosing words to fit the result."
+    }
+  ]
+}

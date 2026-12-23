@@ -1,0 +1,7 @@
+2026-12-23 16:34:27 | 08_task3         | INFO     | === NEW RUN 20261223T163427Z | notebook 08_task3_smoking_gun ===
+2026-12-23 16:34:27 | 08_task3         | INFO     | DECISION D8-01 | Explain the Tier C primary detector (average of 5 seeds) with word-level SHAP on val | It is the model that is reported; test stays locked.
+2026-12-23 16:34:27 | 08_task3         | INFO     | DECISION D8-02 | AI-ism list fixed before looking at attributions | Avoid choosing words to fit the result.
+2026-12-23 16:35:00 | 08_task3         | INFO     | max difference from saved predictions: 0.0000
+2026-12-23 17:08:27 | 08_task3         | INFO     | figure saved: F02_top_words
+2026-12-23 17:10:15 | 08_task3         | INFO     | figure saved: F03_perturbations
+2026-12-23 17:11:13 | 08_task3         | INFO     | manifest written: manifest_task3.json
