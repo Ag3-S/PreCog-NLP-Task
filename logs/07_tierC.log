@@ -1,0 +1,5 @@
+2026-12-23 12:37:23 | 07_tierC         | INFO     | === NEW RUN 20261223T123723Z | notebook 07_tierC_transformer ===
+2026-12-23 12:37:24 | 07_tierC         | INFO     | torch 2.14.1+cu130 | transformers 5.24.1 | peft 0.22.0 | GPU Tesla T4
+2026-12-23 12:37:24 | 07_tierC         | INFO     | DECISION D7-01 | LoRA r=8 alpha=8 on query and value, AdamW, linear decay, warm-up 0.06, batch 16, max length 512 | LoRA paper settings for RoBERTa-base.
+2026-12-23 12:37:24 | 07_tierC         | INFO     | DECISION D7-02 | Main target is three_class; LR from {4e-4, 5e-4} by grouped CV on it; binary and styled-vs-plain are derived | Three-class is the project's main experiment.
+2026-12-23 12:37:24 | 07_tierC         | INFO     | DECISION D7-03 | roberta-base is primary, fixed in advance; distilbert is secondary | The LoRA paper evaluated RoBERTa.
