@@ -1,0 +1,64 @@
+{
+  "target": "three_class",
+  "model": "roberta-base",
+  "params": {
+    "r": 8,
+    "alpha": 8,
+    "lora_dropout": 0.0,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "batch": 16,
+    "max_len": 512,
+    "lrs": [
+      0.0004,
+      0.0005
+    ],
+    "max_epochs": 20,
+    "patience": 4,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "lr": 0.0004,
+    "epochs": 4
+  },
+  "classes": [
+    "human",
+    "plain",
+    "styled"
+  ],
+  "scores": {
+    "model": "roberta",
+    "lr": 0.0004,
+    "epochs": 4,
+    "tuned_cv": 0.8959222542658015,
+    "tuned_cv_std": 0.03284232796077666,
+    "target": "three_class",
+    "source": "three-class model",
+    "val_accuracy": 0.87,
+    "val_balanced_accuracy": 0.87,
+    "val_macro_f1": 0.8679920461981209,
+    "val_roc_auc": 0.97045,
+    "val_ba_lo": 0.84,
+    "val_ba_hi": 0.9017499999999999,
+    "recall_human": 0.99,
+    "recall_plain": 0.94,
+    "recall_styled": 0.68,
+    "recall_AI": NaN,
+    "val_ba_median_seed": 0.87,
+    "val_ba_seed_sd": 0.012719189352225919
+  },
+  "training_data": "train split only",
+  "cv": "GroupKFold(5) by slot_book",
+  "seed": 42,
+  "run_id": "20261223T123723Z",
+  "git_commit": "19cff0aca81e306d188bc937bf1a1ea2be3fd99b",
+  "input_sha256": {
+    "main_crop/train.csv": "686fba44e61d93accdf8a240f7797b3c096d89886f2668bc22fdfc8ec58b34a1",
+    "main_crop/val.csv": "b02111c62650e4d279b5fa1ed83e5c0d9bb410719bd8002c943b8502a3f40e9a"
+  },
+  "paper": "Hu et al. 2021 (LoRA)"
+}
