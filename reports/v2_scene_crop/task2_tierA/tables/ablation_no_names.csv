@@ -1,0 +1,19 @@
+target,setting,features,cv,val,n_val
+binary,"train all, val all",main features,0.9948026315789473,1.0,300
+binary,"train all, val all",confounds only,0.8555610129776495,0.86,300
+binary,"train all, val names-free",main features,0.9948026315789473,1.0,87
+binary,"train all, val names-free",confounds only,0.8555610129776495,0.5431034482758621,87
+binary,"train names-free, val names-free",main features,1.0,1.0,87
+binary,"train names-free, val names-free",confounds only,0.5865126178169656,0.5517241379310345,87
+three_class,"train all, val all",main features,0.8208934150444603,0.8133333333333334,300
+three_class,"train all, val all",confounds only,0.5795790274773693,0.5533333333333333,300
+three_class,"train all, val names-free",main features,0.8208934150444603,0.8160919540229884,87
+three_class,"train all, val names-free",confounds only,0.5795790274773693,0.39080459770114945,87
+three_class,"train names-free, val names-free",main features,0.7551871896219722,0.7816091954022989,87
+three_class,"train names-free, val names-free",confounds only,0.3860557413600892,0.4252873563218391,87
+styled_vs_plain,"train all, val all",main features,0.740206981494833,0.725,200
+styled_vs_plain,"train all, val all",confounds only,0.5096064647921172,0.475,200
+styled_vs_plain,"train all, val names-free",main features,0.740206981494833,0.7068965517241379,58
+styled_vs_plain,"train all, val names-free",confounds only,0.5096064647921172,0.5344827586206897,58
+styled_vs_plain,"train names-free, val names-free",main features,0.6943630282760717,0.6724137931034483,58
+styled_vs_plain,"train names-free, val names-free",confounds only,0.5443636363636364,0.5517241379310345,58

@@ -1,0 +1,10 @@
+target,confound,cv,val
+binary,word_count,0.5984960045662101,0.6
+binary,names_per100,0.833464611872146,0.855
+binary,frag_start,0.6024478791155972,0.5575
+three_class,word_count,0.4111439557798606,0.3866666666666667
+three_class,names_per100,0.5545139389569815,0.57
+three_class,frag_start,0.40586337418889695,0.36333333333333334
+styled_vs_plain,word_count,0.518097813025715,0.47
+styled_vs_plain,names_per100,0.49661259312665224,0.5
+styled_vs_plain,frag_start,0.5126943643354963,0.475

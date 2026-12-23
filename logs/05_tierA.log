@@ -1,0 +1,3 @@
+2026-12-23 07:36:42 | 05_tierA         | INFO     | === NEW RUN 20261223T020642Z | notebook 05 (Tier A) ===
+2026-12-23 07:36:43 | 05_tierA         | INFO     | ENV | {"python": "3.12.16", "platform": "Windows-11-10.0.26300-SP0", "packages": {"numpy": "2.5.5", "pandas": "3.1.2", "scikit-learn": "1.10.0", "xgboost": null, "shap": null, "joblib": "1.6.0"}}
+2026-12-23 07:36:43 | 05_tierA         | INFO     | features file features_crop_plus_bonus.csv | main features: 60 | confounds: 3 | function words: 70

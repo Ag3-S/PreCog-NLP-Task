@@ -1,0 +1,61 @@
+feature,label,group,drop_in_bal_acc
+p_period,Periods /100w,PUNCT,0.11222222222222226
+avg_sent_len,Avg sentence length,RHYTHM,0.09311111111111116
+stopword_rate,Stop-word rate,LEXICAL,0.06644444444444446
+unique_word_count,Unique words,RAWCOUNT,0.061333333333333344
+third_person_rate,Third-person /100w,PERSON,0.055777777777777746
+pos_PRON,PRON share,POS,0.03288888888888888
+sentence_count,Sentences,RAWCOUNT,0.031111111111111096
+punctuation_count,Punctuation marks,RAWCOUNT,0.02200000000000002
+sent_len_max,Longest sentence,RHYTHM,0.020666666666666677
+adverb_rate,Adverbs /100w,SYNTAX,0.017111111111111143
+pos_entropy,Syntax variety (POS entropy),SYNTAX,0.014222222222222263
+subord_per_sent,Subordinate clauses/sentence,SYNTAX,0.01422222222222224
+p_total,Punctuation density,PUNCT,0.013777777777777823
+stopword_count,Stop words,RAWCOUNT,0.013111111111111132
+pos_AUX,AUX share,POS,0.011777777777777798
+sent_len_sd,Sentence length SD,RHYTHM,0.010222222222222221
+pos_CCONJ,CCONJ share,POS,0.00800000000000003
+p_semicolon,Semicolons /100w,PUNCT,0.0077777777777777645
+pos_PART,PART share,POS,0.007333333333333399
+mattr,MATTR-50,LEXICAL,0.006222222222222248
+person_entity_rate,PERSON entities /100w,PERSON,0.006000000000000043
+flesch_ease,Flesch reading ease,READ,0.004888888888888943
+lm_surprisal_sd,GPT-2 burstiness,BONUS_LM,0.004666666666666678
+pos_SCONJ,SCONJ share,POS,0.004000000000000033
+p_question,Questions /100w,PUNCT,0.004000000000000026
+abstract_noun_rate,Abstract nouns /100w,SYNTAX,0.0035555555555555856
+p_emdash,Em-dashes /100w,PUNCT,0.0035555555555555783
+p_colon,Colons /100w,PUNCT,0.0035555555555555783
+second_person_rate,Second-person /100w,PERSON,0.003111111111111146
+pos_INTJ,INTJ share,POS,0.003111111111111146
+pos_ADJ,ADJ share,POS,0.0020000000000000165
+p_apostrophe,Apostrophes /100w,PUNCT,0.0017777777777778115
+dep_dist_mean,Dependency distance,SYNTAX,0.0015555555555555915
+sent_start_diversity,Sentence-start diversity,RHYTHM,0.0011111111111111367
+p_comma,Commas /100w,PUNCT,0.001111111111111122
+pos_VERB,VERB share,POS,0.0006666666666666894
+p_hyphen,Hyphens /100w,PUNCT,0.0006666666666666747
+p_paren,Brackets /100w,PUNCT,0.0004444444444444621
+lm_ppl,GPT-2 perplexity,BONUS_LM,0.0004444444444444547
+pos_PROPN,PROPN share,POS,0.00022222222222225695
+contraction_rate,Contractions /100w,PUNCT,0.00022222222222222736
+trigram_uniqueness,Trigram uniqueness,UNIQUENESS,1.4802973661668754e-17
+bigram_uniqueness,Bigram uniqueness,UNIQUENESS,0.0
+tree_depth_mean,Parse depth (mean),SYNTAX,-0.00022222222222219036
+lm_top1,GPT-2 top-1 share,BONUS_LM,-0.00022222222222219776
+p_exclam,Exclamations /100w,PUNCT,-0.00022222222222222736
+pos_ADP,ADP share,POS,-0.0004444444444444473
+first_person_rate,First-person /100w,PERSON,-0.0008888888888888725
+gunning_fog,Gunning fog,READ,-0.0011111111111110628
+pos_NUM,NUM share,POS,-0.0013333333333333049
+lm_top10,GPT-2 top-10 share,BONUS_LM,-0.0013333333333333123
+lm_tail100,GPT-2 tail share,BONUS_LM,-0.001555555555555525
+pos_DET,DET share,POS,-0.002222222222222229
+tree_depth_max,Parse depth (max),SYNTAX,-0.002444444444444412
+adj_noun_ratio,Adjective/noun,SYNTAX,-0.003555555555555534
+pos_NOUN,NOUN share,POS,-0.0037777777777777467
+soph_adj_rate,Sophisticated adj /100w,SYNTAX,-0.0037777777777777983
+avg_word_len,Avg word length,LEXICAL,-0.004444444444444444
+aiism_rate,AI-ism words /1000w,AIISM,-0.005111111111111066
+ttr,TTR,LEXICAL,-0.013111111111111096
