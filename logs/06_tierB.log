@@ -16,3 +16,20 @@
 2026-12-23 12:03:33 | 06_tierB         | WARNING  | tierC: no three-class val predictions found, skipped
 2026-12-23 12:03:34 | 06_tierB         | INFO     | figure saved: F04_tier_comparison
 2026-12-23 12:03:34 | 06_tierB         | INFO     | manifest written: manifest_tierB.json
+2026-12-23 13:57:44 | 06_tierB         | INFO     | === NEW RUN 20261223T135744Z | notebook 06_tierB_semanticist ===
+2026-12-23 13:57:44 | 06_tierB         | INFO     | device=cuda torch=2.14.1+cu130
+2026-12-23 13:57:44 | 06_tierB         | INFO     | DECISION D6-01 | Architecture = DAN (Iyyer et al. 2015) | A published design; only choices the paper leaves open are ours.
+2026-12-23 13:57:44 | 06_tierB         | INFO     | DECISION D6-02 | DAN is the Tier B model in advance; the other variants are ablations | No picking the winner on val.
+2026-12-23 13:57:44 | 06_tierB         | INFO     | DECISION D6-03 | Main target is three_class; LR chosen by grouped CV on it; binary and styled-vs-plain are derived | Three-class is the project's main experiment.
+2026-12-23 13:59:06 | 06_tierB         | INFO     | train vocabulary 12405 | tokens without GloVe vector 0.04%
+2026-12-23 13:59:29 | 06_tierB         | INFO     | learning-rate CV (three_class): {0.01: np.float64(0.8166214995483289), 0.05: np.float64(0.813911472448058)} -> 0.01
+2026-12-23 13:59:35 | 06_tierB         | INFO     | DAN                  CV 0.814 | val BA 0.860
+2026-12-23 14:00:27 | 06_tierB         | INFO     | NBOW                 CV 0.839 | val BA 0.873
+2026-12-23 14:00:37 | 06_tierB         | INFO     | DAN no word dropout  CV 0.703 | val BA 0.807
+2026-12-23 14:00:49 | 06_tierB         | INFO     | DAN random init      CV 0.787 | val BA 0.850
+2026-12-23 14:00:50 | 06_tierB         | INFO     | figure saved: F01_model_comparison_three_class
+2026-12-23 14:00:51 | 06_tierB         | INFO     | figure saved: F02_confusion_three_class
+2026-12-23 14:00:51 | 06_tierB         | INFO     | figure saved: F03_roc_three_class
+2026-12-23 14:00:52 | 06_tierB         | INFO     | STYLED vs PLAIN (from the three-class model): val balanced accuracy 0.790 [0.745, 0.838] -> above chance: the style prompt leaves a detectable trace.
+2026-12-23 14:02:09 | 06_tierB         | INFO     | figure saved: F04_tier_comparison
+2026-12-23 14:02:09 | 06_tierB         | INFO     | manifest written: manifest_tierB.json

@@ -1,8 +1,8 @@
 {
-  "run_id": "20261223T115911Z",
+  "run_id": "20261223T135744Z",
   "dataset": "v2_scene_crop",
   "notebook": "06_tierB_semanticist",
-  "git_commit": "3055a29646e9c75cde97fdccbcd6010075d0c25d",
+  "git_commit": "205b5e9b55507403e468c02fb3e083db63ca24cf",
   "env": {
     "python": "3.13.18",
     "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
@@ -62,25 +62,25 @@
     "reports/v2_scene_crop/task2_tierB/tables/errors_val_three_class.csv": "596e9277411e4856c931f0c5df660f33b624cf30549f4d51a5f545be0f29fcd0",
     "reports/v2_scene_crop/task2_tierB/tables/model_comparison_three_class.csv": "3c298dbd5e7ca9d52e5787217423e43d21f14d2aa14ab5ee1661ef7b3b30f17d",
     "reports/v2_scene_crop/task2_tierB/tables/oof_predictions_train_three_class.csv": "75f742a2fd84302395bdf7b854bdd5376692894d67685280e5e960a1e5cf76a9",
-    "reports/v2_scene_crop/task2_tierB/tables/tier_comparison_val.csv": "2981a9d4b2e6851990a15041f7fbae568b358a5740d8ffd514b150844cb017a4",
+    "reports/v2_scene_crop/task2_tierB/tables/tier_comparison_val.csv": "ffd1cdab35d86669ff668c81ef4cf1102c371c66bc275561cbd64f0b54c01f7b",
     "reports/v2_scene_crop/task2_tierB/tables/transfer_crop_single_three_class.csv": "3dce31a377cd505cc095864256f61103b45fa483e14671aef9e499da0c03138f",
     "reports/v2_scene_crop/task2_tierB/tables/val_correct_by_author_three_class.csv": "fa4ba02c23be38283dada69d9e4694897258c77f8bbbdf392d491a7823da8c14",
     "reports/v2_scene_crop/task2_tierB/tables/val_correct_by_book_three_class.csv": "9611b6ea2c629cdc673e2d384ef2e5dbaa051baac80a02b9c5ecc8dbecee2eb9",
     "reports/v2_scene_crop/task2_tierB/tables/val_correct_by_class_three_class.csv": "b44023e9ba9584038a44fa48b613ee186a84b3abd72773ac4ac313d5e728ff8e",
     "reports/v2_scene_crop/task2_tierB/tables/val_predictions_three_class.csv": "29460aa1457151f0d40081eca74b0299a6f2f644bab2b9cd83cd40c235e468e0",
     "reports/v2_scene_crop/task2_tierB/tables/views_val.csv": "da32549f25731ef70b19a91f63fc272288df05c538a052484ba22c4c4465facf",
-    "reports/v2_scene_crop/task2_tierB/figures/F01_model_comparison_three_class.pdf": "8701eefda3393ec81760fd18f9d70cca74b1903b7be519b8bd14acd9288ac376",
+    "reports/v2_scene_crop/task2_tierB/figures/F01_model_comparison_three_class.pdf": "163341fa115070e3a5a225108ef06bbf5c1c5b2f4170ebbf62b3a122d4f98267",
     "reports/v2_scene_crop/task2_tierB/figures/F01_model_comparison_three_class.png": "faa0a3be258696625bedee09cc1ba3a540202e5c6100de705fa4a966e4c4ce45",
-    "reports/v2_scene_crop/task2_tierB/figures/F02_confusion_three_class.pdf": "6a33b365e5f560300f499d8782f527fd69a89b75beb1b51a049ac1125f783378",
+    "reports/v2_scene_crop/task2_tierB/figures/F02_confusion_three_class.pdf": "10cad67e3fd7c66d64d363c0067bdcb40dae3d48a25478c0dec9b970bbda4f7c",
     "reports/v2_scene_crop/task2_tierB/figures/F02_confusion_three_class.png": "482c9b6118e312d09c077fc9f0b10e4d9594ad0ba74532420b5a5644719ed91d",
-    "reports/v2_scene_crop/task2_tierB/figures/F03_roc_three_class.pdf": "39afb9562163b19ec651b50a7a8323c61d7f38789eb55ce0d3363b011c652ee2",
+    "reports/v2_scene_crop/task2_tierB/figures/F03_roc_three_class.pdf": "16b1df8c04e9d2fa34bf36a1cf3124bcd86064b2fbb5e4ecd47fcd3966bcf825",
     "reports/v2_scene_crop/task2_tierB/figures/F03_roc_three_class.png": "4501f56bbcfae3300b7551580c4a61e323d48ba63c822ce236b3d2bab54a0bb7",
-    "reports/v2_scene_crop/task2_tierB/figures/F04_tier_comparison.pdf": "0448a464939479994c6bfbf35c4b89706f2f276922aa89dc1486655fa8ea23b0",
-    "reports/v2_scene_crop/task2_tierB/figures/F04_tier_comparison.png": "a85b17aeecb77adbba535f0c5c4a1bc8435939db0d259119fd4be22bf5e8cccc",
+    "reports/v2_scene_crop/task2_tierB/figures/F04_tier_comparison.pdf": "d37b9a2081c5bcdf097f5148c4175d4fa19231864f5bcc46dacc41a986be2d9b",
+    "reports/v2_scene_crop/task2_tierB/figures/F04_tier_comparison.png": "fb9e66897788d639a6b30fac2070d26c518b86e0284eac105c599253af4b4c1c",
     "models/tierB/v2_scene_crop/dan_three_class_seed42.pt": "5c69f075c8cbf429248b254d4b4f5657a7d513b246ff53559cd27f9afc8411b8",
     "models/tierB/v2_scene_crop/dan_three_class_seed43.pt": "d7d8a225ff26681293edcfe4cfbb384bf3b7f772511a53c7c60489f9feb7d030",
     "models/tierB/v2_scene_crop/dan_three_class_seed44.pt": "8d961fefd4a98150f57ab95f72e0c8cc8a4129bd72f862dd02eaaf7831af95ff",
-    "models/tierB/v2_scene_crop/model_card_three_class.json": "2e34cb1757ac0298573ef1ccd676e7b32d897c79df59bc8d50466fb8c179be66"
+    "models/tierB/v2_scene_crop/model_card_three_class.json": "f4a47b7547bbdbe5aa3482fbd867fa3c373aff7f02f00f33b3730ee06bc6c588"
   },
   "decisions": [
     {
