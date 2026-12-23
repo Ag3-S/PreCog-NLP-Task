@@ -5,3 +5,4 @@
 2026-12-23 12:37:24 | 07_tierC         | INFO     | DECISION D7-03 | roberta-base is primary, fixed in advance; distilbert is secondary | The LoRA paper evaluated RoBERTa.
 2026-12-23 13:11:43 | 07_tierC         | INFO     | roberta learning-rate CV: {0.0004: np.float64(0.899), 0.0005: np.float64(0.888)} -> 0.0004
 2026-12-23 13:22:07 | 07_tierC         | INFO     | roberta | CV 0.896 | val BA 0.870 (median seed 0.870)
+2026-12-23 13:40:32 | 07_tierC         | INFO     | distilbert learning-rate CV: {0.0004: np.float64(0.892), 0.0005: np.float64(0.89)} -> 0.0004
