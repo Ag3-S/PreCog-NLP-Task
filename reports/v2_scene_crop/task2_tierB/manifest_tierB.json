@@ -1,8 +1,8 @@
 {
-  "run_id": "20261224T040514Z",
+  "run_id": "20261224T082401Z",
   "dataset": "v2_scene_crop",
   "notebook": "06_tierB_semanticist",
-  "git_commit": "85eca4b5816ee79f966fa9cc12591c8e40a4ad70",
+  "git_commit": "014957bdaad862af87d5751ae50d5baba2d9bdb8",
   "env": {
     "python": "3.13.18",
     "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
@@ -73,22 +73,22 @@
     "reports/v2_scene_crop/task2_tierB/tables/val_correct_by_class_three_class.csv": "b44023e9ba9584038a44fa48b613ee186a84b3abd72773ac4ac313d5e728ff8e",
     "reports/v2_scene_crop/task2_tierB/tables/val_predictions_three_class.csv": "29460aa1457151f0d40081eca74b0299a6f2f644bab2b9cd83cd40c235e468e0",
     "reports/v2_scene_crop/task2_tierB/tables/views_val.csv": "da32549f25731ef70b19a91f63fc272288df05c538a052484ba22c4c4465facf",
-    "reports/v2_scene_crop/task2_tierB/figures/F01_model_comparison_three_class.pdf": "37e08b7eac72aa71b8c57fcc981b02a87b0195e391848cd10fbd911307fa1fcb",
+    "reports/v2_scene_crop/task2_tierB/figures/F01_model_comparison_three_class.pdf": "eebee0df201cbe61ebf77ddc021cebf11b63a37d36bf6f9296823d9eec2c3cec",
     "reports/v2_scene_crop/task2_tierB/figures/F01_model_comparison_three_class.png": "faa0a3be258696625bedee09cc1ba3a540202e5c6100de705fa4a966e4c4ce45",
-    "reports/v2_scene_crop/task2_tierB/figures/F02_confusion_three_class.pdf": "12dde6e9432c700528d53b79891eeabae92a78e2435e2b16ab17518152679db3",
+    "reports/v2_scene_crop/task2_tierB/figures/F02_confusion_three_class.pdf": "e51f415f62092fb0bb117ab6cfe0d6c9d8111996827509cbd6f55080f1123e5c",
     "reports/v2_scene_crop/task2_tierB/figures/F02_confusion_three_class.png": "482c9b6118e312d09c077fc9f0b10e4d9594ad0ba74532420b5a5644719ed91d",
-    "reports/v2_scene_crop/task2_tierB/figures/F03_roc_three_class.pdf": "bcce238f5ad57eaf4e5700aca3ea9eea7f971de71fb03ed875ef84bec6500a6b",
+    "reports/v2_scene_crop/task2_tierB/figures/F03_roc_three_class.pdf": "12b3148f785c23ea0fb1758e6094a0c116b8654730501b31e95e70f2ae5fe19b",
     "reports/v2_scene_crop/task2_tierB/figures/F03_roc_three_class.png": "4501f56bbcfae3300b7551580c4a61e323d48ba63c822ce236b3d2bab54a0bb7",
-    "reports/v2_scene_crop/task2_tierB/figures/F04_tier_comparison.pdf": "08a4c5d227b8d9b82bd4d9061fa27d6773704c37100d829cde1c5ec3ec8d3caa",
+    "reports/v2_scene_crop/task2_tierB/figures/F04_tier_comparison.pdf": "3b6ec7c80d17984711b55ba0d69bc796d26d3a38a9f3c27e11eb7fc56d6f581b",
     "reports/v2_scene_crop/task2_tierB/figures/F04_tier_comparison.png": "fb9e66897788d639a6b30fac2070d26c518b86e0284eac105c599253af4b4c1c",
-    "reports/v2_scene_crop/task2_tierB/figures/F05_test_confusion.pdf": "461c2243f0a39f3c5fc85d905ecb05ac6050acd1ee34e7ef2e62dc5e5b93a61d",
+    "reports/v2_scene_crop/task2_tierB/figures/F05_test_confusion.pdf": "d09f9617acf786c130792f600bbe9955945ffd302a40cd2dcd7b594a21a169d6",
     "reports/v2_scene_crop/task2_tierB/figures/F05_test_confusion.png": "05e12f18a817c4141e503fbacad8c6a1fe6a832bce475800d2e48d2199240231",
-    "reports/v2_scene_crop/task2_tierB/figures/F06_test_roc.pdf": "fab5fdabc3d09f101d1d8bc212c80ee1519fe630cd4e2364341d20375e69751e",
+    "reports/v2_scene_crop/task2_tierB/figures/F06_test_roc.pdf": "ceb4e70ad1c30464ded13d07c28d4859ef307d95d1ba38dc4e034994685b80ae",
     "reports/v2_scene_crop/task2_tierB/figures/F06_test_roc.png": "8cbb46f9d76f85bd9e79240e962df05a1b60fbe9a9f32cb54c1fb564b6134700",
     "models/tierB/v2_scene_crop/dan_three_class_seed42.pt": "5c69f075c8cbf429248b254d4b4f5657a7d513b246ff53559cd27f9afc8411b8",
     "models/tierB/v2_scene_crop/dan_three_class_seed43.pt": "d7d8a225ff26681293edcfe4cfbb384bf3b7f772511a53c7c60489f9feb7d030",
     "models/tierB/v2_scene_crop/dan_three_class_seed44.pt": "8d961fefd4a98150f57ab95f72e0c8cc8a4129bd72f862dd02eaaf7831af95ff",
-    "models/tierB/v2_scene_crop/model_card_three_class.json": "496538f7c07392eb104a41db18d48c96263fe10529d946d0e8dab47369c30c27"
+    "models/tierB/v2_scene_crop/model_card_three_class.json": "f054000cdab134c76e18cc55cfb671d6328e9369f6083c0b70002b6585f26a26"
   },
   "decisions": [
     {
