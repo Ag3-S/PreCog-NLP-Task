@@ -1,0 +1,13 @@
+Dataset,Split,Rows,Triplets,Human,AI-Plain,AI-Styled
+main_crop,train,1107,369,369,369,369
+main_crop,val,300,100,100,100,100
+main_crop,test_id,216,72,72,72,72
+main_crop,test_ood,300,100,100,100,100
+ablation_no_names,train,354,118,118,118,118
+ablation_no_names,val,87,29,29,29,29
+ablation_no_names,test_id,63,21,21,21,21
+ablation_no_names,test_ood,132,44,44,44,44
+main_single,train,1086,362,362,362,362
+main_single,val,288,96,96,96,96
+main_single,test_id,213,71,71,71,71
+main_single,test_ood,300,100,100,100,100
