@@ -1,0 +1,1 @@
+2026-12-24 08:36:01 | 06b_ablation_tierB | INFO     | [Decision D6b-01] Exact Notebook 06 DAN (Iyyer et al. 2015) across all 3 datasets — Reuse frozen main_crop DAN checkpoints if present and train ablation_no_names & main_single with identical GloVe 42B + 3-layer ReLU + Adagrad (lr=0.01) recipe.

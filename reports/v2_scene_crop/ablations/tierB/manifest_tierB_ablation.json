@@ -1,0 +1,32 @@
+{
+  "notebook": "06b_ablation_tierB_colab.ipynb",
+  "run_id": "20261224T083434Z",
+  "git_commit": "68d4465",
+  "dataset": "v2_scene_crop",
+  "cfg": {
+    "glove": "glove.42B.300d",
+    "dim": 300,
+    "hidden_layers": 3,
+    "hidden": 300,
+    "word_dropout": 0.3,
+    "l2": 1e-05,
+    "lr": 0.01,
+    "batch": 32,
+    "max_epochs": 100,
+    "patience": 10,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "decisions": {
+    "D6b-01": {
+      "title": "Exact Notebook 06 DAN (Iyyer et al. 2015) across all 3 datasets",
+      "why": "Reuse frozen main_crop DAN checkpoints if present and train ablation_no_names & main_single with identical GloVe 42B + 3-layer ReLU + Adagrad (lr=0.01) recipe."
+    }
+  },
+  "outputs": {
+    "summary_csv": "b20d885f390470b5dfd4dfca3d7d81f6d5297e29d84211a359e11d4550bd96b5"
+  }
+}
