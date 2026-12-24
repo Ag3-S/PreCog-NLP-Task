@@ -1,0 +1,30 @@
+{
+  "notebook": "09_compile_test_results_v2.ipynb",
+  "run_id": "20261224T133820Z",
+  "git_commit": "cc3e3da",
+  "n_boot": 1000,
+  "n_prediction_files_loaded": 54,
+  "n_master_rows": 180,
+  "outputs_sha256": {
+    "figures\\F01_master_tier_comparison.pdf": "e03fb83ae8673ea6b9cd36cd2c6a20b5d745314742c5b69407de109ed6b5e434",
+    "figures\\F01_master_tier_comparison.png": "1a7be4ed40b70d0501b7ffad46f443d472d44e1550502821bf40aff34612040f",
+    "figures\\F02_test_confusion_matrices_ood.pdf": "5f4005ebdccc013e2ea8f5d47984561774ca3a7b4aab6a8fef20481fc1acc169",
+    "figures\\F02_test_confusion_matrices_ood.png": "461a23fe60f43c7d247c719961326c018ec427b7f87d90891a22a03cc75901b3",
+    "figures\\F02b_test_confusion_matrices_id.pdf": "4c2c3f423440509b504094909ef902d4c48ff570bdcdc0aaaaeb570b5d1e6983",
+    "figures\\F02b_test_confusion_matrices_id.png": "2e5c1defb2f17e0d15a78fe08994b0865994025bb145bddeedc4f89f79af15a3",
+    "figures\\F03_ablation_crosstest_3class_ood.pdf": "6662e1a944e7a6a1adf0c90324b8625783255bc43a2b7b50e159af70f819220e",
+    "figures\\F03_ablation_crosstest_3class_ood.png": "ed58fbe50022ef529fefbcac3483395590b7e24a514e263cb276089e4019ad93",
+    "figures\\F03b_ablation_crosstest_3class_id.pdf": "e5452d73f9e912bfded406f0adab6e1758f3d107a47466ed923f7f4363f1e9f5",
+    "figures\\F03b_ablation_crosstest_3class_id.png": "f936a313c892f1d34d098614fd8c007b9175a7927b0fca9c51acd0fef9ccaca8",
+    "figures\\F03c_ablation_crosstest_binary_ood.pdf": "4edff6fc47eecb14807a5f5e4d7347299ff05722a7d5b27cd1ffd06e1e8f0a08",
+    "figures\\F03c_ablation_crosstest_binary_ood.png": "661a1ccc53a8655d0f6c0ecbb54d8fa5ef049883ae4fc102444a8cbca019da94",
+    "figures\\F04_per_class_recall_breakdown.pdf": "e57ee87d4a17e94a63e3f6c3d233b6123962835f8e6e57d6d9af160987951bec",
+    "figures\\F04_per_class_recall_breakdown.png": "fe03ae044f1e36b8803b9fb9e9423b2660f5a97a09e48ad68b6df8e825a918ad",
+    "master_test_results.csv": "ea6193779efb9cb4968170d5b2177a21066971acd1c0b652110ca659c579ce85",
+    "tables\\master_test_results.csv": "ea6193779efb9cb4968170d5b2177a21066971acd1c0b652110ca659c579ce85",
+    "tables\\table1_main_benchmark.csv": "e8cd7d8ac82878f36bbc348bcae410f5c37272be4ce1db59d9fc4c64b1e74826",
+    "tables\\table1_main_benchmark.md": "8aefad68beb48d9296c6d61cd0503f83d18b40eb93305ede55277a399fa4889d",
+    "tables\\table2_ablation_crosstest.csv": "9a687149608b40f92f0e7497a2a1841e99d1e04e5f8d113a5f36df1d88c41c7c",
+    "tables\\table2_ablation_crosstest.md": "eede66cfbf9e189b981894862123d047cabcaf5987b22d8f563c4cb36060d448"
+  }
+}
