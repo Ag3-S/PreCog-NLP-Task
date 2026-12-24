@@ -33,3 +33,23 @@
 2026-12-23 14:00:52 | 06_tierB         | INFO     | STYLED vs PLAIN (from the three-class model): val balanced accuracy 0.790 [0.745, 0.838] -> above chance: the style prompt leaves a detectable trace.
 2026-12-23 14:02:09 | 06_tierB         | INFO     | figure saved: F04_tier_comparison
 2026-12-23 14:02:09 | 06_tierB         | INFO     | manifest written: manifest_tierB.json
+2026-12-24 04:05:14 | 06_tierB         | INFO     | === NEW RUN 20261224T040514Z | notebook 06_tierB_semanticist ===
+2026-12-24 04:05:14 | 06_tierB         | INFO     | device=cuda torch=2.14.1+cu130
+2026-12-24 04:05:14 | 06_tierB         | INFO     | DECISION D6-01 | Architecture = DAN (Iyyer et al. 2015) | A published design; only choices the paper leaves open are ours.
+2026-12-24 04:05:14 | 06_tierB         | INFO     | DECISION D6-02 | DAN is the Tier B model in advance; the other variants are ablations | No picking the winner on val.
+2026-12-24 04:05:14 | 06_tierB         | INFO     | DECISION D6-03 | Main target is three_class; LR chosen by grouped CV on it; binary and styled-vs-plain are derived | Three-class is the project's main experiment.
+2026-12-24 04:06:36 | 06_tierB         | INFO     | train vocabulary 12405 | tokens without GloVe vector 0.04%
+2026-12-24 04:06:59 | 06_tierB         | INFO     | learning-rate CV (three_class): {0.01: np.float64(0.8166214995483289), 0.05: np.float64(0.813911472448058)} -> 0.01
+2026-12-24 04:07:04 | 06_tierB         | INFO     | DAN                  CV 0.814 | val BA 0.860
+2026-12-24 04:07:55 | 06_tierB         | INFO     | NBOW                 CV 0.839 | val BA 0.873
+2026-12-24 04:08:05 | 06_tierB         | INFO     | DAN no word dropout  CV 0.703 | val BA 0.807
+2026-12-24 04:08:16 | 06_tierB         | INFO     | DAN random init      CV 0.787 | val BA 0.850
+2026-12-24 04:08:17 | 06_tierB         | INFO     | figure saved: F01_model_comparison_three_class
+2026-12-24 04:08:18 | 06_tierB         | INFO     | figure saved: F02_confusion_three_class
+2026-12-24 04:08:18 | 06_tierB         | INFO     | figure saved: F03_roc_three_class
+2026-12-24 04:08:20 | 06_tierB         | INFO     | STYLED vs PLAIN (from the three-class model): val balanced accuracy 0.790 [0.745, 0.838] -> above chance: the style prompt leaves a detectable trace.
+2026-12-24 04:09:34 | 06_tierB         | INFO     | figure saved: F04_tier_comparison
+2026-12-24 04:11:52 | 06_tierB         | INFO     | TEST evaluated once: {"three_class/test_id": {"accuracy": 0.8796296296296297, "balanced_accuracy": 0.8796296296296297, "macro_f1": 0.8799391815219154, "roc_auc": 0.9644418724279835, "ba_lo": 0.8379629629629629, "ba_hi": 0.9212962962962963, "recall_human": 0.9861111111111112, "recall_plain": 0.8611111111111112, "recall_styled": 0.7916666666666666}, "binary/test_id": {"accuracy": 1.0, "balanced_accuracy": 1.0, "macro_f1": 1.0, "roc_auc": 1.0, "ba_lo": 1.0, "ba_hi": 1.0, "recall_human": 1.0, "recall_AI": 1.0}, "styled_vs_plain/test_id": {"accuracy": 0.8263888888888888, "balanced_accuracy": 0.8263888888888888, "macro_f1": 0.8261793249963787, "roc_auc": 0.8971836419753086, "ba_lo": 0.7638888888888888, "ba_hi": 0.8855902777777775, "recall_plain": 0.8611111111111112, "recall_styled": 0.7916666666666666}, "three_class/test_ood": {"accuracy": 0.8333333333333334, "balanced_accuracy": 0.8333333333333334, "macro_f1": 0.8280924479419661, "roc_auc": 0.9657833333333333, "ba_lo": 0.7999999999999999, "ba_hi": 0.8666666666666667, "recall_human": 0.99, "recall_plain": 0.57, "recall_styled": 0.94}, "binary/test_ood": {"accuracy": 0.9966666666666667, "balanced_accuracy": 0.995, "macro_f1": 0.9962405543929123, "roc_auc": 0.99995, "ba_lo": 0.985, "ba_hi": 1.0, "recall_human": 0.99, "recall_AI": 1.0}, "styled_vs_plain/test_ood": {"accuracy": 0.755, "balanced_accuracy": 0.7549999999999999, "macro_f1": 0.746317724107582, "roc_auc": 0.9176, "ba_lo": 0.71, "ba_hi": 0.8049999999999999, "recall_plain": 0.57, "recall_styled": 0.94}}
+2026-12-24 04:11:52 | 06_tierB         | INFO     | figure saved: F05_test_confusion
+2026-12-24 04:11:53 | 06_tierB         | INFO     | figure saved: F06_test_roc
+2026-12-24 04:11:53 | 06_tierB         | INFO     | manifest written: manifest_tierB.json
