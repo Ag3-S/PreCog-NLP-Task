@@ -1,0 +1,35 @@
+{
+  "notebook": "10_task4_turing_test-v2.ipynb",
+  "timestamp_utc": "2026-12-25T03:56:26.522727+00:00",
+  "dataset": "v2_scene_crop",
+  "detector": "roberta-base+LoRA (5-seed ensemble: [42, 43, 44, 45, 46])",
+  "mutator_llm": "gemini-3.1-flash-lite",
+  "seed_source": "val_ai_styled_H_val_pg139_1014__ai_styled",
+  "ga_config": {
+    "max_gens": 9,
+    "top_k": 3,
+    "target_p_human": 0.9
+  },
+  "gen0_p_human": 9.238690108759329e-05,
+  "best_cand_id": "G5_C1",
+  "best_p_human": 0.9456501007080078,
+  "best_pred_label": "human",
+  "sop_original": {
+    "p_human": 0.0019290081690996885,
+    "p_ai_plain": 0.970871090888977,
+    "p_ai_styled": 0.027199875563383102,
+    "p_ai": 0.9980709664523602,
+    "pred_label": "ai_plain"
+  },
+  "sop_rewritten": {
+    "p_human": 0.3541208803653717,
+    "p_ai_plain": 0.10906977951526642,
+    "p_ai_styled": 0.5368093252182007,
+    "p_ai": 0.6458791047334671,
+    "pred_label": "ai_styled"
+  },
+  "api_stats": {
+    "live_calls": 45,
+    "cache_hits": 0
+  }
+}

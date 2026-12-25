@@ -1,0 +1,6 @@
+sent_idx,delta_p_ai,direction,sentence
+1,0.24724704772233963,-> AI,"I was greeted by several lab members of the PreCog lab at Google DeepMind Symposium, in the tense, gloomy month of October."
+4,0.17268117517232895,-> AI,"I was accordingly led to writing this application for interning at the lab, which has close connections with my work in volumetric segmentation."
+2,-0.06053408980369568,-> Human,"I distinctly, was impressed by the rigorous lab culture and with great hope, decided to pursue an internship here."
+5,-0.23952268064022064,-> Human,"As there was no objection to this from my institute, I took permission and promptly applied."
+3,-0.26773761212825775,-> Human,"Astounded by the intelligence and lab culture, I could scarcely not check the projects listed on the website, from which I rapidly came to find interest towards Representation Surgery, Machine Unlearning and semantic surgery."

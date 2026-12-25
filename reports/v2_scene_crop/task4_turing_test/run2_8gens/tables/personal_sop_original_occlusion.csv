@@ -1,0 +1,5 @@
+sent_idx,delta_p_ai,direction,sentence
+3,0.0010463520884513855,-> AI,"Based on their accounts, I expect the lab culture and environment to be intellectually stimulating and one I would resonate with and thrive in, as a hard working and depth-loving person."
+1,0.00017925351858139038,-> AI,I learned about the PreCog Lab when I met several lab members at the Google DeepMind APAC Symposium in October 2026.
+2,3.7707388401031494e-05,-> AI,"Kabir, Sujay and Varshita described the lab's projects and its rigorous culture, with weekly meetings where members are questioned thoroughly about their work."
+4,-0.0007114093750715256,-> Human,"I am particularly interested in the work on Representation Surgery as it will give me a first-hand opportunity to explore the field of interpretability, and in the semantic segmentation work because it connects directly to my background in volumetric segmentation."
