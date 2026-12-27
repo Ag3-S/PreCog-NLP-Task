@@ -1,0 +1,29 @@
+{
+  "notebook": "07b_ablation_tierC_v2.ipynb",
+  "run_id": "20261227T090341Z",
+  "git_commit": "dfd2561",
+  "base_model": "roberta-base",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "hyperparams": {
+    "lr": 0.0004,
+    "epochs": 4,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "max_len": 320
+  },
+  "decisions": {
+    "D7b-01": {
+      "title": "Reuse main_crop LoRA adapters; train ablation_no_names & main_single with identical winning recipe",
+      "why": "Keeps Notebook 07 frozen while holding architecture, LoRA rank (r=8), lr (4e-4), and epochs (4) constant."
+    }
+  },
+  "outputs": {
+    "summary_csv": "e0940ba78150d1a942e68819f520f197e9e13f86aba6ec0bb78ba0b86190ad7f"
+  }
+}

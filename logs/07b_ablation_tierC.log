@@ -1,0 +1,1 @@
+2026-12-27 09:03:44 | 07b_ablation_tierC | INFO     | [Decision D7b-01] Reuse main_crop LoRA adapters; train ablation_no_names & main_single with identical winning recipe — Keeps Notebook 07 frozen while holding architecture, LoRA rank (r=8), lr (4e-4), and epochs (4) constant.
